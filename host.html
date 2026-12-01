@@ -57,9 +57,12 @@
            style="width:100%;padding:14px;margin-bottom:14px;font-family:inherit;font-size:15px;background:#132013;border:1px solid #2a4;color:var(--text);border-radius:6px;box-sizing:border-box">
     <button id="auth-btn" style="width:100%;background:var(--gold);color:#111;border:0;padding:14px;font-family:inherit;font-size:15px;letter-spacing:2px;cursor:pointer;border-radius:6px">LOG IN</button>
     <div class="hint" id="auth-err" style="color:#e2554a;min-height:1.2em"></div>
+    <!-- EMAIL (Resend): komunikaty "sprawdz skrzynke" / "link wyslany" -->
+    <div class="hint" id="auth-msg" style="display:none;color:var(--gold);line-height:1.6;margin-top:4px"></div>
+    <a href="#" id="auth-resend" class="hint" style="display:none;color:var(--gold)">Resend email</a>
     <div class="hint" style="margin-top:6px;line-height:1.8">
       <a href="#" id="auth-switch" style="color:var(--gold)">New pub? Create an account</a><br>
-      <span id="auth-forgot">Forgot your password? Email <span style="color:var(--gold)">hello@elevenafterdark.com</span></span>
+      <a href="#" id="auth-forgot" style="color:var(--gold)">Forgot password?</a>
     </div>
   </div>
 
@@ -156,6 +159,11 @@
     // ===== CONFIG (same three lines in host / join / display) =====
     const SUPABASE_URL = "https://wrvbpxeuadalnflfygtk.supabase.co";
     const SUPABASE_KEY = "sb_publishable_DGcYVJ4eJWbrqmNSgyRQtA_49yrqbnp";
+    // EMAIL: zapamietaj #fragment z linku w mailu ZANIM klient Supabase go zje (reset hasla / wygasly link)
+    const AUTH_HASH = (location.hash || "");
+    const IS_RECOVERY_LINK = /type=recovery/.test(AUTH_HASH);
+    const AUTH_LINK_ERROR = /error_code=|error=/.test(AUTH_HASH);
+    const HOST_URL = "https://elevenafterdark.com/host.html";
     const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
     // ===== helpers =====
     function baseUrl(){ return location.origin + location.pathname.replace(/\/[^\/]*$/, ""); }
@@ -700,18 +708,38 @@
     }
 
     // ===== KONTA PUBOW (krok 2A): rejestracja + status darmowego wieczoru =====
-    let authMode = "login";   // "login" | "signup"
+    let authMode = "login";   // "login" | "signup" | "forgot" | "newpass"
+    const AUTH_BTN_TXT = { login:"LOG IN", signup:"CREATE ACCOUNT", forgot:"SEND RESET LINK", newpass:"SAVE NEW PASSWORD" };
+    const AUTH_TITLE   = { login:"HOST LOGIN", signup:"CREATE A PUB ACCOUNT", forgot:"RESET PASSWORD", newpass:"SET A NEW PASSWORD" };
+    function authMsg(t){ const m = document.getElementById("auth-msg"); m.textContent = t || ""; m.style.display = t ? "" : "none"; }
     function setAuthMode(m){
       authMode = m;
       const su = (m === "signup");
-      document.getElementById("auth-title").textContent = su ? "CREATE A PUB ACCOUNT" : "HOST LOGIN";
+      document.getElementById("auth-title").textContent = AUTH_TITLE[m];
       document.getElementById("auth-pub").style.display = su ? "" : "none";
-      document.getElementById("auth-btn").textContent = su ? "CREATE ACCOUNT" : "LOG IN";
-      document.getElementById("auth-switch").textContent = su ? "Already have an account? Log in" : "New pub? Create an account";
-      document.getElementById("auth-pass").setAttribute("autocomplete", su ? "new-password" : "current-password");
+      document.getElementById("auth-email").style.display = (m === "newpass") ? "none" : "";
+      document.getElementById("auth-pass").style.display = (m === "forgot") ? "none" : "";
+      document.getElementById("auth-pass").placeholder = (m === "newpass") ? "new password (min 8 characters)" : "password";
+      document.getElementById("auth-btn").textContent = AUTH_BTN_TXT[m];
+      document.getElementById("auth-switch").textContent = (m === "login") ? "New pub? Create an account" : "Back to log in";
+      document.getElementById("auth-switch").style.display = (m === "newpass") ? "none" : "";
+      document.getElementById("auth-forgot").style.display = (m === "login") ? "" : "none";
+      document.getElementById("auth-pass").setAttribute("autocomplete", (su || m === "newpass") ? "new-password" : "current-password");
       document.getElementById("auth-err").textContent = "";
+      document.getElementById("auth-resend").style.display = "none";
+      authMsg("");
     }
     document.getElementById("auth-switch").onclick = function(e){ e.preventDefault(); setAuthMode(authMode === "login" ? "signup" : "login"); };
+    document.getElementById("auth-forgot").onclick = function(e){ e.preventDefault(); setAuthMode("forgot"); };
+    // ponowne wyslanie maila z potwierdzeniem
+    document.getElementById("auth-resend").onclick = async function(e){
+      e.preventDefault();
+      const email = document.getElementById("auth-email").value.trim();
+      if (!email){ document.getElementById("auth-err").textContent = "Enter your email first."; return; }
+      const { error } = await db.auth.resend({ type: "signup", email: email, options: { emailRedirectTo: HOST_URL } });
+      document.getElementById("auth-err").textContent = error ? error.message : "";
+      if (!error) authMsg("Sent again to " + email + ". Check your inbox (and spam).");
+    };
     try { if (new URLSearchParams(location.search).get("signup") === "1") setAuthMode("signup"); } catch(e){}
 
     // status konta pubu. Czesc B: interfejs chowa NEW GAME / NEW NIGHT, gdy pub nie moze grac dalej.
@@ -750,17 +778,45 @@
       const pass  = document.getElementById("auth-pass").value;
       const err   = document.getElementById("auth-err");
       const btn   = document.getElementById("auth-btn");
-      err.textContent = "";
+      err.textContent = ""; authMsg("");
+      if (authMode === "forgot"){
+        if (!email){ err.textContent = "Enter your email."; return; }
+        btn.disabled = true; btn.textContent = "SENDING\u2026";
+        const { error: fErr } = await db.auth.resetPasswordForEmail(email, { redirectTo: HOST_URL });
+        btn.disabled = false; btn.textContent = AUTH_BTN_TXT.forgot;
+        if (fErr){ err.textContent = fErr.message; return; }
+        authMsg("If that email has an account, a reset link is on its way. Check your inbox (and spam).");
+        return;
+      }
+      if (authMode === "newpass"){
+        if (pass.length < 8){ err.textContent = "Password needs at least 8 characters."; return; }
+        btn.disabled = true; btn.textContent = "SAVING\u2026";
+        const { data: up, error: upErr } = await db.auth.updateUser({ password: pass });
+        btn.disabled = false; btn.textContent = AUTH_BTN_TXT.newpass;
+        if (upErr){ err.textContent = upErr.message; return; }
+        document.getElementById("auth-pass").value = "";
+        try { history.replaceState(null, "", location.pathname); } catch(e){}
+        setAuthMode("login");
+        showLoggedIn(up && up.user && up.user.email);
+        return;
+      }
       if (!email || !pass){ err.textContent = "Enter email and password."; return; }
       if (authMode === "signup"){
         const pubName = document.getElementById("auth-pub").value.trim();
         if (!pubName){ err.textContent = "Enter your pub name."; return; }
         if (pass.length < 8){ err.textContent = "Password needs at least 8 characters."; return; }
         btn.disabled = true; btn.textContent = "CREATING\u2026";
-        const { data: su, error: suErr } = await db.auth.signUp({ email: email, password: pass, options: { data: { pub_name: pubName } } });
+        const { data: su, error: suErr } = await db.auth.signUp({ email: email, password: pass, options: { data: { pub_name: pubName }, emailRedirectTo: HOST_URL } });
         btn.disabled = false; btn.textContent = "CREATE ACCOUNT";
         if (suErr){ err.textContent = suErr.message; return; }
-        if (!su || !su.session){ err.textContent = "Account created \u2014 now log in."; setAuthMode("login"); return; }
+        if (!su || !su.session){
+          // potwierdzenie maila wlaczone: konto czeka na klikniecie linku
+          document.getElementById("auth-pass").value = "";
+          setAuthMode("login");
+          authMsg("Check your email. We sent a link to " + email + ". Click it to activate your account (check spam too).");
+          document.getElementById("auth-resend").style.display = "";
+          return;
+        }
         document.getElementById("auth-pass").value = "";
         showLoggedIn(su.user && su.user.email);
         return;
@@ -768,7 +824,15 @@
       btn.disabled = true; btn.textContent = "LOGGING IN…";
       const { data, error } = await db.auth.signInWithPassword({ email: email, password: pass });
       btn.disabled = false; btn.textContent = "LOG IN";
-      if (error){ err.textContent = error.message; return; }
+      if (error){
+        if (error.code === "email_not_confirmed" || /not confirmed/i.test(error.message || "")){
+          err.textContent = "Please confirm your email first. Check your inbox (and spam).";
+          document.getElementById("auth-resend").style.display = "";
+        } else if (/invalid login credentials/i.test(error.message || "")){
+          err.textContent = "Wrong email or password.";
+        } else { err.textContent = error.message; }
+        return;
+      }
       document.getElementById("auth-pass").value = "";
       showLoggedIn(data.user && data.user.email);
     };
@@ -786,10 +850,28 @@
     };
 
     // start: sprawdz sesje (Supabase trzyma ja miedzy odswiezeniami)
+    let RECOVERY_MODE = IS_RECOVERY_LINK;
+    function enterNewPassMode(){
+      RECOVERY_MODE = true;
+      showLoggedOut();
+      setAuthMode("newpass");
+      authMsg("Choose a new password for your account.");
+    }
+    db.auth.onAuthStateChange(function(event){ if (event === "PASSWORD_RECOVERY") enterNewPassMode(); });
     (async function bootAuth(){
       const { data } = await db.auth.getSession();
-      if (data && data.session){ showLoggedIn(data.session.user && data.session.user.email); }
-      else { showLoggedOut(); }
+      if (RECOVERY_MODE && data && data.session){ enterNewPassMode(); return; }
+      if (data && data.session){
+        try { if (AUTH_HASH) history.replaceState(null, "", location.pathname + location.search); } catch(e){}
+        showLoggedIn(data.session.user && data.session.user.email);
+      }
+      else {
+        showLoggedOut();
+        if (AUTH_LINK_ERROR){
+          document.getElementById("auth-err").textContent = "That email link has expired or was already used. Log in, or ask for a new link.";
+          try { history.replaceState(null, "", location.pathname); } catch(e){}
+        }
+      }
     })();
 
     async function loadTeams(){
