@@ -76,7 +76,7 @@
 
   <div id="start" class="card" style="display:none">
     <button id="newgame">NEW GAME</button>
-    <div id="pub-locked" class="hint" style="display:none;color:#e9a13a;font-size:14px;line-height:1.7;margin-top:0">Your free night is done.<br>To keep playing, email <span style="color:var(--gold)">hello@elevenafterdark.com</span></div>
+    <div id="pub-locked" class="hint" style="display:none;color:#e9a13a;font-size:14px;line-height:1.7;margin-top:0">Your free night is done.<br>To keep playing, <a href="#" class="pub-mail" style="color:var(--gold)">email us (hello@elevenafterdark.com)</a></div>
     <div class="hint">Click to create a room. A code + QR will appear. Phones scan the QR (or open the link) to join.</div>
   </div>
 
@@ -371,12 +371,13 @@
     }
 
     // Okno potwierdzenia w stylu gry — zwraca Promise<boolean>, zastepuje confirm()
-    function askConfirm(title, body, yesLabel){
+    function askConfirm(title, body, yesLabel, noLabel){
       return new Promise(function(resolve){
         const m = document.getElementById("modal");
         document.getElementById("mo-title").textContent = title;
         document.getElementById("mo-body").innerHTML = body;
         document.getElementById("mo-yes").textContent = yesLabel || "CONFIRM";
+        document.getElementById("mo-no").textContent  = noLabel || "CANCEL";
         m.style.display = "flex";
         function done(v){ m.style.display = "none"; document.onkeydown = null; resolve(v); }
         document.getElementById("mo-yes").onclick = function(){ done(true); };
@@ -432,7 +433,12 @@
       const { data, error } = await db.from("rooms").insert({ code: code, status: "lobby" }).select().single();
       if (error){
         if (/row-level security|violates/i.test(error.message || "")){   // KONTA PUBOW: baza odmowila (trial zuzyty / konto wstrzymane)
-          await askConfirm("FREE NIGHT USED", "Your free night is done.<br>To keep playing, email<br>hello@elevenafterdark.com", "OK");
+          const paused = (PUB_STATUS === "blocked");
+          const go = await askConfirm(paused ? "ACCOUNT PAUSED" : "FREE NIGHT USED",
+            paused ? "This account is paused.<br>Email us and we\u2019ll sort it out:<br>hello@elevenafterdark.com"
+                   : "Your free night is done.<br>To keep playing, email us:<br>hello@elevenafterdark.com",
+            "EMAIL US", "CLOSE");
+          if (go) location.href = pubMailto();
           loadPubStatus(); return;
         }
         alert("Could not create room: " + error.message); return;
@@ -758,6 +764,20 @@
     // status konta pubu. Czesc B: interfejs chowa NEW GAME / NEW NIGHT, gdy pub nie moze grac dalej.
     // (Prawdziwa blokada siedzi w BAZIE — to tylko zeby nie klikac w cos, co i tak zostanie odrzucone.)
     let PUB_CAN_PLAY = true;
+    let PUB_STATUS = "", PUB_NAME = "", PUB_EMAIL = "";
+    // gotowy mail do Pawla: kto prosi o aktywacje (nazwa pubu + email konta)
+    function pubMailto(){
+      const subj = (PUB_STATUS === "blocked" ? "Account paused: " : "Activate my pub: ") + (PUB_NAME || PUB_EMAIL || "");
+      const body = "Hi,\n\nPub: " + (PUB_NAME || "") + "\nAccount email: " + (PUB_EMAIL || "") + "\n\n";
+      return "mailto:hello@elevenafterdark.com?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body);
+    }
+    function mailLinkHtml(label){
+      return '<a href="#" class="pub-mail" style="color:var(--gold)">' + label + '</a>';
+    }
+    document.addEventListener("click", function(e){
+      const a = e.target.closest && e.target.closest(".pub-mail");
+      if (a){ e.preventDefault(); location.href = pubMailto(); }
+    });
     function applyPubLock(){
       const ng = document.getElementById("newgame"), lk = document.getElementById("pub-locked"), nn = document.getElementById("newnightbtn");
       if (ng) ng.style.display = PUB_CAN_PLAY ? "" : "none";
@@ -775,11 +795,14 @@
         const { data: pub } = await db.from("pubs").select("pub_name,status,trial_ended_at").eq("id", uid).maybeSingle();
         if (!pub){ box.style.display = "none"; return; }
         let txt = "", col = "var(--dim)";
+        PUB_STATUS = pub.status || ""; PUB_NAME = pub.pub_name || ""; PUB_EMAIL = s.session.user.email || "";
+        let mail = false;
         if (pub.status === "trial" && !pub.trial_ended_at){ txt = "★ FREE NIGHT · play as many rounds as you like — it ends when you press END TONIGHT"; col = "var(--gold)"; }
-        else if (pub.status === "trial"){ txt = "Your free night is done. To keep playing, email hello@elevenafterdark.com"; col = "#e9a13a"; }
-        else if (pub.status === "blocked"){ txt = "This account is paused. Email hello@elevenafterdark.com"; col = "#e2554a"; }
+        else if (pub.status === "trial"){ txt = "Your free night is done. To keep playing, "; col = "#e9a13a"; mail = true; }
+        else if (pub.status === "blocked"){ txt = "This account is paused. "; col = "#e2554a"; mail = true; }
         if (pub.pub_name){ document.getElementById("whoami-email").textContent = pub.pub_name + " · " + (s.session.user.email || ""); }
         box.textContent = txt; box.style.color = col; box.style.display = txt ? "" : "none";
+        if (mail) box.insertAdjacentHTML("beforeend", mailLinkHtml("email us (hello@elevenafterdark.com)"));
         PUB_CAN_PLAY = (pub.status === "active") || (pub.status === "trial" && !pub.trial_ended_at);
         applyPubLock();
       } catch(e){ box.style.display = "none"; }
