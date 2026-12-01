@@ -493,6 +493,7 @@ function isDeepCutTV(n){ return !STARS.has(n) && !NARR_NAMES.has(n); }
   let playing = false;
   let poolSaved = false;
   let ended = false;
+  let teamVerified = false;   // druzyna z pamieci potwierdzona w bazie (sprawdzane przy starcie i w lobby)
   let locked = false;   // czy TEN telefon zalockowal sklad w tej rundzie
   let curRoundNum = null;
   let TIMER_SECONDS = 90;     // wspolny limit draftu, z pokoju (brak -> 90)
@@ -552,6 +553,18 @@ function isDeepCutTV(n){ return !STARS.has(n) && !NARR_NAMES.has(n); }
         try { window.scrollTo(0,0); } catch(e){}
       }
       return;
+    }
+
+    // SPOJNOSC PAMIECI TELEFONU Z BAZA (2026-12-01): po NEW NIGHT druzyna z pamieci mogla zostac skasowana.
+    // Telefon, ktory NIE oglada karty konca nocy (swiezo otwarty / odswiezony), sprawdza czy jego druzyna istnieje.
+    // Tylko POTWIERDZONY brak -> join.html (formularz). Blad sieci -> nic nie robimy (nikt nie wylatuje przez slabe Wi-Fi).
+    if (!ended && (!teamVerified || r.status === "lobby")){
+      if (!TEAM_ID){ location.href = "join.html?room=" + encodeURIComponent(CODE); return; }
+      try {
+        const { data: tm, error: tmErr } = await sb.from("teams").select("id").eq("id", TEAM_ID).maybeSingle();
+        if (!tmErr && !tm){ location.href = "join.html?room=" + encodeURIComponent(CODE); return; }
+        if (!tmErr && tm) teamVerified = true;
+      } catch(e){ /* brak sieci — zostan na obecnym ekranie */ }
     }
 
     // NEW NIGHT po zakonczonej nocy: druzyna tego telefonu zostala skasowana -> NIE wracamy do gry starym zespolem.
