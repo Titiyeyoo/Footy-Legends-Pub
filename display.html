@@ -1572,6 +1572,10 @@
           else { chapterBumper("ROUND " + room.current_round, function(){ runDrafting(room); }); }   // PRZERYWNIK -> budowanie skladu (opener rundy)
         }
         else { if (!xadStartSeq) refreshDrafting(room); }   // to samo mode -> tylko odswiez ptaszki (NIE w trakcie sekwencji startu — inaczej podmienilby lobby)
+      } else if (room.status === "lobby"){
+        // NEW NIGHT (reset w miejscu): pokoj wrocil do lobby -> TV wraca do QR + kod + lista druzyn.
+        // PRZYWROCONE 2026-12-01 (dzialalo od 2026-08-15, galaz zginela przy pozniejszej przebudowie).
+        if (mode !== "lobby"){ xadStartSeq = false; backToLobby(); }
       }
     }
 
