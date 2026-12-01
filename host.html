@@ -55,6 +55,7 @@
            style="width:100%;padding:14px;margin-bottom:10px;font-family:inherit;font-size:15px;background:#132013;border:1px solid #2a4;color:var(--text);border-radius:6px;box-sizing:border-box">
     <input id="auth-pass" type="password" placeholder="password" autocomplete="current-password"
            style="width:100%;padding:14px;margin-bottom:14px;font-family:inherit;font-size:15px;background:#132013;border:1px solid #2a4;color:var(--text);border-radius:6px;box-sizing:border-box">
+    <a href="#" id="auth-show" class="hint" style="display:block;margin:-6px 0 12px;color:var(--gold)">show password</a>
     <button id="auth-btn" style="width:100%;background:var(--gold);color:#111;border:0;padding:14px;font-family:inherit;font-size:15px;letter-spacing:2px;cursor:pointer;border-radius:6px">LOG IN</button>
     <div class="hint" id="auth-err" style="color:#e2554a;min-height:1.2em"></div>
     <!-- EMAIL (Resend): komunikaty "sprawdz skrzynke" / "link wyslany" -->
@@ -689,6 +690,7 @@
     }
     function showLoggedIn(email){
       document.getElementById("auth").style.display = "none";
+      try { setPassVisible(false); } catch(e){}
       document.getElementById("whoami").style.display = "";
       document.getElementById("whoami-email").textContent = email || "";
       document.getElementById("start").style.display = "";   // panel "NEW GAME"
@@ -728,7 +730,18 @@
       document.getElementById("auth-err").textContent = "";
       document.getElementById("auth-resend").style.display = "none";
       authMsg("");
+      setPassVisible(false);   // przy kazdej zmianie ekranu haslo wraca do gwiazdek
+      document.getElementById("auth-show").style.display = (m === "forgot") ? "none" : "block";
     }
+    // pokaz / ukryj haslo
+    function setPassVisible(v){
+      document.getElementById("auth-pass").type = v ? "text" : "password";
+      document.getElementById("auth-show").textContent = v ? "hide password" : "show password";
+    }
+    document.getElementById("auth-show").onclick = function(e){
+      e.preventDefault();
+      setPassVisible(document.getElementById("auth-pass").type === "password");
+    };
     document.getElementById("auth-switch").onclick = function(e){ e.preventDefault(); setAuthMode(authMode === "login" ? "signup" : "login"); };
     document.getElementById("auth-forgot").onclick = function(e){ e.preventDefault(); setAuthMode("forgot"); };
     // ponowne wyslanie maila z potwierdzeniem
