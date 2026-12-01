@@ -2499,8 +2499,11 @@
 
         let favP = null, favN = 0;
         for (const p in pCount){ if (pCount[p] > favN){ favN = pCount[p]; favP = p; } }
+        // ULUBIENIEC tylko gdy ktos sie powtorzyl (min. 2 sklady) — inaczej to "pierwszy z listy", nie ulubieniec
+        if (favN < 2){ favP = null; favN = 0; }
         let deepP = null, deepT = null;
-        for (const p in pTeams){ if (pTeams[p].size === 1 && isDeepCutTV(p)){ deepP = p; deepT = nameById[Array.from(pTeams[p])[0]]; break; } }
+        // DEEP CUT nigdy ten sam zawodnik co ulubieniec
+        for (const p in pTeams){ if (p !== favP && pTeams[p].size === 1 && isDeepCutTV(p)){ deepP = p; deepT = nameById[Array.from(pTeams[p])[0]]; break; } }
         const wc = {}; Object.keys(roundBest).forEach(function(rid){ const tid = roundBest[rid].tid; wc[tid] = (wc[tid] || 0) + 1; });
         let mostTid = null, mostN = 0;
         for (const tid in wc){ if (wc[tid] > mostN){ mostN = wc[tid]; mostTid = tid; } }
