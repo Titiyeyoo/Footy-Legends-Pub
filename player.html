@@ -120,6 +120,9 @@
       <div id="fe-beststory" style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)"></div>
     </div>
     <div style="color:#8a8576;font-family:var(--px);font-size:9px;letter-spacing:1px;line-height:2;margin-top:16px">Final table is on the big screen.<br>Thanks for playing.</div>
+    <!-- NEW NIGHT: host zresetowal pokoj (ten sam kod) -> gracz moze dolaczyc od nowa (nowa nazwa). Pojawia sie dopiero po resecie. -->
+    <style>@keyframes feAgainPulse{0%,100%{box-shadow:0 0 0 0 rgba(233,196,106,.55)}50%{box-shadow:0 0 0 10px rgba(233,196,106,0)}}</style>
+    <button id="fe-again" type="button" style="display:none;margin:18px auto 0;width:100%;max-width:330px;background:#e9c46a;color:#111;border:0;border-radius:8px;padding:16px 12px;font-family:var(--px);font-size:11px;letter-spacing:1px;line-height:1.6;cursor:pointer;animation:feAgainPulse 1.6s ease-in-out infinite">NEW GAME STARTING<br>JOIN AGAIN</button>
   </div>
 
  </div>
@@ -547,6 +550,17 @@ function isDeepCutTV(n){ return !STARS.has(n) && !NARR_NAMES.has(n); }
         renderEndCard();   // AKT B: osobista karta (radar + typ + najlepsza historia)
         try { localStorage.removeItem("fl_xad_draft"); } catch(e){}
         try { window.scrollTo(0,0); } catch(e){}
+      }
+      return;
+    }
+
+    // NEW NIGHT po zakonczonej nocy: druzyna tego telefonu zostala skasowana -> NIE wracamy do gry starym zespolem.
+    // Karta z radarem zostaje; pod nia pojawia sie przycisk JOIN AGAIN (join.html pokaze formularz z nazwa).
+    if (ended){
+      const ag = document.getElementById("fe-again");
+      if (ag && ag.style.display === "none"){
+        ag.onclick = function(){ location.href = "join.html?room=" + encodeURIComponent(CODE); };
+        ag.style.display = "block";
       }
       return;
     }
