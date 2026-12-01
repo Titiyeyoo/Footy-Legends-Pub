@@ -154,6 +154,10 @@
         return;
       }
       room = data;
+      // noc zakonczona (END TONIGHT): nowy gosc od razu widzi komunikat (baza i tak odmowi w join_team)
+      if (!returning && room.status === "ended"){
+        document.getElementById("err").textContent = "Tonight\u2019s game has finished \u2014 ask the bar when the next one starts.";
+      }
       // Pewnosc po room.id: kod sie zgadzal, ale to INNY odpalony pokoj (inny UUID) →
       // ten gosc jest tak naprawde nowym graczem, przelaczamy na formularz.
       if (returning && String(savedRoomId) !== String(room.id)){
@@ -206,6 +210,7 @@
         let msg = "Could not join \u2014 try again.";
         if (/name_taken/.test(m))          msg = "That name is already taken tonight \u2014 pick another one.";
         else if (/room_full/.test(m))      msg = "This room is full.";
+        else if (/room_ended/.test(m))     msg = "Tonight\u2019s game has finished \u2014 ask the bar when the next one starts.";
         else if (/room_not_found/.test(m)) msg = "Room not found. Check the code.";
         else if (/bad_name/.test(m))       msg = "Team name: 1\u201314 characters.";
         document.getElementById("err").textContent = msg;
