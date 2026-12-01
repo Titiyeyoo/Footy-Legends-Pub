@@ -194,28 +194,25 @@
       const name = document.getElementById("name").value.trim();
       if (!name){ document.getElementById("err").textContent = "Enter a team name."; return; }
       if (!room){ document.getElementById("err").textContent = "Room not ready yet — try again."; return; }
-      // BLOKADA DUPLIKATU: dwie druzyny o tej samej nazwie sa nie do rozroznienia na TV.
-      // Sprawdzamy BEZ wielkosci liter i bez spacji na koncach ("Reds" == "reds " == "REDS").
+      // DOLACZENIE PRZEZ BAZE (krok 1b): join_team sprawdza pokoj, nazwe, duplikat (bez wielkosci liter) i limit 30 druzyn,
+      // a token druzyny oddaje tylko temu telefonowi (w tabeli teams tokenow juz nie ma).
       const btnJoin = document.getElementById("join");
       const label = btnJoin.textContent;
-      btnJoin.disabled = true; btnJoin.textContent = "CHECKING\u2026";
-      try {
-        const { data: taken, error: cErr } = await db.from("teams").select("name").eq("room_id", room.id);
-        if (!cErr && Array.isArray(taken)){
-          const norm = name.toLowerCase();
-          const clash = taken.some(function(t){ return (t.name||"").trim().toLowerCase() === norm; });
-          if (clash){
-            document.getElementById("err").textContent = "That name is already taken tonight \u2014 pick another one.";
-            btnJoin.disabled = false; btnJoin.textContent = label;
-            return;
-          }
-        }
-      } catch(e){}
+      btnJoin.disabled = true; btnJoin.textContent = "JOINING\u2026";
+      const { data, error } = await db.rpc("join_team", { p_room_id: room.id, p_name: name });
       btnJoin.disabled = false; btnJoin.textContent = label;
-      const { data, error } = await db.from("teams").insert({ room_id: room.id, name: name, role: "team" }).select().single();
-      if (error){ document.getElementById("err").textContent = error.message; return; }
+      if (error || !data || !data.id){
+        const m = (error && error.message) || "";
+        let msg = "Could not join \u2014 try again.";
+        if (/name_taken/.test(m))          msg = "That name is already taken tonight \u2014 pick another one.";
+        else if (/room_full/.test(m))      msg = "This room is full.";
+        else if (/room_not_found/.test(m)) msg = "Room not found. Check the code.";
+        else if (/bad_name/.test(m))       msg = "Team name: 1\u201314 characters.";
+        document.getElementById("err").textContent = msg;
+        return;
+      }
       localStorage.setItem("fl_team_id", data.id);
-      localStorage.setItem("fl_team_token", data.token || "");   // sekret drużyny (RLS: telefon edytuje tylko swój wpis)
+      localStorage.setItem("fl_team_token", data.token || "");   // sekret drużyny — z join_team (krok 1b)
       localStorage.setItem("fl_room_id", room.id);
       localStorage.setItem("fl_team_name", name);
       localStorage.setItem("fl_room_code", code);
