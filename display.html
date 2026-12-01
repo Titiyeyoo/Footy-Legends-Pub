@@ -2404,7 +2404,7 @@
       box.className = "pd-wrap";
       const kolumny = {};
       const usedSubs = {};   // per typ: nie powtarzaj tej samej linii na jednym ekranie
-      uklad.forEach(function(u){
+      uklad.filter(function(u){ return u.miejsce <= n; }).forEach(function(u){   // 1–2 druzyny: tylko istniejace miejsca
         const t = ranked[u.miejsce-1];
         let svg = "", typ = null;
         try {
@@ -2437,7 +2437,7 @@
 
       // wariant STATYCZNY (host wraca do radarow z summary): wszystko od razu, bez animacji/konfetti
       if (instant){
-        kolumny[3].classList.add("in"); kolumny[2].classList.add("in"); kolumny[1].classList.add("in");
+        [3,2,1].forEach(function(m){ if (kolumny[m]) kolumny[m].classList.add("in"); });
         el("rv-crown").classList.add("shown");
         buildFinaleTicker(ranked);   // ticker reszty tabeli (4+)
         return;
@@ -2445,8 +2445,8 @@
 
       await sleep(400);
       // 3) wejscie: 3. -> 2. -> zwyciezca (ostatni beat), korona razem ze zwyciezca
-      kolumny[3].classList.add("in"); await sleep(2600);
-      kolumny[2].classList.add("in"); await sleep(2600);
+      if (kolumny[3]){ kolumny[3].classList.add("in"); await sleep(2600); }
+      if (kolumny[2]){ kolumny[2].classList.add("in"); await sleep(2600); }
       el("rv-crown").classList.add("shown");
       kolumny[1].classList.add("in");
       await sleep(900);          // kolumna zwyciezcy wjechala (tranzycja .55s), wynik widoczny
@@ -2587,8 +2587,8 @@
         rvClear();
 
         const n = ranked.length;
-        // 3+ DRUZYN: ogon (przy animacji) + PODIUM z radarami TOP 3
-        if (n >= 3){ await finalePodium(ranked, skladyD, roundIds.length, instant); busy = false; return; }
+        // PODIUM z radarami: 3+ druzyn = TOP 3 (+ ogon przy animacji); 1–2 druzyny = podium z tyloma miejscami, ile druzyn (2026-12-01)
+        if (n >= 1){ await finalePodium(ranked, skladyD, roundIds.length, instant); busy = false; return; }
         const rows = [];
         for (let r=1; r<=n; r++){
           const row = document.createElement("div");
