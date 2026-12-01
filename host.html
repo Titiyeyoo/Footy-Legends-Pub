@@ -47,19 +47,27 @@
 
   <!-- ===== BRAMA LOGOWANIA (Etap 1: tylko zalogowany host tworzy gre) ===== -->
   <div id="auth" class="card" style="display:none;max-width:420px">
-    <div class="sub" style="margin-bottom:16px">HOST LOGIN</div>
+    <div class="sub" id="auth-title" style="margin-bottom:16px">HOST LOGIN</div>
+    <!-- KONTA PUBOW (krok 2A): nazwa pubu widoczna tylko przy zakladaniu konta -->
+    <input id="auth-pub" type="text" placeholder="pub name" autocomplete="organization" maxlength="60"
+           style="display:none;width:100%;padding:14px;margin-bottom:10px;font-family:inherit;font-size:15px;background:#132013;border:1px solid #2a4;color:var(--text);border-radius:6px;box-sizing:border-box">
     <input id="auth-email" type="email" placeholder="email" autocomplete="username"
            style="width:100%;padding:14px;margin-bottom:10px;font-family:inherit;font-size:15px;background:#132013;border:1px solid #2a4;color:var(--text);border-radius:6px;box-sizing:border-box">
     <input id="auth-pass" type="password" placeholder="password" autocomplete="current-password"
            style="width:100%;padding:14px;margin-bottom:14px;font-family:inherit;font-size:15px;background:#132013;border:1px solid #2a4;color:var(--text);border-radius:6px;box-sizing:border-box">
     <button id="auth-btn" style="width:100%;background:var(--gold);color:#111;border:0;padding:14px;font-family:inherit;font-size:15px;letter-spacing:2px;cursor:pointer;border-radius:6px">LOG IN</button>
     <div class="hint" id="auth-err" style="color:#e2554a;min-height:1.2em"></div>
+    <div class="hint" style="margin-top:6px;line-height:1.8">
+      <a href="#" id="auth-switch" style="color:var(--gold)">New pub? Create an account</a><br>
+      <span id="auth-forgot">Forgot your password? Email <span style="color:var(--gold)">hello@elevenafterdark.com</span></span>
+    </div>
   </div>
 
   <!-- pasek wylogowania (widoczny gdy zalogowany) -->
   <div id="whoami" class="hint" style="display:none;margin-bottom:6px">
     <span id="whoami-email"></span> ·
     <a href="#" id="logout" style="color:var(--gold)">log out</a>
+    <div id="pubstatus" style="display:none;margin-top:6px;letter-spacing:1px"></div>
   </div>
 
   <div id="start" class="card" style="display:none">
@@ -381,6 +389,7 @@
       // NIE kasujemy fl_host_room — inaczej po odswiezeniu host nie ma DO CZEGO wrocic
       // i traci NEW NIGHT (musialby zalozyc nowy pokoj = nowy kod, QR i link na TV).
       paintButtons("ended");
+      setTimeout(loadPubStatus, 800);   // KONTA PUBOW: END w darmowym pokoju zuzywa trial
     }
 
     document.getElementById("nextbtn").onclick = nextRound;
@@ -667,6 +676,7 @@
       document.getElementById("whoami").style.display = "";
       document.getElementById("whoami-email").textContent = email || "";
       document.getElementById("start").style.display = "";   // panel "NEW GAME"
+      loadPubStatus();                                        // KONTA PUBOW: pasek darmowego wieczoru
       restoreGame();                                          // wroc do trwajacej gry (jesli jest)
     }
 
@@ -681,6 +691,39 @@
       if (data) enterRoom(data);
     }
 
+    // ===== KONTA PUBOW (krok 2A): rejestracja + status darmowego wieczoru =====
+    let authMode = "login";   // "login" | "signup"
+    function setAuthMode(m){
+      authMode = m;
+      const su = (m === "signup");
+      document.getElementById("auth-title").textContent = su ? "CREATE A PUB ACCOUNT" : "HOST LOGIN";
+      document.getElementById("auth-pub").style.display = su ? "" : "none";
+      document.getElementById("auth-btn").textContent = su ? "CREATE ACCOUNT" : "LOG IN";
+      document.getElementById("auth-switch").textContent = su ? "Already have an account? Log in" : "New pub? Create an account";
+      document.getElementById("auth-pass").setAttribute("autocomplete", su ? "new-password" : "current-password");
+      document.getElementById("auth-err").textContent = "";
+    }
+    document.getElementById("auth-switch").onclick = function(e){ e.preventDefault(); setAuthMode(authMode === "login" ? "signup" : "login"); };
+    try { if (new URLSearchParams(location.search).get("signup") === "1") setAuthMode("signup"); } catch(e){}
+
+    // status konta pubu (tylko INFORMACJA w czesci A — blokady dojda w czesci B)
+    async function loadPubStatus(){
+      const box = document.getElementById("pubstatus"); if (!box) return;
+      try {
+        const { data: s } = await db.auth.getSession();
+        const uid = s && s.session && s.session.user && s.session.user.id;
+        if (!uid){ box.style.display = "none"; return; }
+        const { data: pub } = await db.from("pubs").select("pub_name,status,trial_ended_at").eq("id", uid).maybeSingle();
+        if (!pub){ box.style.display = "none"; return; }
+        let txt = "", col = "var(--dim)";
+        if (pub.status === "trial" && !pub.trial_ended_at){ txt = "★ FREE NIGHT · play as many rounds as you like — it ends when you press END TONIGHT"; col = "var(--gold)"; }
+        else if (pub.status === "trial"){ txt = "Your free night is done. To keep playing, email hello@elevenafterdark.com"; col = "#e9a13a"; }
+        else if (pub.status === "blocked"){ txt = "This account is paused. Email hello@elevenafterdark.com"; col = "#e2554a"; }
+        if (pub.pub_name){ document.getElementById("whoami-email").textContent = pub.pub_name + " · " + (s.session.user.email || ""); }
+        box.textContent = txt; box.style.color = col; box.style.display = txt ? "" : "none";
+      } catch(e){ box.style.display = "none"; }
+    }
+
     // logowanie email+haslo
     document.getElementById("auth-btn").onclick = async function(){
       const email = document.getElementById("auth-email").value.trim();
@@ -689,6 +732,19 @@
       const btn   = document.getElementById("auth-btn");
       err.textContent = "";
       if (!email || !pass){ err.textContent = "Enter email and password."; return; }
+      if (authMode === "signup"){
+        const pubName = document.getElementById("auth-pub").value.trim();
+        if (!pubName){ err.textContent = "Enter your pub name."; return; }
+        if (pass.length < 8){ err.textContent = "Password needs at least 8 characters."; return; }
+        btn.disabled = true; btn.textContent = "CREATING\u2026";
+        const { data: su, error: suErr } = await db.auth.signUp({ email: email, password: pass, options: { data: { pub_name: pubName } } });
+        btn.disabled = false; btn.textContent = "CREATE ACCOUNT";
+        if (suErr){ err.textContent = suErr.message; return; }
+        if (!su || !su.session){ err.textContent = "Account created \u2014 now log in."; setAuthMode("login"); return; }
+        document.getElementById("auth-pass").value = "";
+        showLoggedIn(su.user && su.user.email);
+        return;
+      }
       btn.disabled = true; btn.textContent = "LOGGING IN…";
       const { data, error } = await db.auth.signInWithPassword({ email: email, password: pass });
       btn.disabled = false; btn.textContent = "LOG IN";
