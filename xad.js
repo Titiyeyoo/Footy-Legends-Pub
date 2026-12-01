@@ -103,6 +103,14 @@ const NARRATIVES = {
   eagles:{name:"EAGLES RISING",desc:"Crystal Palace's most exciting young crop in years",emoji:"🦅",cat:"club",iconic:4,players:["Dean Henderson","Marc Guehi","Tyrick Mitchell","Joel Ward","Adam Wharton","Eberechi Eze","Nathaniel Clyne","Will Hughes","Eddie Nketiah","Ben Chilwell"],myth:"none"},
   citydynasty:{name:"CITY DYNASTY",desc:"Guardiola's relentless blue machine",emoji:"🏙️",cat:"club",iconic:3,players:["Phil Foden","John Stones","Kyle Walker","Jack Grealish","Kalvin Phillips","Raheem Sterling","Fabian Delph","James Milner","Joe Hart","Rico Lewis","James Trafford","Nico O'Reilly"],myth:"dominant"},
 
+  // ── 2026-12-01: 7 nowych narracji klubowych (pub) — prog club=4, myth none ──
+  arsenal71:{name:"THE DOUBLE STANDARD",desc:"Arsenal's first Double — league and cup in one season",emoji:"✌️",cat:"club",iconic:3,players:["Charlie George","Ray Kennedy","Frank McLintock","Bob McNab","Peter Simpson","Peter Storey","Bob Wilson"],myth:"none"},
+  westham80:{name:"THE LAST OUTSIDERS",desc:"The Second Division side who won the FA Cup",emoji:"⚒️",cat:"club",iconic:3,players:["Phil Parkes","Frank Lampard Sr","Alvin Martin","Alan Devonshire","Paul Allen","Stuart Pearson","David Cross","Trevor Brooking"],myth:"none"},
+  ipswich81:{name:"THE ROBSON REVOLUTION",desc:"Bobby Robson's Ipswich, UEFA Cup winners",emoji:"🚜",cat:"club",iconic:3,players:["Mick Mills","Steve McCall","Russell Osman","Terry Butcher","Paul Mariner","Eric Gates","Kevin Beattie"],myth:"none"},
+  villa82:{name:"THE EUROPEAN BREAKTHROUGH",desc:"Aston Villa's European Cup winners",emoji:"🧤",cat:"club",iconic:4,players:["Jimmy Rimmer","Colin Gibson","Tony Morley","Gordon Cowans","Paul Birch","Peter Withe","Gary Shaw"],myth:"none"},
+  wenger:{name:"THE WENGER DOUBLE YEARS",desc:"Wenger's Arsenal, Double winners in 1998 and 2002",emoji:"🧱",cat:"club",iconic:3,players:["David Seaman","Lee Dixon","Nigel Winterburn","Tony Adams","Steve Bould","Martin Keown","David Platt","Ray Parlour","Ian Wright","Sol Campbell","Ashley Cole"],myth:"none"},
+  munich:{name:"THE MUNICH NIGHT",desc:"Chelsea's Champions League winners in Munich",emoji:"🍺",cat:"club",iconic:4,players:["Ashley Cole","Frank Lampard","John Terry","Gary Cahill","Daniel Sturridge","Ryan Bertrand"],myth:"none"},
+  longwait:{name:"THE LONG WAIT",desc:"Liverpool's first league title in thirty years",emoji:"🕰️",cat:"club",iconic:3,players:["Trent Alexander-Arnold","Joe Gomez","Jordan Henderson","James Milner","Alex Oxlade-Chamberlain","Adam Lallana","Curtis Jones"],myth:"none"},
   leedsrevie:{name:"LEEDS REVIE",desc:"Revie's ruthless, brilliant, bad-tempered Leeds",emoji:"⚔️",cat:"club",iconic:4,players:["Paul Reaney","Terry Cooper","Jack Charlton","Norman Hunter","Allan Clarke","Mick Jones","Paul Madeley","Trevor Cherry"],myth:"none"},
   crazygang:{name:"CRAZY GANG ENERGY",desc:"Wimbledon's fearless misfits",emoji:"⚡",cat:"egg",iconic:5,players:["Dave Beasant","Dennis Wise","John Fashanu","Alan Cork","Wally Downes","Eric Young","Andy Thorn","Brian Gayle","Carlton Fairweather"],myth:"none"},
 
@@ -947,6 +955,13 @@ const NARR_TAGLINES = {
   gaffers:["They played. Then they took the dugout.","Captains, leaders, and future managers.","The ones who came back with a clipboard."],
   centurions:["A hundred caps. Almost nobody gets there.","Ten decades, eleven legends, one club.","Century-makers in the white shirt."],
   goalscorers:["If there was a goal in it, they found it.","Eleven players. One job. Score.","Born to put the ball in the net."],
+  arsenal71:["League and Cup. Arsenal's first Double.","Charlie George, flat on his back at Wembley.","Won the title at White Hart Lane. Then the Cup."],
+  westham80:["Second Division. FA Cup winners.","Brooking's header beat Arsenal at Wembley.","The last club from outside the top flight to lift the Cup."],
+  ipswich81:["Bobby Robson's Ipswich conquered Europe.","UEFA Cup winners from a small Suffolk town.","Before England, Robson built this."],
+  villa82:["Champions of Europe. From Birmingham.","Withe's shin, Spink's gloves, Rotterdam glory.","League champions, then kings of Europe."],
+  wenger:["The famous back four meets a French revolution.","Two Doubles. One unforgettable dressing room.","Old Arsenal steel, Wenger's new ideas."],
+  munich:["Munich 2012. Chelsea's night of nights.","Out of nowhere, champions of Europe.","Penalties in Munich. Chelsea finally did it."],
+  longwait:["Thirty years waiting. Then the title.","The wait is over at Anfield.","Champions of England. Finally."],
   mixed:["No era, no theme — just your gut.","Your own blend. No rulebook.","A team only you would pick."],
 };
 const ARCH_TAGLINES = {
@@ -1114,6 +1129,13 @@ const STORY_INFO = {
   gaffers:{e:"🎩",n:"THE GAFFERS",tier:"common"},
   centurions:{e:"💯",n:"THE 100 CLUB",tier:"common"},
   goalscorers:{e:"⚽",n:"GOALSCORERS",tier:"legendary"},
+  arsenal71:{e:"✌️",n:"THE DOUBLE STANDARD",tier:"rare"},
+  westham80:{e:"⚒️",n:"THE LAST OUTSIDERS",tier:"rare"},
+  ipswich81:{e:"🚜",n:"THE ROBSON REVOLUTION",tier:"rare"},
+  villa82:{e:"🧤",n:"THE EUROPEAN BREAKTHROUGH",tier:"rare"},
+  wenger:{e:"🧱",n:"THE WENGER DOUBLE YEARS",tier:"common"},
+  munich:{e:"🍺",n:"THE MUNICH NIGHT",tier:"common"},
+  longwait:{e:"🕰️",n:"THE LONG WAIT",tier:"common"},
 };
 try{
   window.FL_STORY_INFO = STORY_INFO;
