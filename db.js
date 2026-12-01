@@ -6,6 +6,7 @@
    Changes since 796: +35 missing squad players, +5 WC 2026, -3 nationality (Wes Morgan/Andy King/Mark Hughes), +29 fixes (21 era + 6 position + 3 nationality removals).
    Club-accuracy audit (era M, prog: 0-1 wystepow w PL): -4 club tags (Brewster/Liverpool, Harwood-Bellis/Man City, Doyle/Man City, Mengi/Man Utd), -2 players (Gavin Hoyte, Brooke Norton-Cuffy).
    2026-12-01: era G->C (careers mainly 1965-1990): Bob Wilson, Phil Parkes, Frank Lampard Sr, Alvin Martin, Alan Devonshire, David Cross, Gordon Cowans, Tony Morley, Peter Withe, Gary Shaw, Jimmy Rimmer, Colin Gibson, Russell Osman, Eric Gates; Alvin Martin MF/CM -> DF/CB.
+   2026-12-01: +14 young England players (Ngumoha, McAidoo, Braithwaite, Mfuni, M. Moore, Nyoni, Rigg, Lacey, Hemmings, H. Armstrong, Heaven, Acheampong, Dibling, T. George); Max Dowman fixed -> Arsenal MF/AM. Total 818.
    Schema: { n: name, a: [aliases], e: era (C|G|M), p: pos (GK|DF|MF|FW), pos: detailed pos (CB|LB|RB|CM|DM|AM|RW|LW|ST), c: [clubs] }
    Era: C=1960-1990, G=1990-2010, M=2010-NOW
    ════════════════════════════════════════════════════════════════════ */
@@ -733,7 +734,7 @@ var DB = [
   {n:"Myles Lewis-Skelly",a:["lewis-skelly","myles lewis-skelly"],e:"M",p:"DF",pos:"LB",c:["arsenal"]},
   {n:"Ethan Nwaneri",a:["nwaneri","ethan nwaneri"],e:"M",p:"MF",pos:"CM",c:["arsenal"]},
   {n:"Liam Delap",a:["delap","liam delap"],e:"M",p:"FW",pos:"ST",c:["ipswich","man city"]},
-  {n:"Max Dowman",a:["max dowman"],e:"M",p:"FW",pos:"ST",c:["aston villa"]},
+  {n:"Max Dowman",a:["dowman","max dowman"],e:"M",p:"MF",pos:"AM",c:["arsenal"]},
   {n:"Ashley Phillips",a:["ashley phillips"],e:"M",p:"DF",pos:"CB",c:["tottenham","blackburn"]},
   {n:"Jayden Danns",a:["jayden danns"],e:"M",p:"FW",pos:"ST",c:["liverpool"]},
   {n:"Carney Chukwuemeka",a:["chukwuemeka","carney chukwuemeka"],e:"M",p:"MF",pos:"CM",c:["chelsea","aston villa"]},
@@ -832,7 +833,22 @@ var DB = [
   {n:"Dan Burn",a:["dan burn","burn"],e:"M",p:"DF",pos:"CB",c:["newcastle","brighton","wigan"]},
   {n:"Tino Livramento",a:["livramento","tino livramento"],e:"M",p:"DF",pos:"RB",c:["newcastle","southampton"]},
   {n:"Nico O'Reilly",a:["o'reilly","nico o'reilly","oreilly"],e:"M",p:"DF",pos:"LB",c:["man city"]},
-  {n:"Djed Spence",a:["spence","djed spence"],e:"M",p:"DF",pos:"RB",c:["tottenham","middlesbrough","nottingham forest"]}];
+  {n:"Djed Spence",a:["spence","djed spence"],e:"M",p:"DF",pos:"RB",c:["tottenham","middlesbrough","nottingham forest"]},
+  // ═══ 2026-12-01: young England talents (14) ═══
+  {n:"Rio Ngumoha",a:["ngumoha","rio ngumoha"],e:"M",p:"MF",pos:"LW",c:["liverpool"]},
+  {n:"Ryan McAidoo",a:["mcaidoo","ryan mcaidoo"],e:"M",p:"MF",pos:"LW",c:["man city"]},
+  {n:"Kaden Braithwaite",a:["braithwaite","kaden braithwaite"],e:"M",p:"DF",pos:"CB",c:["man city"]},
+  {n:"Stephen Mfuni",a:["mfuni","stephen mfuni"],e:"M",p:"DF",pos:"CB",c:["man city","coventry"]},
+  {n:"Mikey Moore",a:["mikey moore"],e:"M",p:"MF",pos:"AM",c:["tottenham"]},
+  {n:"Trey Nyoni",a:["nyoni","trey nyoni"],e:"M",p:"MF",pos:"CM",c:["liverpool"]},
+  {n:"Chris Rigg",a:["rigg","chris rigg"],e:"M",p:"MF",pos:"AM",c:["sunderland"]},
+  {n:"Shea Lacey",a:["lacey","shea lacey"],e:"M",p:"MF",pos:"RW",c:["man utd"]},
+  {n:"George Hemmings",a:["hemmings","george hemmings"],e:"M",p:"MF",pos:"CM",c:["aston villa"]},
+  {n:"Harrison Armstrong",a:["harrison armstrong"],e:"M",p:"MF",pos:"CM",c:["everton"]},
+  {n:"Ayden Heaven",a:["ayden heaven"],e:"M",p:"DF",pos:"CB",c:["man utd"]},
+  {n:"Josh Acheampong",a:["acheampong","josh acheampong"],e:"M",p:"DF",pos:"CB",c:["chelsea"]},
+  {n:"Tyler Dibling",a:["dibling","tyler dibling"],e:"M",p:"MF",pos:"RW",c:["everton","southampton"]},
+  {n:"Tyrique George",a:["tyrique george"],e:"M",p:"MF",pos:"LW",c:["everton","chelsea"]}];
 
 // Expose to window scope explicitly (in case of script type="module" or strict mode)
 if (typeof window !== "undefined") window.DB = DB;
