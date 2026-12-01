@@ -72,6 +72,7 @@
 
   <div id="start" class="card" style="display:none">
     <button id="newgame">NEW GAME</button>
+    <div id="pub-locked" class="hint" style="display:none;color:#e9a13a;font-size:14px;line-height:1.7;margin-top:0">Your free night is done.<br>To keep playing, email <span style="color:var(--gold)">hello@elevenafterdark.com</span></div>
     <div class="hint">Click to create a room. A code + QR will appear. Phones scan the QR (or open the link) to join.</div>
   </div>
 
@@ -420,7 +421,13 @@
       }
       const code = makeCode();
       const { data, error } = await db.from("rooms").insert({ code: code, status: "lobby" }).select().single();
-      if (error){ alert("Could not create room: " + error.message); return; }
+      if (error){
+        if (/row-level security|violates/i.test(error.message || "")){   // KONTA PUBOW: baza odmowila (trial zuzyty / konto wstrzymane)
+          await askConfirm("FREE NIGHT USED", "Your free night is done.<br>To keep playing, email<br>hello@elevenafterdark.com", "OK");
+          loadPubStatus(); return;
+        }
+        alert("Could not create room: " + error.message); return;
+      }
       enterRoom(data);
     }
 
@@ -633,6 +640,7 @@
       if (status === "ended"){
         ri.style.display = ""; ri.textContent = "\u{1F3C1} NIGHT ENDED \u00b7 OVERALL TABLE ON THE BIG SCREEN";
         if (nnb) nnb.style.display = "";     // wyjscie ze slepego zaulka — bez odswiezania strony
+        { const _nn = document.getElementById("newnightbtn"); if (_nn) _nn.style.display = PUB_CAN_PLAY ? "" : "none"; }   // KONTA PUBOW
         if (typeof endToggleActive === "function") endToggleActive("radars");   // END pokazuje najpierw radary
         return;
       }
@@ -706,7 +714,17 @@
     document.getElementById("auth-switch").onclick = function(e){ e.preventDefault(); setAuthMode(authMode === "login" ? "signup" : "login"); };
     try { if (new URLSearchParams(location.search).get("signup") === "1") setAuthMode("signup"); } catch(e){}
 
-    // status konta pubu (tylko INFORMACJA w czesci A — blokady dojda w czesci B)
+    // status konta pubu. Czesc B: interfejs chowa NEW GAME / NEW NIGHT, gdy pub nie moze grac dalej.
+    // (Prawdziwa blokada siedzi w BAZIE — to tylko zeby nie klikac w cos, co i tak zostanie odrzucone.)
+    let PUB_CAN_PLAY = true;
+    function applyPubLock(){
+      const ng = document.getElementById("newgame"), lk = document.getElementById("pub-locked"), nn = document.getElementById("newnightbtn");
+      if (ng) ng.style.display = PUB_CAN_PLAY ? "" : "none";
+      if (lk) lk.style.display = PUB_CAN_PLAY ? "none" : "";
+      const hint = ng && ng.parentNode ? ng.parentNode.querySelector(".hint:not(#pub-locked)") : null;
+      if (hint) hint.style.display = PUB_CAN_PLAY ? "" : "none";
+      if (nn) nn.style.display = PUB_CAN_PLAY ? "" : "none";
+    }
     async function loadPubStatus(){
       const box = document.getElementById("pubstatus"); if (!box) return;
       try {
@@ -721,6 +739,8 @@
         else if (pub.status === "blocked"){ txt = "This account is paused. Email hello@elevenafterdark.com"; col = "#e2554a"; }
         if (pub.pub_name){ document.getElementById("whoami-email").textContent = pub.pub_name + " · " + (s.session.user.email || ""); }
         box.textContent = txt; box.style.color = col; box.style.display = txt ? "" : "none";
+        PUB_CAN_PLAY = (pub.status === "active") || (pub.status === "trial" && !pub.trial_ended_at);
+        applyPubLock();
       } catch(e){ box.style.display = "none"; }
     }
 
