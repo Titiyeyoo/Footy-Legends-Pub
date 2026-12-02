@@ -817,7 +817,8 @@ function isDeepCutTV(n){ return !STARS.has(n) && !NARR_NAMES.has(n); }
         tEl.innerHTML = '<div style="color:#e9c46a;font-family:\'Press Start 2P\',monospace;font-size:13px;letter-spacing:1px;text-shadow:0 0 12px rgba(233,196,106,.35)">' + _esc(radar.typ.name || "") + '</div>'
           + (sub ? '<div style="color:#8a8576;font-size:13px;line-height:1.4;margin-top:8px">' + _esc(sub) + '</div>' : '');
       }
-      // STATYSTYKI (2026-12-02): srednia na zagrana runde, najlepsza runda, znalezione historie. Bez miejsca w tabeli.
+      // STATYSTYKI (2026-12-02): srednia na zagrana runde + znalezione historie. Bez miejsca w tabeli.
+      // "Najlepsza runda" usunieta (decyzja Pawla) — karta ma juz BEST STORY OF THE NIGHT.
       try {
         var stEl = document.getElementById("fe-stats");
         var played = 0, sum = 0, bestSc = -1, bestRn = null, storiesN = 0;
@@ -837,7 +838,6 @@ function isDeepCutTV(n){ return !STARS.has(n) && !NARR_NAMES.has(n); }
           }
           stEl.innerHTML = '<div style="display:flex;gap:8px;text-align:center">'
             + stat(avg, "AVG PTS<br>PER ROUND")
-            + stat(bestSc, "BEST ROUND" + (bestRn ? "<br>(ROUND " + bestRn + ")" : ""))
             + stat(storiesN, "STOR" + (storiesN === 1 ? "Y" : "IES") + "<br>FOUND")
             + '</div>'
             + '<div style="color:#8a8576;font-size:12px;margin-top:10px">' + played + ' round' + (played === 1 ? "" : "s") + ' played</div>';
