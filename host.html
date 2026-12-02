@@ -81,8 +81,7 @@
   <!-- pasek wylogowania (widoczny gdy zalogowany) -->
   <div id="whoami" class="hint" style="display:none;margin-bottom:6px">
     <span id="whoami-email"></span> ·
-    <a href="#" id="logout" style="color:var(--gold)">log out</a> ·
-    <a href="#" id="delacct" style="color:var(--dim)">delete account</a>
+    <a href="#" id="logout" style="color:var(--gold)">log out</a>
     <div id="pubstatus" style="display:none;margin-top:6px;letter-spacing:1px"></div>
   </div>
 
@@ -168,6 +167,13 @@
         <div id="teamlist"></div>
       </div>
     </div>
+  </div>
+
+  <!-- STOPKA (2026-12-02): Terms / Privacy / usuniecie konta — na dole, z dala od przyciskow gry. Tylko dla zalogowanego. -->
+  <div id="hostfoot" class="hint" style="display:none;margin-top:40px;padding-top:14px;border-top:1px solid rgba(233,196,106,.12);font-size:11px;letter-spacing:1px">
+    <a href="terms.html" target="_blank" rel="noopener" style="color:var(--dim)">Terms</a> &middot;
+    <a href="privacy.html" target="_blank" rel="noopener" style="color:var(--dim)">Privacy</a> &middot;
+    <a href="#" id="delacct" style="color:var(--dim)">Delete account</a>
   </div>
 
   <!-- POMOC: FAQ (przycisk "?") -->
@@ -772,6 +778,7 @@
 
     function showLoggedOut(){
       document.getElementById("helpbtn").style.display = "none";
+      document.getElementById("hostfoot").style.display = "none";
       showHowto(false); openFaq(false);
       document.getElementById("auth").style.display = "";
       document.getElementById("whoami").style.display = "none";
@@ -785,6 +792,7 @@
       document.getElementById("whoami-email").textContent = email || "";
       document.getElementById("start").style.display = "";   // panel "NEW GAME"
       document.getElementById("helpbtn").style.display = "inline-flex";   // POMOC: "?" zawsze dla zalogowanego
+      document.getElementById("hostfoot").style.display = "";             // stopka: Terms / Privacy / Delete account
       { let seen = null; try { seen = localStorage.getItem(HOWTO_KEY); } catch(e){} if (!seen) showHowto(true); }   // pierwszy raz na tym urzadzeniu
       loadPubStatus();                                        // KONTA PUBOW: pasek darmowego wieczoru
       restoreGame();                                          // wroc do trwajacej gry (jesli jest)
