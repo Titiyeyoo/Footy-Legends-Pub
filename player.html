@@ -747,8 +747,7 @@ function isDeepCutTV(n){ return !STARS.has(n) && !NARR_NAMES.has(n); }
     const box = document.getElementById("fld-story"); if (!box) return;
     if (storyReal(myStory)){   // teaser TYLKO dla prawdziwej historii; MIXED bez teasera
       box.style.display = "";
-      box.innerHTML = '<div style="color:#e9c46a;font-family:\'Press Start 2P\',monospace;font-size:9px;letter-spacing:1px;line-height:1.9">⚽ A STORY WAS FOUND<br>IN YOUR XI 👀</div>'
-        + '<div style="color:#8a8576;font-size:12px;letter-spacing:1px;margin-top:10px">Watch the big screen…</div>';
+      box.innerHTML = '<div style="color:#e9c46a;font-family:\'Press Start 2P\',monospace;font-size:9px;letter-spacing:1px;line-height:1.9">⚽ A STORY WAS FOUND<br>IN YOUR XI 👀</div>';   // 2026-12-02: bez drugiego "big screen" — linijka pod spodem juz to mowi
     } else { box.style.display = "none"; box.innerHTML = ""; }
   }
   function renderStoryFull(){
