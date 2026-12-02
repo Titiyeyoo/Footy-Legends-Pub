@@ -57,6 +57,7 @@
            style="width:100%;padding:14px;margin-bottom:14px;font-family:inherit;font-size:15px;background:#132013;border:1px solid #2a4;color:var(--text);border-radius:6px;box-sizing:border-box">
     <a href="#" id="auth-show" class="hint" style="display:block;margin:-6px 0 12px;color:var(--gold)">show password</a>
     <button id="auth-btn" style="width:100%;background:var(--gold);color:#111;border:0;padding:14px;font-family:inherit;font-size:15px;letter-spacing:2px;cursor:pointer;border-radius:6px">LOG IN</button>
+    <div class="hint" id="auth-consent" style="display:none;margin-top:10px;line-height:1.6">By creating an account you agree to the <a href="terms.html" target="_blank" rel="noopener" style="color:var(--gold)">Terms</a> and <a href="privacy.html" target="_blank" rel="noopener" style="color:var(--gold)">Privacy notice</a>.</div>
     <div class="hint" id="auth-err" style="color:#e2554a;min-height:1.2em"></div>
     <!-- EMAIL (Resend): komunikaty "sprawdz skrzynke" / "link wyslany" -->
     <div class="hint" id="auth-msg" style="display:none;color:var(--gold);line-height:1.6;margin-top:4px"></div>
@@ -70,7 +71,8 @@
   <!-- pasek wylogowania (widoczny gdy zalogowany) -->
   <div id="whoami" class="hint" style="display:none;margin-bottom:6px">
     <span id="whoami-email"></span> ·
-    <a href="#" id="logout" style="color:var(--gold)">log out</a>
+    <a href="#" id="logout" style="color:var(--gold)">log out</a> ·
+    <a href="#" id="delacct" style="color:var(--dim)">delete account</a>
     <div id="pubstatus" style="display:none;margin-top:6px;letter-spacing:1px"></div>
   </div>
 
@@ -147,6 +149,8 @@
     <div style="max-width:460px;width:100%;background:linear-gradient(180deg,#101a10,#0a120a);border:2px solid var(--gold);border-radius:12px;padding:26px 22px;box-shadow:0 0 40px rgba(233,196,106,.25)">
       <div id="mo-title" style="color:var(--gold);font-size:15px;letter-spacing:3px;text-align:center"></div>
       <div id="mo-body" style="color:#cfcabb;font-size:11px;line-height:2;letter-spacing:1px;margin-top:18px;text-align:center"></div>
+      <input id="mo-input" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false"
+             style="display:none;width:100%;margin-top:16px;padding:12px;font-family:inherit;font-size:16px;letter-spacing:3px;text-align:center;background:#132013;border:1px solid #2a4;color:var(--text);border-radius:6px;box-sizing:border-box">
       <div style="display:flex;gap:10px;margin-top:24px">
         <button id="mo-no" style="flex:1;background:#132013;color:#9a9484;border:1px solid #2a4;padding:15px;font-family:inherit;font-size:13px;letter-spacing:2px;cursor:pointer;border-radius:6px">CANCEL</button>
         <button id="mo-yes" style="flex:1;background:var(--gold);color:#111;border:0;padding:15px;font-family:inherit;font-size:13px;letter-spacing:2px;cursor:pointer;border-radius:6px">CONFIRM</button>
@@ -371,16 +375,24 @@
     }
 
     // Okno potwierdzenia w stylu gry — zwraca Promise<boolean>, zastepuje confirm()
-    function askConfirm(title, body, yesLabel, noLabel){
+    // requireWord (opcjonalnie, 2026-12-02): YES dziala dopiero po wpisaniu tego slowa (np. DELETE) — ochrona przed przypadkiem
+    function askConfirm(title, body, yesLabel, noLabel, requireWord){
       return new Promise(function(resolve){
         const m = document.getElementById("modal");
+        const inp = document.getElementById("mo-input");
         document.getElementById("mo-title").textContent = title;
         document.getElementById("mo-body").innerHTML = body;
         document.getElementById("mo-yes").textContent = yesLabel || "CONFIRM";
         document.getElementById("mo-no").textContent  = noLabel || "CANCEL";
+        if (inp){ inp.value = ""; inp.style.display = requireWord ? "" : "none"; inp.placeholder = requireWord ? ("type " + requireWord) : ""; }
         m.style.display = "flex";
-        function done(v){ m.style.display = "none"; document.onkeydown = null; resolve(v); }
-        document.getElementById("mo-yes").onclick = function(){ done(true); };
+        if (requireWord && inp) setTimeout(function(){ try { inp.focus(); } catch(e){} }, 50);
+        function done(v){ m.style.display = "none"; document.onkeydown = null; if (inp) inp.style.display = "none"; resolve(v); }
+        document.getElementById("mo-yes").onclick = function(){
+          if (requireWord && inp && inp.value.trim().toUpperCase() !== requireWord){ inp.style.borderColor = "#e2554a"; inp.focus(); return; }
+          if (inp) inp.style.borderColor = "#2a4";
+          done(true);
+        };
         document.getElementById("mo-no").onclick  = function(){ done(false); };
         document.onkeydown = function(e){ if (e.key === "Escape") done(false); };
       });
@@ -725,6 +737,7 @@
       const su = (m === "signup");
       document.getElementById("auth-title").textContent = AUTH_TITLE[m];
       document.getElementById("auth-pub").style.display = su ? "" : "none";
+      document.getElementById("auth-consent").style.display = su ? "" : "none";   // zgoda na Terms/Privacy przy rejestracji
       document.getElementById("auth-email").style.display = (m === "newpass") ? "none" : "";
       document.getElementById("auth-pass").style.display = (m === "forgot") ? "none" : "";
       document.getElementById("auth-pass").placeholder = (m === "newpass") ? "new password (min 8 characters)" : "password";
@@ -877,6 +890,27 @@
       if (e.key === "Enter") document.getElementById("auth-btn").click();
     });
 
+    // USUN KONTO (2026-12-02): pub sam kasuje konto, pokoje, druzyny i wyniki (funkcja delete_my_account w bazie).
+    // Zostaje tylko odcisk maila — ponowna rejestracja tym samym mailem nie da drugiej darmowej nocy.
+    document.getElementById("delacct").onclick = async function(e){
+      e.preventDefault();
+      const ok = await askConfirm("\u26A0 DELETE YOUR ACCOUNT?",
+        "This permanently deletes your pub account,<br>your game rooms and all teams and results.<br>It can\u2019t be undone.<br><br>"
+        + "A new account with the same email<br>won\u2019t get another free night.<br>"
+        + "Payment records we must keep by law<br>are kept separately.<br><br>Type <b>DELETE</b> to confirm.",
+        "DELETE ACCOUNT", "CANCEL", "DELETE");
+      if (!ok) return;
+      const { error } = await db.rpc("delete_my_account");
+      if (error){
+        await askConfirm("\u26A0 COULDN\u2019T DELETE", "Something went wrong: <b>" + safe(error.message) + "</b><br><br>Nothing was deleted. Email hello@elevenafterdark.com and we\u2019ll do it for you.", "OK");
+        return;
+      }
+      try { localStorage.removeItem("fl_host_room"); } catch(err){}
+      try { await db.auth.signOut(); } catch(err){}
+      try { sessionStorage.setItem("xad_deleted", "1"); } catch(err){}
+      location.href = location.pathname;   // czysty ekran logowania z komunikatem
+    };
+
     // wylogowanie
     document.getElementById("logout").onclick = async function(e){
       e.preventDefault();
@@ -903,6 +937,7 @@
       }
       else {
         showLoggedOut();
+        try { if (sessionStorage.getItem("xad_deleted")){ sessionStorage.removeItem("xad_deleted"); authMsg("Your account has been deleted. Thanks for playing 11 After Dark."); } } catch(e){}
         if (AUTH_LINK_ERROR){
           document.getElementById("auth-err").textContent = "That email link has expired or was already used. Log in, or ask for a new link.";
           try { history.replaceState(null, "", location.pathname); } catch(e){}
