@@ -24,6 +24,11 @@
   }
   /* ROLL nieaktywny w lobby (do czasu STARTU hosta) */
   #xad-pick-btn.fld-rolllocked{ opacity:.45; filter:grayscale(.5); cursor:default; }
+  /* ZEGAR NA TELEFONIE (2026-12-02): w linijce "YOUR XI · 7/11", NIE pływa nad ekranem (w sierpniu badge zasłaniał LOCK IN) */
+  .fld-clock{ display:none; color:var(--gold,#e9c46a); white-space:nowrap; }
+  .fld-clock.on{ display:inline; }
+  .fld-clock.low{ color:#ff5a5a; animation:fldClockPulse .5s infinite alternate; }
+  @keyframes fldClockPulse{ from{opacity:.5} to{opacity:1} }
 </style>
 </head>
 <body class="xi-mode">
@@ -45,10 +50,11 @@
         <span class="xad-dice" id="xad-dice">🎲</span> ROLL THE SQUAD
       </button>
       <div class="xad-welcome-cap">Draw 30 legends<br>and build your XI</div>
+      <div class="fld-clock" id="fld-clock2" style="font-family:var(--px);font-size:11px;letter-spacing:1px;margin-top:12px"></div>
       <div id="howto" style="display:none;max-width:330px;margin:22px auto 0;text-align:left;border-top:1px solid rgba(233,196,106,.22);padding-top:18px;font-family:'Courier New',monospace">
         <div style="color:#e9c46a;font-size:13px;letter-spacing:3px;text-align:center;margin-bottom:16px">HOW TO PLAY</div>
         <div style="display:flex;gap:11px;margin-bottom:12px;align-items:flex-start"><div style="flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#e9c46a;color:#111;font-size:12px;font-weight:bold;line-height:22px;text-align:center">1</div><div style="font-size:13px;line-height:1.4;color:#d8d8d8"><b style="color:#e9c46a;letter-spacing:1px">BUILD YOUR XI</b><br><span style="color:#8a8576">pick 11 footballers on your phone</span></div></div>
-        <div style="display:flex;gap:11px;margin-bottom:12px;align-items:flex-start"><div style="flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#e9c46a;color:#111;font-size:12px;font-weight:bold;line-height:22px;text-align:center">2</div><div style="font-size:13px;line-height:1.4;color:#d8d8d8"><b style="color:#e9c46a;letter-spacing:1px">THINK AHEAD</b><br><span style="color:#8a8576">your picks can reveal hidden stories</span></div></div>
+        <div style="display:flex;gap:11px;margin-bottom:12px;align-items:flex-start"><div style="flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#e9c46a;color:#111;font-size:12px;font-weight:bold;line-height:22px;text-align:center">2</div><div style="font-size:13px;line-height:1.4;color:#d8d8d8"><b style="color:#e9c46a;letter-spacing:1px">THINK AHEAD</b><br><span style="color:#8a8576">your picks can reveal hidden stories &mdash; players who won something together make a story</span></div></div>
         <div style="display:flex;gap:11px;margin-bottom:12px;align-items:flex-start"><div style="flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#e9c46a;color:#111;font-size:12px;font-weight:bold;line-height:22px;text-align:center">3</div><div style="font-size:13px;line-height:1.4;color:#d8d8d8"><b style="color:#e9c46a;letter-spacing:1px">LOCK IT IN</b><br><span style="color:#8a8576">happy with your team? lock it</span></div></div>
         <div style="display:flex;gap:11px;margin-bottom:12px;align-items:flex-start"><div style="flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#e9c46a;color:#111;font-size:12px;font-weight:bold;line-height:22px;text-align:center">4</div><div style="font-size:13px;line-height:1.4;color:#d8d8d8"><b style="color:#e9c46a;letter-spacing:1px">WATCH THE BIG SCREEN</b><br><span style="color:#8a8576">the stories unfold, the table moves</span></div></div>
         <div style="display:flex;gap:11px;margin-bottom:4px;align-items:flex-start"><div style="flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#e9c46a;color:#111;font-size:12px;font-weight:bold;line-height:22px;text-align:center">5</div><div style="font-size:13px;line-height:1.4;color:#d8d8d8"><b style="color:#e9c46a;letter-spacing:1px">BEAT YOUR FRIENDS</b></div></div>
@@ -60,7 +66,7 @@
     </div>
     <div class="xad-cols">
       <div class="xad-col-pitch">
-        <div class="xad-sectlabel">YOUR XI · <b id="xad-count">0</b>/11</div>
+        <div class="xad-sectlabel">YOUR XI · <b id="xad-count">0</b>/11<span class="fld-clock" id="fld-clock"></span></div>
         <div id="xad-actions" class="xad-actions">
           <button id="xad-lock-btn" class="btn" disabled onclick="xadLockXI()">⚽ LOCK IN</button>
         </div>
@@ -90,7 +96,7 @@
   </div>
 
   <div id="fld-locked" style="display:none;text-align:center;padding:60px 20px">
-    <div style="color:#39d353;font-family:var(--px);font-size:14px;letter-spacing:1px;line-height:2">✓ XI LOCKED</div>
+    <div id="fld-locked-head" style="color:#39d353;font-family:var(--px);font-size:14px;letter-spacing:1px;line-height:2">✓ XI LOCKED</div>
     <div id="fld-story" style="display:none;max-width:340px;margin:20px auto 0;padding:16px;border:1px solid rgba(233,196,106,.25);border-radius:10px;background:rgba(15,23,16,.5)"></div>
     <div id="fld-locked-sub" style="color:#8a8576;font-family:var(--px);font-size:9px;letter-spacing:1px;line-height:2.2;margin-top:14px">Waiting for the reveal<br>on the big screen…</div>
     <!-- KROK 1 READY: widoczne TYLKO miedzy rundami (status=table), tylko dla zalockowanych -->
@@ -99,6 +105,7 @@
       <button id="ready-btn" style="margin-top:16px;font-family:var(--px);font-size:12px;letter-spacing:2px;color:#0b0f0c;background:#39d353;border:none;border-radius:10px;padding:14px 30px;cursor:pointer">READY</button>
       <div id="ready-done" style="display:none;color:#39d353;font-family:var(--px);font-size:12px;letter-spacing:2px;margin-top:6px">&#10003; READY</div>
       <div id="ready-msg" style="display:none;color:#e06c6c;font-family:var(--px);font-size:8px;letter-spacing:1px;margin-top:10px"></div>
+      <div style="color:#8a8576;font-size:13px;line-height:1.5;margin-top:14px">The next round starts when most teams are ready.</div>
     </div>
   </div>
 
@@ -117,6 +124,7 @@
       <div style="color:#8a8576;font-family:var(--px);font-size:8px;letter-spacing:3px">TONIGHT'S DNA</div>
       <div id="fe-radar" style="max-width:260px;margin:2px auto 0"></div>
       <div id="fe-type" style="margin-top:2px"></div>
+      <div id="fe-stats" style="display:none;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)"></div>
       <div id="fe-beststory" style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)"></div>
     </div>
     <div style="color:#8a8576;font-family:var(--px);font-size:9px;letter-spacing:1px;line-height:2;margin-top:16px">Final table is on the big screen.<br>Thanks for playing.</div>
@@ -537,6 +545,7 @@ function isDeepCutTV(n){ return !STARS.has(n) && !NARR_NAMES.has(n); }
   let deadlineMs = null;      // absolutny moment konca (start = najwczesniejszy wpis rundy + TIMER_SECONDS)
   let autoLockFired = false;  // zabezpieczenie: auto-lock w zerze tylko raz na runde
   let myStory = null;         // AKT A: historia TEGO gracza (z locku) do pokazania na telefonie w revealu
+  let autoLockMsg = null;     // 2026-12-02: po auto-locku w zerze -> "TIME'S UP" + co sie stalo (null = reczny LOCK IN)
 
   // --- ROLL: nieaktywny w lobby, aktywny po STARCIE ---
   function lockRoll(){
@@ -709,11 +718,25 @@ function isDeepCutTV(n){ return !STARS.has(n) && !NARR_NAMES.has(n); }
   // --- ten telefon juz zalockowal te runde: pokaz ekran, nie rozdawaj kart ---
   function showLocked(){
     playing = false; locked = true;
+    renderLockHead();
     document.getElementById("xad-draft").style.display = "none";
     document.getElementById("fld-waiting").style.display = "none";
     document.getElementById("fld-reveal").style.display = "none";
     document.getElementById("fld-locked").style.display = "";
     try { window.scrollTo(0,0); } catch(e){}
+  }
+
+  // ── NAGLOWEK EKRANU PO LOCKU (2026-12-02): reczny lock = "✓ XI LOCKED"; auto-lock w zerze = "⏱ TIME'S UP" + co sie stalo ──
+  function renderLockHead(){
+    const h = document.getElementById("fld-locked-head"); if (!h) return;
+    if (autoLockMsg){
+      h.style.color = "#e9c46a";
+      h.innerHTML = "\u23f1 TIME'S UP"
+        + '<div style="color:#cfe9d4;font-family:\'Courier New\',monospace;font-size:14px;letter-spacing:0;line-height:1.5;margin-top:6px">' + _esc(autoLockMsg) + '</div>';
+    } else {
+      h.style.color = "#39d353";
+      h.textContent = "\u2713 XI LOCKED";
+    }
   }
 
   // ── AKT A: historia gracza na telefonie (teaser po locku, pelna w revealu). Zero punktow. ──
@@ -747,7 +770,8 @@ function isDeepCutTV(n){ return !STARS.has(n) && !NARR_NAMES.has(n); }
       + rest;
   }
 
-  // ── AKT B: osobista karta po grze — radar + typ + najlepsza historia nocy. Zero punktow. ──
+  // ── AKT B: osobista karta po grze — radar + typ + statystyki (2026-12-02) + najlepsza historia nocy.
+  //    BEZ miejsca w tabeli: karta pojawia sie od razu po END, a TV dopiero odslania podium (spoiler). ──
   async function renderEndCard(){
     try {
       var team = document.getElementById("fe-team"); if (team) team.textContent = (TEAM_NAME || "").toUpperCase();
@@ -755,14 +779,15 @@ function isDeepCutTV(n){ return !STARS.has(n) && !NARR_NAMES.has(n); }
       var cardEl = document.getElementById("fe-card");
       if (!TEAM_ID){ if (loadEl) loadEl.textContent = ""; return; }
       // wszystkie wpisy tej druzyny (XI + historia) — po round_id + team_id, jak w Akcie A (bezpieczne pod RLS)
-      var rows = [];
+      var rows = [], roundNumById = {};
       try {
         var roomId2 = room && room.id;
         if (roomId2){
-          const { data: rds } = await sb.from("rounds").select("id").eq("room_id", roomId2);
+          const { data: rds } = await sb.from("rounds").select("id,round_number").eq("room_id", roomId2);
           const roundIds = (rds || []).map(function(x){ return x.id; });
+          (rds || []).forEach(function(x){ roundNumById[x.id] = x.round_number; });
           if (roundIds.length){
-            const { data } = await sb.from("entries").select("xi,title").in("round_id", roundIds).eq("team_id", TEAM_ID);
+            const { data } = await sb.from("entries").select("xi,title,score,round_id").in("round_id", roundIds).eq("team_id", TEAM_ID);
             rows = data || [];
           }
         }
@@ -793,6 +818,33 @@ function isDeepCutTV(n){ return !STARS.has(n) && !NARR_NAMES.has(n); }
         tEl.innerHTML = '<div style="color:#e9c46a;font-family:\'Press Start 2P\',monospace;font-size:13px;letter-spacing:1px;text-shadow:0 0 12px rgba(233,196,106,.35)">' + _esc(radar.typ.name || "") + '</div>'
           + (sub ? '<div style="color:#8a8576;font-size:13px;line-height:1.4;margin-top:8px">' + _esc(sub) + '</div>' : '');
       }
+      // STATYSTYKI (2026-12-02): srednia na zagrana runde, najlepsza runda, znalezione historie. Bez miejsca w tabeli.
+      try {
+        var stEl = document.getElementById("fe-stats");
+        var played = 0, sum = 0, bestSc = -1, bestRn = null, storiesN = 0;
+        rows.forEach(function(e){
+          if (e && typeof e.score === "number"){
+            played++; sum += e.score;
+            if (e.score > bestSc){ bestSc = e.score; bestRn = roundNumById[e.round_id] || null; }
+          }
+          var s0 = parseStory(e && e.title);
+          if (s0 && s0.coreKind === "narr" && s0.name) storiesN++;
+        });
+        if (stEl && played > 0){
+          var avg = Math.round(sum / played);
+          function stat(val, lab){
+            return '<div style="flex:1;min-width:0"><div style="color:#e9c46a;font-family:\'Press Start 2P\',monospace;font-size:13px;line-height:1.4">' + val + '</div>'
+              + '<div style="color:#8a8576;font-size:11px;letter-spacing:1px;margin-top:6px;line-height:1.3">' + lab + '</div></div>';
+          }
+          stEl.innerHTML = '<div style="display:flex;gap:8px;text-align:center">'
+            + stat(avg, "AVG PTS<br>PER ROUND")
+            + stat(bestSc, "BEST ROUND" + (bestRn ? "<br>(ROUND " + bestRn + ")" : ""))
+            + stat(storiesN, "STOR" + (storiesN === 1 ? "Y" : "IES") + "<br>FOUND")
+            + '</div>'
+            + '<div style="color:#8a8576;font-size:12px;margin-top:10px">' + played + ' round' + (played === 1 ? "" : "s") + ' played</div>';
+          stEl.style.display = "";
+        }
+      } catch(e){ console.error("end stats:", e); }
       // NAJLEPSZA HISTORIA NOCY (prawdziwa narracja, najwyzszy bonus w2)
       var best = null, bestW = -1;
       rows.forEach(function(e){
@@ -818,10 +870,12 @@ function isDeepCutTV(n){ return !STARS.has(n) && !NARR_NAMES.has(n); }
     } catch(e){ console.error("renderEndCard:", e); var l = document.getElementById("fe-loading"); if (l) l.textContent = ""; }
   }
 
-  // ── KROK 1 READY: sygnal gotowosci (BEZ auto-startu rundy — host nadal pcha SKIP/NEXT ROUND) ──
+  // ── READY: sygnal gotowosci. KROK 2 (host.html, maybeAutoNext): gdy WIEKSZOSC druzyn, ktore zalockowaly
+  //    te runde, kliknie READY -> nastepna runda startuje SAMA. Host SKIP/NEXT ROUND dalej dziala jako override. ──
   let readyDone = false;
   function resetReadyUI(){                 // nowa runda -> przycisk znowu aktywny (zero falszywego "✓ READY")
     readyDone = false;
+    autoLockMsg = null; renderLockHead();  // nowa runda -> naglowek znowu "✓ XI LOCKED"
     myStory = null;                        // AKT A: nowa runda -> wyczysc historie z poprzedniej
     const _fs = document.getElementById("fld-story"); if (_fs){ _fs.style.display = "none"; _fs.innerHTML = ""; }
     const _fsub = document.getElementById("fld-locked-sub"); if (_fsub) _fsub.style.display = "";   // przywroc "waiting" na nowa runde
@@ -987,6 +1041,7 @@ function isDeepCutTV(n){ return !STARS.has(n) && !NARR_NAMES.has(n); }
     locked = true;     // ten telefon zalockowal — reveal ma go zostawic na "XI LOCKED"
     document.getElementById("xad-draft").style.display = "none";
     document.getElementById("fld-locked").style.display = "";
+    renderLockHead();      // "✓ XI LOCKED" albo "⏱ TIME'S UP" (auto-lock)
     renderStoryTeaser();   // AKT A: teaser "a story was found" (tylko prawdziwa historia; MIXED bez)
     try { new Audio("sfx-lock.mp3").play().catch(function(){}); } catch(e){}   // miekki confirm (swiezy lock)
     try { if (navigator.vibrate) navigator.vibrate([60,50,130]); } catch(e){}   // wyrazny "zapisane" buzz (Android; iPhone nie ma)
@@ -1023,15 +1078,31 @@ function isDeepCutTV(n){ return !STARS.has(n) && !NARR_NAMES.has(n); }
       }
     } catch(e){ deadlineMs = null; }
   }
-  // wlasne odliczanie na telefonie + auto-lock w zerze
-  // zegar widoczny jest tylko na TV; telefon liczy po cichu i sam lockuje w zerze
+  // wlasne odliczanie na telefonie + auto-lock w zerze.
+  // 2026-12-02: zegar WIDOCZNY takze na telefonie — w linijce "YOUR XI · 7/11" (i pod ROLL, gdy gracz jeszcze nie losowal).
+  // Ten sam start co TV (najwczesniejszy lock rundy + 90s). Ostatnie 15s czerwone i pulsuje.
+  function renderClock(rem){
+    const show = (rem != null);
+    const txt = show ? (Math.floor(rem/60) + ":" + String(rem % 60).padStart(2, "0")) : "";
+    const low = show && rem <= 15;
+    const a = document.getElementById("fld-clock");
+    if (a){ a.textContent = show ? (" \u00b7 \u23f1 " + txt) : ""; a.className = "fld-clock" + (show ? " on" : "") + (low ? " low" : ""); }
+    const b = document.getElementById("fld-clock2");
+    if (b){ b.textContent = show ? ("\u23f1 " + txt + " LEFT TO LOCK IN") : ""; b.className = "fld-clock" + (show ? " on" : "") + (low ? " low" : ""); }
+  }
   function tickTimer(){
-    if (deadlineMs == null || !playing || locked) return;
+    if (deadlineMs == null || !playing || locked){ renderClock(null); return; }
     const rem = Math.max(0, Math.round((deadlineMs - Date.now())/1000));
+    renderClock(rem);
     if (rem <= 0 && !autoLockFired){ autoLockFired = true; autoLockNow(); }
   }
   async function autoLockNow(){
-    try { window.flAutoFillDraft(); } catch(e){ console.warn("autofill:", e); }   // dobierz brakujace
+    let fill = null;
+    try { fill = window.flAutoFillDraft(); } catch(e){ console.warn("autofill:", e); }   // dobierz brakujace
+    // co powiedziec graczowi: brak puli (nie losowal) / dobrano N / sklad byl pelny
+    if (!fill) autoLockMsg = "No squad this round";
+    else if (fill.filled > 0) autoLockMsg = "We filled " + fill.filled + " empty spot" + (fill.filled === 1 ? "" : "s");
+    else autoLockMsg = "Your XI is locked";
     try { await window.xadLockXI(); } catch(e){ console.warn("autolock:", e); }    // ta sama sciezka co reczny LOCK IN
   }
   setInterval(tickTimer, 500);
