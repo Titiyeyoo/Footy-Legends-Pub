@@ -2092,6 +2092,35 @@
       caret.remove();
     }
 
+    // ===== KOLEJNOSC WIECZORU + REMISY (2026-12-02, decyzja Pawla) =====
+    // 1) suma punktow; przy remisie 2) wiecej znalezionych historii (tylko coreKind "narr" — MIXED/archetypy nie);
+    // 3) wiecej punktow za JEDNA historie (title.w2, zapisane przez telefon); 4) dalej remis = WSPOLNE miejsce.
+    // Jedna funkcja dla finalu/podium, tickera, LIVE TABLE, TOP 3 w przerwie i summary — wszedzie ta sama kolejnosc.
+    function nightRanking(playing, entries){
+      const agg = {};
+      playing.forEach(function(t){ agg[t.id] = { tot:0, stories:0, bestW:0 }; });
+      (entries || []).forEach(function(e){
+        const a = agg[e.team_id]; if (!a) return;
+        if (e.score != null) a.tot += e.score;
+        const s = story(e);
+        if (s && s.coreKind === "narr"){
+          a.stories++;
+          const w = (typeof s.w2 === "number") ? s.w2 : 0;
+          if (w > a.bestW) a.bestW = w;
+        }
+      });
+      function cmp(x, y){
+        const A = agg[x.id], B = agg[y.id];
+        return (B.tot - A.tot) || (B.stories - A.stories) || (B.bestW - A.bestW);
+      }
+      const order = playing.slice().sort(cmp);
+      const place = {};
+      order.forEach(function(t, i){
+        place[t.id] = (i > 0 && cmp(order[i-1], t) === 0) ? place[order[i-1].id] : (i + 1);   // pelny remis -> to samo miejsce
+      });
+      return { order: order, agg: agg, place: place };
+    }
+
     // ===== TABELA TYTULOW =====
     // TABELA MIEJSC — wiersze to DRUZYNY (skaluje sie do 10 rund i 10 druzyn),
     // bez kolumn na runde i bez punktow. "Stories" = tylko nazwane narracje (mixed i archetypy sie NIE licza).
@@ -2103,22 +2132,17 @@
         const { data: rounds } = await db.from("rounds").select("id").eq("room_id", roomId);
         const ids = (rounds||[]).map(function(r){ return r.id; });
         if (!ids.length) return;
-        const { data: entries } = await db.from("entries").select("team_id,score").in("round_id", ids);
+        const { data: entries } = await db.from("entries").select("team_id,score,title").in("round_id", ids);
         const { data: teams } = await db.from("teams").select("*").eq("room_id", roomId);
-        const playing = (teams||[]).filter(function(t){ return t.role !== "spectator"; });
-        if (!playing.length) return;
-        const tot = {};
-        playing.forEach(function(t){ tot[t.id] = 0; });
-        (entries||[]).forEach(function(e){
-          if (tot[e.team_id] === undefined) return;
-          if (e.score != null) tot[e.team_id] += e.score;
-        });
-        playing.sort(function(a,b){ return tot[b.id] - tot[a.id]; });
+        const playing0 = (teams||[]).filter(function(t){ return t.role !== "spectator"; });
+        if (!playing0.length) return;
+        const NR = nightRanking(playing0, entries);   // ta sama kolejnosc i remisy co finał
+        const playing = NR.order;
         const medal = ["\u{1F947}","\u{1F948}","\u{1F949}"];
         let h = '<div style="font-family:var(--mono,monospace);color:#9a9a9a;font-size:13px;letter-spacing:4px;margin-bottom:16px">TOP 3 SO FAR</div>';
         playing.slice(0,3).forEach(function(t, i){
           h += '<div style="display:flex;align-items:center;justify-content:center;gap:14px;margin:10px 0">'
-            +  '<span style="font-size:26px">' + medal[i] + '</span>'
+            +  '<span style="font-size:26px">' + medal[Math.min(2, NR.place[t.id] - 1)] + '</span>'
             +  '<span style="font-family:var(--mono,monospace);color:var(--gold,#e9c46a);font-size:26px;letter-spacing:2px">' + safe(t.name) + '</span>'
             +  '</div>';
         });
@@ -2164,14 +2188,16 @@
           if (e.score != null) prev[e.team_id] += e.score;
         });
 
-        const finalOrder = playing.slice().sort(function(a,b){ return tot[b.id] - tot[a.id]; });
+        const NR = nightRanking(playing, entries);       // kolejnosc wieczoru + remisy (historie, potem najlepsza historia)
+        const finalOrder = NR.order;
         const prevOrder  = playing.slice().sort(function(a,b){ return (prev[b.id] - prev[a.id]) || (tot[b.id] - tot[a.id]); });
         const firstRound = (rs.length <= 1);
 
+        let posMap = null;                                // null = numeracja kolejna (kolejnosc SPRZED rundy); mapa = miejsca z remisami
         function rowHTML(t, i){
           const b = best[t.id];
           return '<tr id="ov-' + t.id + '" style="opacity:0;transition:opacity .5s">'
-            +  '<td class="tt-pos">' + (i+1) + '</td>'
+            +  '<td class="tt-pos">' + (posMap ? posMap[t.id] : (i+1)) + '</td>'
             +  '<td class="tt-team">' + safe(t.name) + '</td>'
             +  '<td class="tt-num' + (ile[t.id] ? '' : ' none') + '">' + (ile[t.id] || "\u2014") + '</td>'
             +  (b ? '<td class="tt-cell">' + (b.emoji ? safe(b.emoji) + " " : "") + safe(b.name) + '</td>'
@@ -2185,6 +2211,7 @@
           return h + '</table>';
         }
         function paint(order, opaque){
+          posMap = (order === finalOrder) ? NR.place : null;
           const two = order.length >= 10;                         // 10+ -> dwie kolumny
           const perCol = two ? Math.ceil(order.length / 2) : order.length;
           const dense = perCol > 6;                               // gestosc wg NAJWYZSZEJ kolumny
@@ -2202,12 +2229,13 @@
         el("tv-sub").textContent = firstRound
           ? ("AFTER ROUND " + rs.length + " \u00b7 NO POINTS, JUST STORIES")
           : ("THE TABLE \u00b7 BEFORE ROUND " + rs.length);
-        paint(prevOrder, false);
+        paint(firstRound ? finalOrder : prevOrder, false);   // 1. runda: od razu kolejnosc wieczoru (prev = same zera)
         showOnly("tableview");
 
         // 1) WJAZD od ostatniego miejsca do pierwszego, w kolejnosci SPRZED tej rundy
-        for (let i = prevOrder.length - 1; i >= 0; i--){
-          const r = document.getElementById("ov-" + prevOrder[i].id);
+        const entryOrder = firstRound ? finalOrder : prevOrder;
+        for (let i = entryOrder.length - 1; i >= 0; i--){
+          const r = document.getElementById("ov-" + entryOrder[i].id);
           if (r) r.style.opacity = "1";
           await sleep(750);
         }
@@ -2396,7 +2424,7 @@
       var items = "";
       for (var r = 4; r <= n; r++){
         var t = ranked[r-1];
-        items += '<span class="ft-item"><span class="r">'+r+'</span><span class="n">'+safe(t.name)+'</span><span class="s">'+t.score+'</span></span>';
+        items += '<span class="ft-item"><span class="r">'+(t.place || r)+'</span><span class="n">'+safe(t.name)+'</span><span class="s">'+t.score+'</span></span>';
       }
       var bar = document.createElement("div"); bar.id = "fin-ticker";
       var track = document.createElement("div"); track.className = "ft-track";
@@ -2420,6 +2448,7 @@
         await sleep(1000);
         for (let i=rows.length-1; i>=0; i--){
           const r = 4 + i;
+          rows[i].querySelector(".lb-rank").textContent = ranked[r-1].place || r;   // remis -> wspolne miejsce
           rows[i].querySelector(".lb-name").innerHTML = safe(ranked[r-1].name);
           rows[i].querySelector(".lb-score").textContent = ranked[r-1].score;
           rows[i].classList.add("shown");
@@ -2465,7 +2494,7 @@
           + (typ ? '<div class="pd-type">' + safe(typ.name) + '</div>'
                  + '<div class="pd-sub">'  + safe(subLine)  + '</div>' : '')
           + '<div class="pd-score">' + t.score + '</div>'
-          + '<div class="pd-bar">' + u.miejsce + (u.miejsce===1 ? " \u{1F451}" : "") + '</div>';
+          + '<div class="pd-bar">' + (t.place || u.miejsce) + ((t.place || u.miejsce)===1 ? " \u{1F451}" : "") + '</div>';
         box.appendChild(col);
         kolumny[u.miejsce] = col;
       });
@@ -2530,8 +2559,8 @@
           const stE = story(e); if (stE && stE.coreKind === "narr" && stE.name) narr.add(String(stE.name).trim());
         });
 
-        const ranked = playing.map(function(t){ return { id:t.id, name:t.name, score:totals[t.id] }; })
-                              .sort(function(a,b){ return b.score - a.score; });
+        const NRs = nightRanking(playing, entries);   // ten sam mistrz co na podium (remisy rozstrzygniete tak samo)
+        const ranked = NRs.order.map(function(t){ return { id:t.id, name:t.name, score:totals[t.id] }; });
         const winner = ranked[0] || { id:null, name:"\u2014" };
 
         let favP = null, favN = 0;
@@ -2593,7 +2622,7 @@
         if (rErr) throw new Error("rounds: " + rErr.message);
         const roundIds = (rounds || []).map(function(r){ return r.id; });
         if (!roundIds.length){ rvError("Brak rund — nie ma czego sumowac."); busy = false; return; }
-        const { data: entries, error: eErr } = await db.from("entries").select("round_id,team_id,score,xi").in("round_id", roundIds);
+        const { data: entries, error: eErr } = await db.from("entries").select("round_id,team_id,score,xi,title").in("round_id", roundIds);
         if (eErr) throw new Error("entries: " + eErr.message);
         const { data: teams, error: tErr } = await db.from("teams").select("*").eq("room_id", roomId);
         if (tErr) throw new Error("teams: " + tErr.message);
@@ -2609,8 +2638,8 @@
           const xi = e.xi && e.xi.slots ? e.xi.slots : (Array.isArray(e.xi) ? e.xi : null);
           if (xi){ const czysty = xi.filter(function(p){ return p && p.n; }); if (czysty.length) skladyD[e.team_id].push(czysty); }
         });
-        const ranked = playing.map(function(t){ return { id:t.id, name:t.name, score:totals[t.id] }; })
-                              .sort(function(a,b){ return b.score - a.score; });
+        const NR = nightRanking(playing, entries);   // remisy: historie -> najlepsza historia -> wspolne miejsce
+        const ranked = NR.order.map(function(t){ return { id:t.id, name:t.name, score:totals[t.id], place:NR.place[t.id] }; });
 
         showOnly("reveal");
         const jcF = el("joincorner"); if (jcF) jcF.style.display = "none";   // koniec nocy — QR niepotrzebny
