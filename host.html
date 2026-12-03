@@ -92,7 +92,7 @@
     <div class="hw-steps">
       <div class="hw-step"><div class="hw-num">1</div><div><b>OPEN THE TV</b><br><span>Press NEW GAME, then OPEN TV. Best: a laptop plugged into the TV (HDMI), full screen.</span></div></div>
       <div class="hw-step"><div class="hw-num">2</div><div><b>PLAYERS SCAN THE QR</b><br><span>Each table scans the QR on the TV with a phone and picks a team name.</span></div></div>
-      <div class="hw-step"><div class="hw-num">3</div><div><b>PRESS START</b><br><span>From here it plays itself: picks, reveal, table and the next round.</span></div></div>
+      <div class="hw-step"><div class="hw-num">3</div><div><b>PRESS START</b><br><span>From here it plays itself: picks, reveal, table and the next round. Keep the TV page open &mdash; you can put this phone away.</span></div></div>
       <div class="hw-step"><div class="hw-num">4</div><div><b>FINISH WITH END TONIGHT</b><br><span>When you want to stop. The TV shows the final podium. Your free night ends here.</span></div></div>
     </div>
     <button id="howto-ok" style="width:100%">GOT IT</button>
@@ -188,6 +188,8 @@
       <div class="faq-a">HYDRATION BREAK. If a round is running, the break starts as soon as the table appears. Press RESUME to carry on.</div>
       <div class="faq-q">Someone arrived late</div>
       <div class="faq-a">No problem. The small QR in the corner of the TV works all night. They join from the next round.</div>
+      <div class="faq-q">Do I need to keep this page open?</div>
+      <div class="faq-a">No. The TV runs the game, so you can put your phone away. Just keep the TV page open all night &mdash; if the TV page is closed, the game waits.</div>
       <div class="faq-q">The TV froze or went blank</div>
       <div class="faq-a">Refresh the TV page. The game comes back where it was &mdash; nothing is lost.</div>
       <div class="faq-q">A table can&rsquo;t scan the QR</div>
@@ -295,29 +297,23 @@
       const st = await lockStats();               // teams = nie-spectator; locked = wpisy tej rundy
       pbLocked = st.locked; pbTeams = st.teams; paintPhaseCount("playing");
       if (st.locked < 1) return;                  // nic do odsloniecia
-      let go = (st.locked >= st.teams);           // wszyscy grajacy zalockowali -> reveal od razu
-      if (!go){
-        // wyklucz PUSTE SLOTY: po deadline draftu odslon z tym, co jest (nieobecni = 0, nie blokuja)
-        const { data: rd } = await db.from("rounds").select("id").eq("room_id", roomId).eq("round_number", currentRound).maybeSingle();
-        if (rd){
-          const { data: e } = await db.from("entries").select("locked_at").eq("round_id", rd.id).order("locked_at",{ ascending:true }).limit(1);
-          if (e && e[0] && e[0].locked_at){
-            const deadline = new Date(e[0].locked_at).getTime() + 90000;   // TIMER_SECONDS=90, jak telefon/TV
-            if (Date.now() > deadline + 1500) go = true;
-          }
+      // KROK 4 (2026-12-02): DECYZJA W BAZIE — auto_advance sama sprawdza "wszyscy zalockowali / minelo 90 s".
+      // To samo wola TV co 2 s, wiec reveal ruszy nawet gdy telefon hosta lezy w kieszeni. Kto pierwszy, ten przestawia.
+      autoRevealing = true;
+      try {
+        const { data: res, error } = await db.rpc("auto_advance", { p_room_id: roomId });
+        if (!error && res === "reveal"){
+          // DIAGNOSTYKA: zapisz DLACZEGO runda ruszyla sama — inaczej po fakcie nie da sie tego ustalic.
+          const why = (st.locked >= st.teams)
+            ? ("all locked (" + st.locked + "/" + st.teams + ")")
+            : ("draft time up \u2014 only " + st.locked + "/" + st.teams + " locked");
+          try { localStorage.setItem("xad_last_autoreveal", new Date().toLocaleTimeString() + " \u00b7 R" + currentRound + " \u00b7 " + why); } catch(e){}
+          const ri0 = document.getElementById("roundinfo");
+          revealStep = 0; await loadRankCount();
+          paintButtons("reveal");
+          if (ri0){ ri0.style.display = ""; ri0.textContent = "\u2605 REVEAL STARTED \u00b7 " + why.toUpperCase(); }
         }
-      }
-      if (go && roomStatus === "playing" && !autoRevealing){
-        autoRevealing = true;
-        // DIAGNOSTYKA: zapisz DLACZEGO runda ruszyla sama — inaczej po fakcie nie da sie tego ustalic.
-        const why = (st.locked >= st.teams)
-          ? ("all locked (" + st.locked + "/" + st.teams + ")")
-          : ("draft time up \u2014 only " + st.locked + "/" + st.teams + " locked");
-        try { localStorage.setItem("xad_last_autoreveal", new Date().toLocaleTimeString() + " \u00b7 R" + currentRound + " \u00b7 " + why); } catch(e){}
-        const ri0 = document.getElementById("roundinfo");
-        if (ri0){ ri0.style.display = ""; ri0.textContent = "\u2605 REVEAL STARTED \u00b7 " + why.toUpperCase(); }
-        try { await doReveal(); } finally { autoRevealing = false; }
-      }
+      } catch(e){} finally { autoRevealing = false; }
     }
 
     async function lockStats(){
@@ -372,10 +368,10 @@
     // ===== HYDRATION BREAK =====
     // Host moze kliknac KIEDY CHCE. Jesli tabela juz stoi -> przerwa od razu.
     // Jesli trwa draft/reveal -> przerwa UZBROJONA i wchodzi sama, gdy wjedzie tabela z wynikami.
-    let breakPending = false;
+    let breakPending = false;   // KROK 4: lustro rooms.break_armed (zrodlo prawdy = BAZA; odczytywane w syncRoomState)
     async function enterBreak(){
       if (!roomId) return;
-      const { error } = await db.from("rooms").update({ status: "break" }).eq("id", roomId).eq("status", "table");
+      const { error } = await db.from("rooms").update({ status: "break", break_armed: false }).eq("id", roomId).eq("status", "table");
       if (error){ alert("Break error: " + error.message); return; }
       breakPending = false;
       paintButtons("break");
@@ -383,13 +379,17 @@
     document.getElementById("breakbtn").onclick = async function(){
       if (!roomId) return;
       if (roomStatus === "break"){                       // RESUME
-        const { error } = await db.from("rooms").update({ status: "table" }).eq("id", roomId);
+        const { error } = await db.from("rooms").update({ status: "table", break_armed: false }).eq("id", roomId);
         if (error){ alert("Resume error: " + error.message); return; }
         paintButtons("table");   // gotowi sprzed przerwy nadal licza sie — po powrocie runda moze ruszyc od razu
         return;
       }
       if (roomStatus === "table"){ await enterBreak(); return; }
-      breakPending = !breakPending;                      // uzbrojenie / anulowanie
+      // uzbrojenie / anulowanie — zapis w BAZIE, zeby przerwe wlaczyl TV (auto_advance), nawet gdy host schowa telefon
+      const want = !breakPending;
+      const { error: bErr } = await db.from("rooms").update({ break_armed: want }).eq("id", roomId);
+      if (bErr){ alert("Break error: " + bErr.message); return; }
+      breakPending = want;
       paintButtons(roomStatus);
     };
 
@@ -481,7 +481,14 @@
       const { error: rErr } = await db.from("rounds").insert({
         room_id: roomId, round_number: next, theme: "england", status: "rolling"
       });
-      if (rErr){ alert("Round error: " + rErr.message); btn.disabled=false; btn.textContent="▶ NEXT ROUND"; return; }
+      if (rErr){
+        // KROK 4: TV (automat) mogl wlasnie uruchomic te runde — baza odrzuca duplikat (23505). To nie blad: dociagnij stan.
+        if (rErr.code === "23505" || /duplicate|unique/i.test(rErr.message || "")){
+          btn.disabled=false; btn.textContent="▶ NEXT ROUND";
+          await syncRoomState(); return;
+        }
+        alert("Round error: " + rErr.message); btn.disabled=false; btn.textContent="▶ NEXT ROUND"; return;
+      }
       // 2) pokoj z powrotem w tryb gry
       const { error: uErr } = await db.from("rooms").update({ status: "playing", current_round: next }).eq("id", roomId);
       if (uErr){ alert("Room error: " + uErr.message); btn.disabled=false; btn.textContent="▶ NEXT ROUND"; return; }
@@ -534,7 +541,7 @@
         }
         { const { error } = await db.from("rounds").delete().eq("room_id", roomId); if (error) throw new Error("rounds \u2013 " + error.message); }
         { const { error } = await db.from("teams").delete().eq("room_id", roomId);   if (error) throw new Error("teams \u2013 " + error.message); }
-        { const { error } = await db.from("rooms").update({ status:"lobby", current_round:1, reveal_step:0 }).eq("id", roomId); if (error) throw new Error("room \u2013 " + error.message); }
+        { const { error } = await db.from("rooms").update({ status:"lobby", current_round:1, reveal_step:0, break_armed:false }).eq("id", roomId); if (error) throw new Error("room \u2013 " + error.message); }
         // WERYFIKACJA: RLS potrafi CICHO skasowac 0 wierszy BEZ bledu -> upewnij sie ze druzyny naprawde znikly
         { const { data: leftT } = await db.from("teams").select("id").eq("room_id", roomId).limit(1);
           if (leftT && leftT.length){ throw new Error("teams \u2013 nie skasowane (RLS cicho zablokowal delete); potrzebna polityka DELETE dla hosta po room_id"); } }
@@ -555,6 +562,7 @@
       currentRound = room.current_round || 0;
       revealStep = room.reveal_step || 0;
       started = (room.status !== "lobby");
+      breakPending = !!room.break_armed;   // KROK 4: uzbrojona przerwa przezywa odswiezenie strony hosta
       if (room.status === "reveal") loadRankCount().then(paintStep);
       try { localStorage.setItem("fl_host_room", room.code); } catch(e){}
 
@@ -616,10 +624,11 @@
     // Prog: X >= floor(Y/2)+1  ->  2/2, 3/2, 4/3, 5/3, 6/4
     // IDEMPOTENTNIE: jedno przejscie na runde (autoNextDoneRound) + flaga w locie (autoNexting).
     // SKIP hosta dziala jak dotad — natychmiast, bez czekania na kogokolwiek.
-    let autoNexting = false, autoNextDoneRound = 0;
+    // KROK 4 (2026-12-02): przejscie robi BAZA (auto_advance) — raz na runde pilnuje blokada w bazie, nie pamiec hosta.
+    // Host liczy X/Y juz tylko do paska fazy; ta sama funkcje wola TV, wiec host moze miec telefon w kieszeni.
+    let autoNexting = false;
     async function maybeAutoNext(){
       if (!roomId || roomStatus !== "table" || autoNexting) return;
-      if (autoNextDoneRound === currentRound) return;      // ta runda juz przepchnieta
       try {
         const st = await lockStats();                       // st.locked = Y (zalockowani w tej rundzie)
         const Y = st.locked;
@@ -628,11 +637,14 @@
           .eq("room_id", roomId).eq("ready_round", currentRound);
         const X = count || 0;
         pbReady = X; pbReadyTot = Y; paintPhaseCount("table");
-        if (X < Math.floor(Y / 2) + 1) return;              // jeszcze nie wiekszosc — czekamy na ludzi
-        if (roomStatus !== "table" || autoNextDoneRound === currentRound) return;   // stan mogl sie zmienic
+        if (X < Math.floor(Y / 2) + 1 && !breakPending) return;   // jeszcze nie wiekszosc (i brak uzbrojonej przerwy) — czekamy
+        if (roomStatus !== "table") return;
         autoNexting = true;
-        autoNextDoneRound = currentRound;
-        try { await nextRound(); } finally { autoNexting = false; }
+        try {
+          const { data: res, error } = await db.rpc("auto_advance", { p_room_id: roomId });
+          if (!error && res === "next"){ currentRound = currentRound + 1; paintButtons("playing"); }
+          else if (!error && res === "break"){ breakPending = false; paintButtons("break"); }
+        } finally { autoNexting = false; }
       } catch(e){ autoNexting = false; }
     }
 
@@ -642,12 +654,14 @@
     async function syncRoomState(){
       if (!roomId) return;
       try {
-        const { data: room, error } = await db.from("rooms").select("status,current_round").eq("id", roomId).maybeSingle();
+        const { data: room, error } = await db.from("rooms").select("status,current_round,break_armed").eq("id", roomId).maybeSingle();
         if (error || !room) return;
         if (typeof room.current_round === "number" && room.current_round > 0) currentRound = room.current_round;
+        const armedChanged = (!!room.break_armed !== breakPending);
+        breakPending = !!room.break_armed;   // KROK 4: znacznik przerwy z BAZY (przezywa odswiezenie i telefon w kieszeni)
         if (room.status && room.status !== roomStatus) paintButtons(room.status);
-        // UZBROJONA PRZERWA: tabela wlasnie wjechala -> wchodzimy w przerwe
-        if (breakPending && room.status === "table"){ await enterBreak(); }
+        else if (armedChanged) paintButtons(roomStatus);
+        // UZBROJONA PRZERWA: wlacza ja auto_advance (TV albo host), gdy wjedzie tabela — tu nic nie trzeba robic
       } catch(e){}
     }
 
