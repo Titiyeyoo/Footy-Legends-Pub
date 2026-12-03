@@ -751,6 +751,21 @@
     const SUPABASE_URL = "https://wrvbpxeuadalnflfygtk.supabase.co";
     const SUPABASE_KEY = "sb_publishable_DGcYVJ4eJWbrqmNSgyRQtA_49yrqbnp";
     const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    // ── KROK 5 (2026-12-03): DZIENNIK BLEDOW — krotki wpis do bazy (bez nazw druzyn), max 20 na wczytanie strony ──
+    const xadLogErr = (function(){
+      let n = 0;
+      return function(msg){
+        if (n++ >= 20) return;
+        try { db.rpc("log_error", { p_source:"display", p_room:String((typeof code !== 'undefined' ? code : '') || ""), p_message:String(msg || "").slice(0, 500) }).then(function(){}, function(){}); } catch(e){}
+      };
+    })();
+    window.addEventListener("error", function(e){
+      xadLogErr((e && e.message ? e.message : "error") + " @ " + String((e && e.filename) || "").split("/").pop() + ":" + ((e && e.lineno) || ""));
+    });
+    window.addEventListener("unhandledrejection", function(e){
+      const r = e && e.reason; xadLogErr("promise: " + ((r && r.message) || String(r)));
+    });
     // ===== helpers =====
     function qp(n){ return new URLSearchParams(location.search).get(n); }
     function baseUrl(){ return location.origin + location.pathname.replace(/\/[^\/]*$/, ""); }
@@ -1693,7 +1708,7 @@
 
     // ===== diagnostyka =====
     let rvLocked = false, rvTrace = [];
-    function rvError(t){ const e2 = el("rv-status"); if (e2){ e2.style.color = "#e2554a"; e2.textContent = t; } rvLocked = true; }
+    function rvError(t){ const e2 = el("rv-status"); if (e2){ e2.style.color = "#e2554a"; e2.textContent = t; } rvLocked = true; try { xadLogErr(t); } catch(_e){} }
     // slad diagnostyczny TYLKO do konsoli — na TV nie moze migac zolty tekst
     function rvStep(t){ rvTrace.push(t); try{ console.log("[rv]", t); }catch(e){} }
     function rvClear(){ setTimeout(function(){ if (!rvLocked){ const e2 = el("rv-status"); if (e2) e2.textContent = ""; } }, 1400); }
@@ -2079,7 +2094,7 @@
           const { data: st, error: tErr } = await db.rpc("close_phase", { p_room_id: roomId });
           switched = !tErr && st === "table";
           if (tErr){
-            console.error("AUTO-TABLE ZABLOKOWANE:", tErr.message);
+            console.error("AUTO-TABLE ZABLOKOWANE:", tErr.message); xadLogErr("auto-table blocked: " + tErr.message);
             const rl = el("ready-line");
             if (rl){ rl.style.display = ""; rl.textContent = "AUTO-TABLE BLOCKED: " + tErr.message; }
           }
