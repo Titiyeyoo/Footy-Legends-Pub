@@ -527,6 +527,21 @@ function isDeepCutTV(n){ return !STARS.has(n) && !NARR_NAMES.has(n); }
   const SUPABASE_KEY = "sb_publishable_DGcYVJ4eJWbrqmNSgyRQtA_49yrqbnp";
   const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
+    // ── KROK 5 (2026-12-03): DZIENNIK BLEDOW — krotki wpis do bazy (bez nazw druzyn), max 20 na wczytanie strony ──
+    const xadLogErr = (function(){
+      let n = 0;
+      return function(msg){
+        if (n++ >= 20) return;
+        try { sb.rpc("log_error", { p_source:"player", p_room:String((typeof CODE !== 'undefined' ? CODE : '') || ""), p_message:String(msg || "").slice(0, 500) }).then(function(){}, function(){}); } catch(e){}
+      };
+    })();
+    window.addEventListener("error", function(e){
+      xadLogErr((e && e.message ? e.message : "error") + " @ " + String((e && e.filename) || "").split("/").pop() + ":" + ((e && e.lineno) || ""));
+    });
+    window.addEventListener("unhandledrejection", function(e){
+      const r = e && e.reason; xadLogErr("promise: " + ((r && r.message) || String(r)));
+    });
+
   function qp(n){ return new URLSearchParams(location.search).get(n); }
   const CODE     = (qp("room") || localStorage.getItem("fl_room_code") || "").toUpperCase();
   const TEAM_ID  = localStorage.getItem("fl_team_id");
@@ -944,6 +959,7 @@ function isDeepCutTV(n){ return !STARS.has(n) && !NARR_NAMES.has(n); }
           btn.disabled = false; btn.textContent = "READY";
           if (msg){ msg.style.display = ""; msg.textContent = uErr ? ("Save blocked: " + uErr.message) : "Couldn't save — try again"; }
           console.error("READY nie zapisany.", uErr || "update objal 0 wierszy (RLS albo brak wiersza druzyny)", "TEAM_ID=", TEAM_ID, "round=", curRoundNum);
+          xadLogErr("ready not saved: " + (uErr ? uErr.message : "0 rows") + " · round " + curRoundNum);
         }
       } catch(e){
         btn.disabled = false; btn.textContent = "READY";
@@ -1068,7 +1084,7 @@ function isDeepCutTV(n){ return !STARS.has(n) && !NARR_NAMES.has(n); }
         p_score:    score,
         p_title:    title
       });
-      if (error) console.error("lock save:", error.message);
+      if (error){ console.error("lock save:", error.message); xadLogErr("lock save: " + error.message); }
       else console.log("ENTRY zapisany: score=" + score + " · title=" + (title ? JSON.parse(title).name : "brak") + " · pool(" + (state.pool ? state.pool.length : 0) + ") + xi + locked");
     } else {
       console.warn("lock: brak danych do zapisu", { hasState:!!state, roundId, TEAM_ID });
