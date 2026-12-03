@@ -384,7 +384,8 @@
         paintButtons("table");   // gotowi sprzed przerwy nadal licza sie — po powrocie runda moze ruszyc od razu
         return;
       }
-      if (roomStatus === "table"){ await enterBreak(); return; }
+      // 2026-12-03: takze przy tabeli przerwa jest UZBRAJANA (nie natychmiastowa) — TV dokonczy tabele i po 5 s wejdzie przerwa.
+      // Spojnie niezaleznie od momentu klikniecia; bez przeskoku w polowie wynikow.
       // uzbrojenie / anulowanie — zapis w BAZIE, zeby przerwe wlaczyl TV (auto_advance), nawet gdy host schowa telefon
       const want = !breakPending;
       const { error: bErr } = await db.from("rooms").update({ break_armed: want }).eq("id", roomId);
