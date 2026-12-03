@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>11 After Dark — a live football night for pubs</title>
-<meta name="description" content="A live football night that runs itself. Teams build their XI on their phones, the big screen tells the story. No quizmaster, no question sheets, no app.">
+<title>11 After Dark — football game time for pubs, any time</title>
+<meta name="description" content="Before kick-off, after the final whistle or on a quiet night. Teams build their XI on their phones, the big screen reveals the stories. No quizmaster, no app.">
 <link rel="canonical" href="https://elevenafterdark.com/">
 <meta name="theme-color" content="#080b09">
 
@@ -15,16 +15,16 @@
 <!-- Open Graph (Facebook, Messenger, WhatsApp, LinkedIn…) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="11 After Dark">
-<meta property="og:title" content="11 After Dark — a live football night for pubs">
-<meta property="og:description" content="A live football night that runs itself. Teams build their XI on their phones, the big screen tells the story. No quizmaster, no question sheets, no app.">
+<meta property="og:title" content="11 After Dark — football game time for pubs, any time">
+<meta property="og:description" content="Before kick-off, after the final whistle or on a quiet night. Teams build their XI on their phones, the big screen reveals the stories. No quizmaster, no app.">
 <meta property="og:url" content="https://elevenafterdark.com/">
 <meta property="og:image" content="https://elevenafterdark.com/tv-hero.png">
 <meta property="og:image:alt" content="11 After Dark on a pub big screen">
 
 <!-- Twitter / X -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="11 After Dark — a live football night for pubs">
-<meta name="twitter:description" content="A live football night that runs itself. Teams build their XI on their phones, the big screen tells the story.">
+<meta name="twitter:title" content="11 After Dark — football game time for pubs, any time">
+<meta name="twitter:description" content="Before kick-off, after the final whistle or on a quiet night. Teams build their XI on their phones, the big screen tells the story.">
 <meta name="twitter:image" content="https://elevenafterdark.com/tv-hero.png">
 
 <!-- Structured data (SEO) -->
@@ -33,8 +33,8 @@
   "@context": "https://schema.org",
   "@type": "Service",
   "name": "11 After Dark",
-  "serviceType": "Live football game night for pubs",
-  "description": "A live football night that runs itself. Teams build their XI on their phones, the big screen tells the story.",
+  "serviceType": "Football multiplayer game for pubs",
+  "description": "Before kick-off, after the final whistle or on a quiet night. Teams build their XI on their phones, the big screen tells the story.",
   "url": "https://elevenafterdark.com/",
   "email": "hello@elevenafterdark.com",
   "areaServed": "Grantham, Lincolnshire, UK",
@@ -193,6 +193,24 @@
   @media (prefers-reduced-motion:reduce){
     *{transition:none !important;animation:none !important}
   }
+
+  /* ── 2026-12-03: nowa strona (okazje, founding pubs, subskrypcja) ── */
+  .founding-top{color:var(--lock)}
+  .occ{display:grid;gap:18px;grid-template-columns:repeat(4,1fr)}
+  .occ .beat{padding:20px}
+  .occ .beat h3{font-size:15px}
+  .occ .beat p{font-size:16px}
+  .claim{font-family:var(--px);font-size:17px;color:#fff;letter-spacing:.04em;text-align:center;margin:18px auto 0;line-height:1.6}
+  .claim span{color:var(--gold)}
+  .ticks{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 28px;max-width:560px;margin:18px auto 26px;text-align:left}
+  .ticks div{font-size:17px;color:#d9d3c4}
+  .ticks span{color:var(--lock);font-family:var(--px);margin-right:8px}
+  .founding{border:1px solid rgba(57,211,83,.45);border-radius:6px;padding:18px 20px;margin:0 auto 26px;max-width:560px;background:rgba(57,211,83,.06)}
+  .founding .kicker{color:var(--lock);margin-bottom:8px}
+  .founding p{color:#efeade;font-size:18px;margin:0}
+  .founding b{color:var(--gold)}
+  @media (max-width:760px){ .occ{grid-template-columns:1fr 1fr} .ticks{grid-template-columns:1fr} }
+  @media (max-width:440px){ .occ{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -201,16 +219,12 @@
 
   <div class="hero">
     <img class="hero-logo" src="xad-logo-glow.png" alt="11 After Dark" width="600" height="600" decoding="async">
+    <p class="kicker founding-top">&#9733; Now looking for our first founding pubs &#9733;</p>
     <p class="kicker">For pubs &amp; their regulars</p>
-    <h1>A live football night<em>that runs itself</em></h1>
-    <p class="lede">Your regulars build a football XI on their phones. The big screen reveals the stories hidden in their line-ups. No quizmaster, no question sheets, nothing to download.</p>
+    <h1>Not just game night.<em>Game time. Any time.</em></h1>
+    <p class="lede">Before kick-off. After the final whistle. On a quiet Tuesday. Whenever your regulars fancy it. They build a football XI on their phones &mdash; the big screen reveals the stories hidden in their line-ups.</p>
     <a class="btn" href="host.html?signup=1">Start your free night</a>
-    <div class="under">One free night · no card, no commitment</div>
-
-    <div class="hero-solo">
-      <a class="btn ghost" href="https://footylegendsquiz.co.uk">Try the solo game</a>
-    </div>
-    <div class="under">Footy Legends — where it started · free to play</div>
+    <div class="under">One free night &middot; then a monthly subscription &middot; play as often as you like</div>
 
     <!-- DEMO (hero): film w ramce telewizora. autoplay bez dźwięku + przycisk dźwięku.
          Pliki demo.mp4 i demo-poster.jpg leżą w root repo, obok index.html. -->
@@ -220,80 +234,87 @@
              width="1400" height="788"></video>
       <button class="demo-sound" id="demoSound" type="button" aria-label="Toggle sound">🔊 Sound</button>
     </div>
-    <div class="caption">See how a full football night works in under a minute.</div>
-    <p class="tagline">Every table has a team. Every team has a story. And only one takes the top spot.</p>
+    <div class="caption">See how it works in under a minute.</div>
+    <p class="claim">Football brings them in.<br><span>Eleven After Dark gets them playing.</span></p>
   </div>
 
   <section>
-    <h2>How a round feels</h2>
-    <p class="sub">Three beats, then it goes again — and the game moves itself between them.</p>
-    <div class="beats">
-      <div class="beat">
-        <div class="t">The draft</div>
-        <h3>Build your XI</h3>
-        <p>Each table drafts eleven players on their phones. The moment the first team locks in, everyone else has 90 seconds. The pressure comes from the room, not a clock.</p>
-      </div>
-      <div class="beat">
-        <div class="t">The reveal</div>
-        <h3>The screen finds the story</h3>
-        <p>Class of 92. Blackburn 95. The Crazy Gang. The screen spots what a table built without realising — and the room reacts.</p>
-      </div>
-      <div class="beat">
-        <div class="t">The table</div>
-        <h3>Best story wins</h3>
-        <p>Not the biggest names. The team that found the better story climbs above them, live on screen.</p>
-      </div>
+    <p class="kicker"><b>01</b> &middot; Whenever it suits</p>
+    <h2>Every occasion, one game</h2>
+    <p class="sub">You don't need to plan an event. Open it whenever there's a table that fancies a bit of football competition.</p>
+    <div class="occ">
+      <div class="beat"><div class="t">Before kick-off</div><h3>Warm up for the match</h3><p>They've come in early and the match isn't on yet. Get the tables going on any spare screen.</p></div>
+      <div class="beat"><div class="t">After the final whistle</div><h3>Keep the night going</h3><p>The match is over, the screen is free and nobody wants to go home yet. Play two rounds or ten.</p></div>
+      <div class="beat"><div class="t">Quiet nights</div><h3>A reason to come in</h3><p>Quiz night already works. This is for the nights that don't.</p></div>
+      <div class="beat"><div class="t">Game night</div><h3>The full show</h3><p>Lots of tables, a live table race and a champion crowned on the big screen.</p></div>
     </div>
   </section>
 
   <section>
-    <h2>What you need</h2>
-    <p class="sub">If you've got a telly, Wi-Fi and a laptop, you've got everything.</p>
+    <p class="kicker"><b>02</b> &middot; The fan's dream</p>
+    <h2>Build your dream XI</h2>
+    <p class="sub">Over 800 English players, from the sixties to today. Bring together legends from different generations. Pair a famous goalscorer with a midfield icon. Build the team you've always wanted to see &mdash; and every round deals a different set of players.</p>
+    <img class="phone-shot" src="phone-draft.png" alt="Building your XI on your phone" width="620" height="1343" loading="lazy" decoding="async">
+  </section>
+
+  <section>
+    <p class="kicker"><b>03</b> &middot; The banter</p>
+    <h2>Challenge your mates. Settle the debate.</h2>
+    <p class="sub">Every team has its own picks. Every round brings new discoveries, unexpected combinations and something to talk about. The live table keeps the competition going, round winners celebrate on their phones &mdash; and the best story wins.</p>
+  </section>
+
+  <section>
+    <p class="kicker"><b>04</b> &middot; How it works</p>
+    <h2>Your phone. The big screen. The whole pub.</h2>
+    <p class="sub">Each table drafts on their own phones. The moment the first team locks in, everyone else has 90 seconds. Then the screen takes over &mdash; and the game moves itself to the next round.</p>
     <div class="split">
       <ul class="plain">
         <li><span class="mark-yes" aria-hidden="true">✓</span> One screen your room can see</li>
-        <li><span class="mark-yes" aria-hidden="true">✓</span> Customers on their own phones — wifi or mobile data</li>
+        <li><span class="mark-yes" aria-hidden="true">✓</span> Customers on their own phones</li>
         <li><span class="mark-yes" aria-hidden="true">✓</span> A laptop or tablet behind the bar</li>
       </ul>
       <ul class="plain">
         <li><span class="mark-no" aria-hidden="true">—</span> No quizmaster to pay</li>
         <li><span class="mark-no" aria-hidden="true">—</span> No questions to write</li>
-        <li><span class="mark-no" aria-hidden="true">—</span> No app for your customers to download</li>
+        <li><span class="mark-no" aria-hidden="true">—</span> No app to download</li>
       </ul>
     </div>
   </section>
 
-  <section>
-    <h2>How the night runs</h2>
-    <p class="sub">Your staff press one button. After that the game runs the evening.</p>
-    <ol class="run">
-      <li><b>Create your pub account</b><span>Two minutes. Confirm your email and you're in.</span></li>
-      <li><b>Open the telly link</b><span>Put it on the big screen, and the room sees a code and a QR.</span></li>
-      <li><b>Your customers scan and name their team</b><span>Straight into a browser. No sign-up, no download, no barrier.</span></li>
-      <li><b>Press start</b><span>The game handles each round automatically. Players choose when they're ready for the next one.</span></li>
-      <li><b>Call time when you're ready</b><span>Play as many rounds as you like. Press END TONIGHT and the big screen crowns the winner, with the room watching.</span></li>
-    </ol>
-
-    <!-- ZDJĘCIE 2: podmień na <img src="images/phones.jpg" alt="Players joining by QR code"> -->
-    <img class="phone-shot" src="phone-draft.png" alt="Building your XI on your phone" width="620" height="1343" loading="lazy" decoding="async">
-  </section>
-
-  <section>
-    <h2>Why a quiet Tuesday</h2>
-    <p class="sub">Quiz night already works — this is for the nights that don't. It gives your regulars a reason to stay for another round, and a reason to come back on the same night next week.</p>
-  </section>
-
   <section id="book">
     <div class="offer">
-      <p class="kicker">The offer</p>
-      <h2>First night is on us</h2>
-      <p>One free night. No commitment. Create your account, play as many rounds as you like, and finish with END TONIGHT. If your room enjoys it, email us to keep going. If it's not for you, there's nothing to cancel.</p>
-      <a class="btn" href="host.html?signup=1">Create your pub account</a>
+      <p class="kicker"><b>05</b> &middot; One subscription</p>
+      <h2>One pub. One monthly subscription.</h2>
+      <p>Play as often as you like. One subscription gives your pub access to Eleven After Dark &mdash; run a game whenever your customers are ready to play.</p>
+      <div class="ticks">
+        <div><span aria-hidden="true">✓</span>Unlimited games</div>
+        <div><span aria-hidden="true">✓</span>No per-game charges</div>
+        <div><span aria-hidden="true">✓</span>Before and after matches, on quiet nights, any time</div>
+        <div><span aria-hidden="true">✓</span>Every game deals new players and new stories</div>
+      </div>
+      <p>Start with one free night. If your customers enjoy it, keep it running. If it's not for you, there's nothing to cancel.</p>
+      <div class="founding">
+        <div class="kicker">Founding pubs</div>
+        <p>We're looking for our first few pubs to help shape the game. Founding pubs get their <b>first month free</b> &mdash; all we ask for is honest feedback.</p>
+        <div class="under" style="margin-top:10px">Limited places &middot; email us to apply</div>
+      </div>
+      <a class="btn" href="host.html?signup=1">Start your free night</a>
       <div class="under">Prefer to talk first? Email us</div>
       <button class="btn ghost copybtn" id="copybtn" type="button">hello@elevenafterdark.com</button>
       <div class="under" id="copyhint">Or tap the address to copy it</div>
       <div class="under">Based in Lincolnshire · set up for pubs anywhere in the UK</div>
     </div>
+  </section>
+
+  <section>
+    <p class="kicker"><b>06</b> &middot; Getting started</p>
+    <h2>Up and running in two minutes</h2>
+    <ol class="run">
+      <li><b>Create your pub account</b><span>Confirm your email and you're in.</span></li>
+      <li><b>Open the telly link</b><span>The room sees a code and a QR.</span></li>
+      <li><b>Customers scan and name their team</b><span>No sign-up, no download.</span></li>
+      <li><b>Press start</b><span>The game runs itself. Press END TONIGHT whenever you're done.</span></li>
+    </ol>
   </section>
 
 </main>
