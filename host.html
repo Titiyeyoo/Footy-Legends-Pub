@@ -867,7 +867,21 @@
     async function restoreGame(){
       let code = null;
       try { code = localStorage.getItem("fl_host_room"); } catch(e){}
-      if (!code) return;
+      if (!code){
+        // 2026-12-03: INNE URZADZENIE / po wylogowaniu — przegladarka nie pamieta pokoju, ale konto tak.
+        // Szukamy NAJNOWSZEGO trwajacego (nie zakonczonego) pokoju tego hosta i wracamy do niego,
+        // zeby host na zapasowym urzadzeniu nie kliknal NEW GAME i nie porzucil wieczoru.
+        try {
+          const { data: s } = await db.auth.getSession();
+          const uid = s && s.session && s.session.user && s.session.user.id;
+          if (!uid) return;
+          const { data: live } = await db.from("rooms").select("*")
+            .eq("created_by", uid).neq("status", "ended")
+            .order("created_at", { ascending: false }).limit(1).maybeSingle();
+          if (live) enterRoom(live);
+        } catch(e){ console.error("restore (konto):", e); }
+        return;
+      }
       const { data } = await db.from("rooms").select("*").eq("code", code).maybeSingle();
       // Wracamy TAKZE do zakonczonego wieczoru — inaczej po odswiezeniu host traci NEW NIGHT
       // i musi zakladac NOWY pokoj (nowy kod + QR + link na TV). paintButtons("ended") pokazuje NEW NIGHT.
