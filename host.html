@@ -49,6 +49,12 @@
   .tip { color:#cfe9d4; font-size:12px; line-height:1.5; margin-top:8px; padding:8px 10px; border-left:2px solid var(--green); background:rgba(57,211,83,.06); text-align:left; }
   .faq-q { color:var(--gold); font-size:13px; letter-spacing:1px; margin-top:16px; }
   .faq-a { color:#cfcabb; font-size:13px; line-height:1.6; margin-top:4px; }
+  /* KROK 5B: dyskretny komunikat o bledzie — tylko u hosta, nie zatrzymuje gry */
+  #errtoast{display:none;position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9000;max-width:340px;width:calc(100% - 32px);
+    background:#1c1608;border:1px solid rgba(233,196,106,.55);border-radius:10px;padding:10px 14px;color:#e9c46a;
+    font-size:13px;line-height:1.35;box-shadow:0 6px 24px rgba(0,0,0,.5);cursor:pointer;text-align:left}
+  #errtoast b{display:block;letter-spacing:1.5px;font-size:12px;margin-bottom:2px}
+  #errtoast span{color:#d8d2bd}
 </style>
 </head>
 <body>
@@ -170,6 +176,7 @@
   </div>
 
   <!-- STOPKA (2026-12-02): Terms / Privacy / usuniecie konta — na dole, z dala od przyciskow gry. Tylko dla zalogowanego. -->
+  <div id="errtoast" role="status" title="Tap to close"><b>&#9888;&#65039; ERROR DETECTED</b><span>This issue has been logged. The game can continue.</span></div>
   <div id="hostfoot" class="hint" style="display:none;margin-top:40px;padding-top:14px;border-top:1px solid rgba(233,196,106,.12);font-size:11px;letter-spacing:1px">
     <a href="terms.html" target="_blank" rel="noopener" style="color:var(--dim)">Terms</a> &middot;
     <a href="privacy.html" target="_blank" rel="noopener" style="color:var(--dim)">Privacy</a> &middot;
@@ -228,6 +235,34 @@
     const AUTH_LINK_ERROR = /error_code=|error=/.test(AUTH_HASH);
     const HOST_URL = "https://elevenafterdark.com/host.html";
     const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    // ── KROK 5 (2026-12-03): DZIENNIK BLEDOW — krotki wpis do bazy (bez nazw druzyn), max 20 na wczytanie strony ──
+    const xadLogErr = (function(){
+      let n = 0;
+      return function(msg){
+        if (n++ >= 20) return;
+        try { db.rpc("log_error", { p_source:"host", p_room:String((typeof roomCode !== 'undefined' && roomCode ? roomCode : '') || ""), p_message:String(msg || "").slice(0, 500) }).then(function(){}, function(){}); } catch(e){}
+      };
+    })();
+    // KROK 5B: komunikat u hosta (znika sam po 8 s albo po dotknieciu)
+    let errToastT = null;
+    function showErrToast(){
+      const t = document.getElementById("errtoast"); if (!t) return;
+      t.style.display = "block"; clearTimeout(errToastT);
+      errToastT = setTimeout(function(){ t.style.display = "none"; }, 8000);
+      t.onclick = function(){ t.style.display = "none"; };
+    }
+    window.addEventListener("error", function(e){
+      showErrToast();
+      xadLogErr((e && e.message ? e.message : "error") + " @ " + String((e && e.filename) || "").split("/").pop() + ":" + ((e && e.lineno) || ""));
+    });
+    window.addEventListener("unhandledrejection", function(e){
+      showErrToast();
+      const r = e && e.reason; xadLogErr("promise: " + ((r && r.message) || String(r)));
+    });
+
+    // host pokazuje bledy przez alert(...) — kazdy taki komunikat trafia tez do dziennika
+    (function(){ const _a = window.alert; window.alert = function(m){ try { xadLogErr("alert: " + m); } catch(e){} return _a.call(window, m); }; })();
     // ===== helpers =====
     function baseUrl(){ return location.origin + location.pathname.replace(/\/[^\/]*$/, ""); }
     function makeCode(){ const c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let s=""; for(let i=0;i<4;i++) s+=c[Math.floor(Math.random()*c.length)]; return s; }
@@ -617,6 +652,21 @@
       setInterval(maybeAutoReveal, 2000);   // AUTO-REVEAL: reveal sam gdy wszyscy grajacy zalockuja / po deadline
       setInterval(syncRoomState, 2000);     // SYNC: stan gry moze zmienic sie BEZ hosta (TV domyka reveal->table)
       setInterval(maybeAutoNext, 2000);     // KROK 2: wiekszosc gotowych (READY) -> nastepna runda sama
+      if (!roomErrTimer){ roomErrTimer = setInterval(checkRoomErrors, 20000); }   // KROK 5B
+      roomErrRoom = null; checkRoomErrors();
+    }
+
+    // KROK 5B — bledy z TELEFONOW i TV tego pokoju (co 20 s). Pierwsze pytanie tylko ustawia punkt startu.
+    let roomErrTimer = null, roomErrRoom = null, roomErrLast = 0;
+    async function checkRoomErrors(){
+      if (!roomId) return;
+      try {
+        const first = (roomErrRoom !== roomId);
+        const { data, error } = await db.rpc("room_errors", { p_room_id: roomId, p_after: first ? 0 : roomErrLast });
+        if (error || !data) return;
+        roomErrRoom = roomId; roomErrLast = Number(data.last_id) || roomErrLast;
+        if (!first && Number(data.n) > 0) showErrToast();
+      } catch(e){}
     }
 
     // KROK 2 — NASTEPNA RUNDA NA WIEKSZOSC "READY" (decyduja LUDZIE, nie zegar).
