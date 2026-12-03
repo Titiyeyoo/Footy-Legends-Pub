@@ -369,7 +369,7 @@
       if (!rd) return;
       const { data: es } = await db.from("entries").select("score").eq("round_id", rd.id);
       const n = (es || []).filter(function(e){ return e.score != null; }).length;
-      showCount = (n <= 5) ? n : 3;
+      showCount = (n <= 3) ? n : 3;   // 2026-12-03: tak samo jak TV (TOP 3 od 4 druzyn)
     }
     function ordinal(n){ return n===1 ? "THE WINNER" : (n===2 ? "2ND PLACE" : (n===3 ? "3RD PLACE" : n+"TH PLACE")); }
     function paintStep(){
