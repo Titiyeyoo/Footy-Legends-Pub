@@ -881,6 +881,7 @@
     }
     setInterval(tickDraftTimer, 500);
     let busy = false;
+    let autoAdvBusy = false;   // KROK 4: jedno zapytanie auto_advance naraz
     let rtChannel = null;   // kanal realtime biezacego pokoju (odpinany przy CHANGE ROOM)
 
     // ===== formacje: kopia CFG.FORMATIONS z xad.js (dane prezentacyjne) =====
@@ -1571,6 +1572,15 @@
       const { data: room } = await db.from("rooms").select("*").eq("id", roomId).maybeSingle();
       if (!room){ showConnect("That game has ended. Enter a new code."); return; }
       const step = room.reveal_step || 0;
+      // KROK 4 (2026-12-02): TV PCHA GRE — w drafcie i przy tabeli pyta baze, czy pora na reveal / przerwe / nastepna runde.
+      // Baza sama sprawdza warunki (auto_advance); host nie musi miec otwartej strony. Wynik zobaczymy w nastepnym obiegu.
+      if ((room.status === "playing" || room.status === "table") && !autoAdvBusy){
+        autoAdvBusy = true;
+        db.rpc("auto_advance", { p_room_id: roomId })
+          .then(function(res){ if (res && res.data) setTimeout(checkRoom, 50); })
+          .catch(function(){})
+          .then(function(){ autoAdvBusy = false; });
+      }
 
       if (room.status === "ended"){
         const _al = el("audiolock"); if (_al) _al.style.display = "none";   // koniec nocy — chowaj ikone dzwieku
