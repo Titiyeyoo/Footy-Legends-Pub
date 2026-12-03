@@ -739,6 +739,8 @@
   <div id="rwinner"><div class="rw-flash"></div><div class="rw-sweep"></div><div class="rw-beat"><div class="rw-kick" id="rw-kick">ROUND WINNER</div><div class="rw-name" id="rw-name">&mdash;</div></div></div>
 
   <div id="audiolock" onclick="unlockAudio()" title="Enable sound">&#128263;</div>
+  <!-- 2026-12-03: host uzbroil przerwe -> informacja dla sali (znika po wejsciu przerwy albo anulowaniu) -->
+  <div id="breakarmed" style="display:none;position:fixed;left:50%;transform:translateX(-50%);top:calc(var(--bar-t) + 10px);z-index:70;font-family:var(--px);font-size:clamp(9px,1vw,14px);letter-spacing:2px;color:#111;background:var(--gold);padding:8px 16px;border-radius:20px;box-shadow:0 4px 14px rgba(0,0,0,.5)">&#127867; BREAK AFTER THIS ROUND</div>
 
   <script src="qr.js"></script>   <!-- generator QR LOKALNIE (MIT, Kazuhiko Arase) -->
   <script src="supabase.js"></script>   <!-- Supabase LOKALNIE (MIT) — bez obcego CDN -->
@@ -881,6 +883,15 @@
     }
     setInterval(tickDraftTimer, 500);
     let busy = false;
+    // 2026-12-03: pasek "BREAK AFTER THIS ROUND" — osobny lekki odczyt co 2 s (dziala tez w trakcie animacji, gdy checkRoom czeka)
+    setInterval(async function(){
+      const b = document.getElementById("breakarmed"); if (!b || !roomId) return;
+      try {
+        const { data } = await db.from("rooms").select("status,break_armed").eq("id", roomId).maybeSingle();
+        const on = !!(data && data.break_armed && (data.status === "playing" || data.status === "reveal" || data.status === "table"));
+        b.style.display = on ? "block" : "none";
+      } catch(e){}
+    }, 2000);
     let autoAdvBusy = false;   // KROK 4: jedno zapytanie auto_advance naraz
     let rtChannel = null;   // kanal realtime biezacego pokoju (odpinany przy CHANGE ROOM)
 
@@ -1082,9 +1093,9 @@
       const cr = el("changeroom"); if (cr) cr.style.display = (id === "connect") ? "" : "none";
       // QR w rogu: schowany na ekranie laczenia i w poczekalni (tam jest DUZY QR), widoczny przez reszte wieczoru
       const jn = el("joincorner");
-      if (jn) jn.style.display = (id === "connect" || id === "lobby" || id === "summary") ? "none" : "block";
+      if (jn) jn.style.display = (id === "connect" || id === "lobby" || id === "summary" || id === "boot") ? "none" : "block";
       // BROADCAST OPRAWA: pasek + ticker widoczne przez caly wieczor, chowane na ekranie kodu/poczekalni/draftu
-      const _bc = (id !== "connect" && id !== "lobby" && id !== "drafting");
+      const _bc = (id !== "connect" && id !== "lobby" && id !== "drafting" && id !== "boot");
       fxBars(_bc); if (_bc) fxCtx(FX_CTX[id] || "");
     }
 
@@ -1499,8 +1510,10 @@
           jc.appendChild(img2);
         }
       } catch(e){ console.error("corner QR:", e); }
-      showOnly("lobby");
-      loadTeams(); checkRoom();
+      // 2026-12-03: BEZ MIGANIA LOBBY po odswiezeniu — ekran czarny, az checkRoom ustali faze gry
+      // (lobby pokaze sie tylko gdy gra naprawde jest w lobby: galaz status==="lobby" -> backToLobby).
+      mode = "boot"; showOnly("boot");
+      checkRoom();
       // realtime: odepnij poprzedni kanal, podepnij nowy
       try { if (rtChannel) db.removeChannel(rtChannel); } catch(e){}
       try {
@@ -1613,10 +1626,10 @@
             xadStartSeq = true;   // trzymaj lobby pod spodem (blokuj refreshDrafting) na czas calej sekwencji
             // ODLICZANIE 3·2·1 na lobby -> WEJSCIE KICK OFF -> ROUND 1 -> draft
             gameStartCountdown().then(gameStartIntro).then(function(){
-              chapterBumper("ROUND " + room.current_round, function(){ xadStartSeq = false; runDrafting(room); });
+              chapterBumper("ROUND " + room.current_round, function(){ xadStartSeq = false; if (mode === want) runDrafting(room); });
             });
           }
-          else { chapterBumper("ROUND " + room.current_round, function(){ runDrafting(room); }); }   // PRZERYWNIK -> budowanie skladu (opener rundy)
+          else { chapterBumper("ROUND " + room.current_round, function(){ if (mode === want) runDrafting(room); }); }   // 2026-12-03: gdy faza zmienila sie pod przerywnikiem — nie nadpisuj   // PRZERYWNIK -> budowanie skladu (opener rundy)
         }
         else { if (!xadStartSeq) refreshDrafting(room); }   // to samo mode -> tylko odswiez ptaszki (NIE w trakcie sekwencji startu — inaczej podmienilby lobby)
       } else if (room.status === "lobby"){
@@ -2040,7 +2053,8 @@
         if (XAD_FX){
           let allStories = show > 0;
           for (let i = 0; i < show; i++){ const e = D.ranked[i]; const stt = e ? story(e.entry) : null; if (!(stt && stt.coreKind && stt.coreKind !== "mixed")){ allStories = false; break; } }
-          try { await chapterBumper(allStories ? "STORIES IN MOTION" : "INSIDE THE TOP 3", function(){ try { showOnly("roundview"); const cs = el("cardstage"); if (cs) cs.innerHTML = ""; } catch(_e){} }); } catch(e){ console.error("reveal bumper:", e); }
+          const bumpTxt = allStories ? "STORIES IN MOTION" : (show <= 2 ? "THE LINE-UPS" : ("INSIDE THE TOP " + show));   // 2026-12-03: 1-2 druzyny / TOP 3 / TOP 4 / TOP 5
+          try { await chapterBumper(bumpTxt, function(){ try { showOnly("roundview"); const cs = el("cardstage"); if (cs) cs.innerHTML = ""; } catch(_e){} }); } catch(e){ console.error("reveal bumper:", e); }
           if (mode !== tag) return;
         }
         for (let s = 1; s <= show; s++){
@@ -2073,7 +2087,8 @@
         // dzieki czemu router NIE odtwarza revealu od nowa (to powodowalo blysk paska COMPILING).
         if (switched){
           mode = "table:" + room.current_round;
-          chapterBumper("THE TABLE MOVES", function(){ runTitlesTable(room); });   // 3) PRZERYWNIK -> tabela (po zwyciezcy rundy)
+          const _tw = mode;
+          chapterBumper("THE TABLE MOVES", function(){ if (mode === _tw) runTitlesTable(room); });   // 2026-12-03: przerwa weszla pod przerywnikiem -> NIE nadpisuj jej tabela   // 3) PRZERYWNIK -> tabela (po zwyciezcy rundy)
         } else {
           // status nie jest juz "reveal" — czy host zakonczyl noc W TRAKCIE revealu?
           let ended = false;
@@ -2299,6 +2314,8 @@
         }
         el("tv-sub").textContent = "AFTER ROUND " + rs.length + " \u00b7 NO POINTS, JUST STORIES";
         rvStep("table teams=" + playing.length); rvClear();
+        // 2026-12-03: TABELA POKAZANA W CALOSCI -> zglos do bazy; uzbrojona przerwa wejdzie 5 s pozniej (auto_advance)
+        try { db.rpc("table_shown", { p_room_id: roomId }).then(function(){}, function(){}); } catch(_e){}
       } catch(err){ rvError("TABLE ERROR: " + (err.message||err)); console.error(err); }
       busy = false;
     }
