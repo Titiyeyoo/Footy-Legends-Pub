@@ -697,6 +697,7 @@ function isDeepCutTV(n){ return !STARS.has(n) && !NARR_NAMES.has(n); }
       } else {
         renderStoryFull();    // AKT A: pelna historia gracza na telefonie w trakcie revealu/tabeli
         if (r.status === "table") showReady();   // KROK 1: READY dopiero MIEDZY rundami (nie w trakcie revealu — sala oglada show)
+        if (r.status === "table") maybeRoundWin(r.current_round);   // 2026-12-03: swietowanie zwyciezcy rundy (dopiero PO revealu na TV)
       }
       return;
     }
@@ -891,6 +892,76 @@ function isDeepCutTV(n){ return !STARS.has(n) && !NARR_NAMES.has(n); }
   // ── READY: sygnal gotowosci. KROK 2 (host.html, maybeAutoNext): gdy WIEKSZOSC druzyn, ktore zalockowaly
   //    te runde, kliknie READY -> nastepna runda startuje SAMA. Host SKIP/NEXT ROUND dalej dziala jako override. ──
   let readyDone = false;
+  // ── 2026-12-03: ZWYCIEZCA RUNDY — konfetti + "YOU WON ROUND N!" na telefonie ──
+  // Dopiero przy status="table" (TV juz pokazal karte zwyciezcy -> zero spoilera). Raz na runde (klucz z id rundy,
+  // wiec NEW NIGHT z tym samym kodem pokoju nie blokuje). Remis na samej gorze -> swietuja wszyscy remisujacy.
+  let rwCheckedRound = null;
+  async function maybeRoundWin(num){
+    if (!roundId || !TEAM_ID || rwCheckedRound === roundId) return;
+    rwCheckedRound = roundId;
+    const key = "xad_rw_" + roundId;
+    try { if (localStorage.getItem(key)) return; } catch(e){}
+    try {
+      const { data } = await sb.from("entries").select("team_id,score").eq("round_id", roundId);
+      const rows = (data || []).filter(function(e){ return e.score != null; });
+      if (!rows.length) return;
+      let max = -Infinity; rows.forEach(function(e){ if (e.score > max) max = e.score; });
+      const mine = rows.find(function(e){ return String(e.team_id) === String(TEAM_ID); });
+      if (!mine || mine.score !== max) return;
+      try { localStorage.setItem(key, "1"); } catch(e){}
+      showRoundWin(num);
+    } catch(e){}
+  }
+  function showRoundWin(num){
+    if (document.getElementById("rw-over")) return;
+    const ov = document.createElement("div");
+    ov.id = "rw-over";
+    ov.style.cssText = "position:fixed;inset:0;z-index:10000;background:rgba(4,10,5,.88);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .4s;cursor:pointer";
+    const cv = document.createElement("canvas");
+    cv.style.cssText = "position:absolute;inset:0;width:100%;height:100%;pointer-events:none";
+    const box = document.createElement("div");
+    box.style.cssText = "position:relative;text-align:center;padding:0 22px;transform:scale(.6);transition:transform .55s cubic-bezier(.2,1.5,.3,1)";
+    box.innerHTML = '<div style="font-size:72px;line-height:1;margin-bottom:18px">&#127942;</div>'
+      + '<div style="font-family:var(--px,monospace);color:#e9c46a;font-size:22px;line-height:1.5;letter-spacing:2px;text-shadow:0 0 24px rgba(233,196,106,.6)">YOU WON<br>ROUND ' + num + '!</div>';
+    ov.appendChild(cv); ov.appendChild(box); document.body.appendChild(ov);
+    requestAnimationFrame(function(){ ov.style.opacity = "1"; box.style.transform = "scale(1)"; });
+    // konfetti — wlasny kod (canvas), bez bibliotek i bez polaczen zewnetrznych
+    const ctx = cv.getContext("2d"), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    function size(){ cv.width = cv.clientWidth * dpr; cv.height = cv.clientHeight * dpr; }
+    size();
+    const COLORS = ["#e9c46a", "#f4d58d", "#4caf50", "#8bd17c", "#ffffff"];
+    const W = function(){ return cv.width; }, H = function(){ return cv.height; };
+    const bits = [];
+    for (let i = 0; i < 150; i++){
+      bits.push({ x: Math.random() * W(), y: -Math.random() * H() * 0.9, w: (5 + Math.random() * 6) * dpr, h: (8 + Math.random() * 8) * dpr,
+                  vy: (2.2 + Math.random() * 2.6) * dpr, vx: (Math.random() - .5) * 1.4 * dpr, a: Math.random() * 6.3, va: (Math.random() - .5) * .25,
+                  c: COLORS[i % COLORS.length] });
+    }
+    let alive = true;
+    const t0 = performance.now();
+    (function frame(now){
+      if (!alive) return;
+      ctx.clearRect(0, 0, W(), H());
+      const fade = Math.max(0, Math.min(1, (6000 - (now - t0)) / 1200));
+      bits.forEach(function(b){
+        b.y += b.vy; b.x += b.vx + Math.sin((now / 500) + b.a) * .6 * dpr; b.a += b.va;
+        if (b.y > H() + 20 && now - t0 < 3800){ b.y = -20; b.x = Math.random() * W(); }
+        ctx.save(); ctx.globalAlpha = fade; ctx.translate(b.x, b.y); ctx.rotate(b.a);
+        ctx.fillStyle = b.c; ctx.fillRect(-b.w / 2, -b.h / 2, b.w, Math.abs(Math.cos(b.a)) * b.h + 1);
+        ctx.restore();
+      });
+      requestAnimationFrame(frame);
+    })(t0);
+    let closed = false;
+    function close(){
+      if (closed) return; closed = true;
+      ov.style.opacity = "0";
+      setTimeout(function(){ alive = false; try { ov.remove(); } catch(e){} }, 450);
+    }
+    ov.addEventListener("click", close);
+    setTimeout(close, 6500);
+  }
+
   function resetReadyUI(){                 // nowa runda -> przycisk znowu aktywny (zero falszywego "✓ READY")
     readyDone = false;
     autoLockMsg = null; renderLockHead();  // nowa runda -> naglowek znowu "✓ XI LOCKED"
