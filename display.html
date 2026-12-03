@@ -451,6 +451,12 @@
   td.tt-cell.none { color:#3f4a3f; }
   table.titles.dense td.tt-team { font-size:11px; padding:8px 12px; }
   table.titles.dense td.tt-cell { font-size:8px; padding:8px 12px; }
+  /* 2026-12-03: kolumna STORIES = ikonki wszystkich historii wieczoru, jedna linia, ciasno */
+  td.tt-icons { white-space:nowrap; font-size:20px; line-height:1; letter-spacing:0; padding-right:4px; }
+  td.tt-icons .ti { display:inline-block; margin-right:.18em; }
+  td.tt-icons .tx { font-size:.5em; color:var(--gold); vertical-align:super; margin-left:.05em; letter-spacing:0; }
+  table.titles.dense td.tt-icons { font-size:15px; }
+  body.compact td.tt-icons { font-size:2.4vh !important; }
 
   /* ── FINAL ── */
   #reveal { display:none; width:100%; max-width:900px; text-align:center; }
@@ -1731,7 +1737,7 @@
       const lockedIds = {}; (entries||[]).forEach(function(e){ if (e.score != null) lockedIds[e.team_id] = 1; });
       return { ranked: ranked, teams: (teams||[]), lockedIds: lockedIds };
     }
-    function showCountFor(n){ return (n <= 5) ? n : 3; }
+    function showCountFor(n){ return (n <= 3) ? n : 3; }   // 2026-12-03 (Pawel): karty na reveal tylko dla TOP 3 juz od 4 druzyn (bylo: do 5 kazda)
 
     // ===== KROK 0: tablica rundy (kto zalockowal, wyniki zakryte) =====
     // PRZEJSCIE po locku — pasek ladowania, ~4.2s, AUTO (host nic nie klika).
@@ -2219,6 +2225,24 @@
             if (sc > bestSc[e.team_id]){ bestSc[e.team_id] = sc; best[e.team_id] = s; }
           }
         });
+        // 2026-12-03: IKONKI — wszystkie historie druzyny w kolejnosci znalezienia (runda po rundzie); powtorka = ×2
+        const icons = {};
+        playing.forEach(function(t){ icons[t.id] = []; });
+        rs.forEach(function(rd){
+          (entries||[]).forEach(function(e){
+            if (e.round_id !== rd.id || !icons[e.team_id]) return;
+            const s = story(e);
+            if (!(s && s.coreKind === "narr")) return;
+            const key = String(s.name || s.emoji || "?").trim();
+            const hit = icons[e.team_id].find(function(x){ return x.key === key; });
+            if (hit) hit.n++; else icons[e.team_id].push({ key:key, emoji:(s.emoji || "\u2605"), name:(s.name || ""), n:1 });
+          });
+        });
+        function iconsHTML(list){
+          return list.map(function(x){
+            return '<span class="ti" title="' + safe(x.name) + '">' + safe(x.emoji) + (x.n > 1 ? '<span class="tx">\u00d7' + x.n + '</span>' : '') + '</span>';
+          }).join("");
+        }
         // ── SUMY BEZ OSTATNIEJ RUNDY = kolejnosc SPRZED tej rundy (do wjazdu i przetasowania) ──
         const lastRoundId = rs[rs.length - 1].id;
         const prev = {};
@@ -2236,18 +2260,18 @@
 
         let posMap = null;                                // null = numeracja kolejna (kolejnosc SPRZED rundy); mapa = miejsca z remisami
         function rowHTML(t, i){
-          const b = best[t.id];
+          const ic = icons[t.id] || [];
           return '<tr id="ov-' + t.id + '" style="opacity:0;transition:opacity .5s">'
             +  '<td class="tt-pos">' + (posMap ? posMap[t.id] : (i+1)) + '</td>'
             +  '<td class="tt-team">' + safe(t.name) + '</td>'
             +  '<td class="tt-num' + (ile[t.id] ? '' : ' none') + '">' + (ile[t.id] || "\u2014") + '</td>'
-            +  (b ? '<td class="tt-cell">' + (b.emoji ? safe(b.emoji) + " " : "") + safe(b.name) + '</td>'
+            +  (ic.length ? '<td class="tt-cell tt-icons">' + iconsHTML(ic) + '</td>'
                  : '<td class="tt-cell none">&mdash;</td>')
             +  '</tr>';
         }
         function tableFor(slice, startIdx, dense){
           let h = '<table class="titles' + (dense ? ' dense' : '') + '">';
-          h += '<tr><th></th><th></th><th class="th-num">STORIES</th><th>BEST STORY</th></tr>';
+          h += '<tr><th></th><th></th><th class="th-num">STORIES</th><th></th></tr>';
           slice.forEach(function(t, k){ h += rowHTML(t, startIdx + k); });
           return h + '</table>';
         }
