@@ -622,7 +622,7 @@
 </head>
 <body>
   <!-- BROADCAST OPRAWA (dodane 2026-10-17): pasek + ticker + faktura CRT. Nakladki, pointer-events:none, zero wplywu na logike. -->
-  <div id="topbar"><span class="tb-mark">11 AFTER DARK</span><span class="tb-ctx"><span class="tb-pip"></span><span id="tb-ctx-text"></span></span></div>
+  <div id="topbar"><span class="tb-mark">11 AFTER DARK</span><span id="tb-break" style="display:none;position:absolute;left:50%;transform:translateX(-50%);color:var(--gold);font-size:11px;letter-spacing:2px;text-shadow:0 0 10px rgba(233,196,106,.5);white-space:nowrap">&#127867; BREAK AFTER THIS ROUND</span><span class="tb-ctx"><span class="tb-pip"></span><span id="tb-ctx-text"></span></span></div>
   <div id="crt"></div>
 
   <div id="rv-status" style="position:fixed;top:6px;left:8px;right:8px;color:#e2554a;font-size:9px;z-index:9999;text-align:left;white-space:pre-wrap"></div>
@@ -678,6 +678,7 @@
   <div id="drafting">
     <div class="dr-title" id="dr-title">ROUND 1 · BUILDING XI</div>
     <div class="dr-sub" id="dr-sub">30 legends each · pick your 11 · lock it in</div>
+    <div id="dr-break" style="display:none;color:var(--gold);font-size:12px;letter-spacing:2px;margin:-18px 0 26px;text-shadow:0 0 10px rgba(233,196,106,.45)">&#127867; BREAK AFTER THIS ROUND</div>
     <div class="dr-timer" id="dr-timer">
       <div class="drt-row">
         <div class="drt-track"><div class="drt-fill" id="drt-fill"></div></div>
@@ -739,8 +740,7 @@
   <div id="rwinner"><div class="rw-flash"></div><div class="rw-sweep"></div><div class="rw-beat"><div class="rw-kick" id="rw-kick">ROUND WINNER</div><div class="rw-name" id="rw-name">&mdash;</div></div></div>
 
   <div id="audiolock" onclick="unlockAudio()" title="Enable sound">&#128263;</div>
-  <!-- 2026-12-03: host uzbroil przerwe -> informacja dla sali (znika po wejsciu przerwy albo anulowaniu) -->
-  <div id="breakarmed" style="display:none;position:fixed;left:50%;transform:translateX(-50%);top:calc(var(--bar-t) + 10px);z-index:70;font-family:var(--px);font-size:clamp(9px,1vw,14px);letter-spacing:2px;color:#111;background:var(--gold);padding:8px 16px;border-radius:20px;box-shadow:0 4px 14px rgba(0,0,0,.5)">&#127867; BREAK AFTER THIS ROUND</div>
+  <!-- 2026-12-03: informacja "BREAK AFTER THIS ROUND" siedzi w gornym pasku (#tb-break) i w drafcie (#dr-break) — nie zaslania kart -->
 
   <script src="qr.js"></script>   <!-- generator QR LOKALNIE (MIT, Kazuhiko Arase) -->
   <script src="supabase.js"></script>   <!-- Supabase LOKALNIE (MIT) — bez obcego CDN -->
@@ -885,11 +885,12 @@
     let busy = false;
     // 2026-12-03: pasek "BREAK AFTER THIS ROUND" — osobny lekki odczyt co 2 s (dziala tez w trakcie animacji, gdy checkRoom czeka)
     setInterval(async function(){
-      const b = document.getElementById("breakarmed"); if (!b || !roomId) return;
+      const b1 = document.getElementById("tb-break"), b2 = document.getElementById("dr-break"); if (!roomId) return;
       try {
         const { data } = await db.from("rooms").select("status,break_armed").eq("id", roomId).maybeSingle();
         const on = !!(data && data.break_armed && (data.status === "playing" || data.status === "reveal" || data.status === "table"));
-        b.style.display = on ? "block" : "none";
+        if (b1) b1.style.display = on ? "inline" : "none";   // reveal / tabela: srodek gornego paska
+        if (b2) b2.style.display = on ? "block" : "none";    // draft (paska nie ma): pod "N OF M LOCKED IN"
       } catch(e){}
     }, 2000);
     let autoAdvBusy = false;   // KROK 4: jedno zapytanie auto_advance naraz
