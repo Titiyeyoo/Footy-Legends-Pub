@@ -45,7 +45,6 @@ var DB = [
   {n:"Alex Stepney",a:["stepney","alex stepney"],e:"G",p:"GK",pos:"GK",c:["man utd"]},
   {n:"Jimmy Rimmer",a:["rimmer","jimmy rimmer"],e:"C",p:"GK",pos:"GK",c:["man utd","aston villa"]},
   {n:"Steve Ogrizovic",a:["ogrizovic","steve ogrizovic"],e:"G",p:"GK",pos:"GK",c:["coventry"]},
-  {n:"Bob Wilson",a:["bob wilson"],e:"C",p:"GK",pos:"GK",c:["arsenal"]},
   {n:"Bobby Moore",a:["bobby moore"],e:"C",p:"DF",pos:"CB",c:["west ham"]},
   {n:"Ray Wilson",a:["ray wilson"],e:"C",p:"DF",pos:"LB",c:["huddersfield","everton"]},
   {n:"George Cohen",a:["cohen","george cohen"],e:"C",p:"DF",pos:"RB",c:["fulham"]},
@@ -119,7 +118,6 @@ var DB = [
   {n:"Brian Labone",a:["labone","brian labone"],e:"C",p:"DF",pos:"CB",c:["everton"]},
   {n:"Norman Hunter",a:["hunter","norman hunter","bites yer legs"],e:"C",p:"DF",pos:"CB",c:["leeds"]},
   {n:"Paul Reaney",a:["reaney","paul reaney"],e:"C",p:"DF",pos:"RB",c:["leeds"]},
-  {n:"Frank McLintock",a:["mclintock","frank mclintock"],e:"C",p:"DF",pos:"CB",c:["arsenal"]},
   {n:"Bob McNab",a:["mcnab","bob mcnab"],e:"C",p:"DF",pos:"LB",c:["arsenal"]},
   {n:"Ron Harris",a:["ron harris"],e:"C",p:"DF",pos:"CB",c:["chelsea"]},
   {n:"Tommy Smith",a:["tommy smith"],e:"C",p:"DF",pos:"CB",c:["liverpool"]},
@@ -256,7 +254,6 @@ var DB = [
   {n:"Stan Bowles",a:["bowles","stan bowles"],e:"C",p:"MF",pos:"AM",c:["qpr"]},
   {n:"Charlie George",a:["charlie george"],e:"C",p:"FW",pos:"ST",c:["arsenal","derby"]},
   {n:"Ray Kennedy",a:["ray kennedy"],e:"C",p:"MF",pos:"CM",c:["liverpool","arsenal"]},
-  {n:"Steve Archibald",a:["archibald","steve archibald"],e:"G",p:"FW",pos:"ST",c:["tottenham","barcelona"]},
   {n:"Luther Blissett",a:["blissett","luther blissett"],e:"G",p:"FW",pos:"ST",c:["watford","ac milan"]},
   {n:"Tony Cottee",a:["cottee","tony cottee"],e:"G",p:"FW",pos:"ST",c:["west ham","everton"]},
   {n:"Gary Lineker",a:["lineker","gary lineker"],e:"C",p:"FW",pos:"ST",c:["tottenham","everton"]},
@@ -822,7 +819,6 @@ var DB = [
   // Euro 2000
   {n:"Richard Wright",a:["richard wright"],e:"G",p:"GK",pos:"GK",c:["ipswich","arsenal","everton"]},
   // Wimbledon Crazy Gang 88
-  {n:"Eric Young",a:["eric young"],e:"C",p:"DF",pos:"CB",c:["wimbledon","brighton","sheffield wednesday"]},
   {n:"Andy Thorn",a:["thorn","andy thorn"],e:"C",p:"DF",pos:"CB",c:["wimbledon","newcastle","crystal palace"]},
   {n:"Brian Gayle",a:["gayle","brian gayle"],e:"C",p:"DF",pos:"CB",c:["wimbledon","man city","ipswich","sheffield utd"]},
   {n:"Carlton Fairweather",a:["fairweather","carlton fairweather"],e:"C",p:"MF",pos:"LW",c:["wimbledon","wolves","carlisle"]},
