@@ -95,34 +95,72 @@ const NARRATIVES = {
   mexico86:{name:"MEXICO 86",desc:"Lineker's Golden Boot and the Hand of God",emoji:"🌮",cat:"england",iconic:4,players:["Peter Shilton","Gary Lineker","Peter Beardsley","Terry Butcher","Glenn Hoddle","Bryan Robson","Ray Wilkins","Kenny Sansom","Trevor Steven","Chris Waddle","Gary Stevens","Steve Hodge","Peter Reid","Mark Hateley"],myth:"dominant"},
   spain82:{name:"SPAIN 82",desc:"Went home unbeaten — and still went home",emoji:"☀️",cat:"england",iconic:2,players:["Peter Shilton","Ray Wilkins","Bryan Robson","Kevin Keegan","Trevor Francis","Paul Mariner","Terry Butcher","Phil Neal","Mick Mills","Steve Coppell","Trevor Brooking","Graham Rix","Kenny Sansom"],myth:"dominant"},
   class92:{name:"CLASS OF 92",desc:"United's academy graduates who shaped a generation",emoji:"😈",cat:"club",iconic:5,players:["David Beckham","Paul Scholes","Gary Neville","Phil Neville","Nicky Butt"],myth:"complete"},
-  forest:{name:"FOREST EUROPEAN KINGS",desc:"Clough's back-to-back European champions",emoji:"🌳",cat:"club",iconic:4,players:["Peter Shilton","Chris Woods","Viv Anderson","Larry Lloyd","Trevor Francis","Tony Woodcock","Garry Birtles","Ian Bowyer","Stan Bowles","Frank Clark","David Needham","Gary Mills"],myth:"dominant"},
-  blackburn:{name:"BLACKBURN 95",desc:"Blackburn's title-winning outsiders",emoji:"🌹",cat:"club",iconic:3,players:["Alan Shearer","Chris Sutton","Tim Flowers","Tim Sherwood","Graeme Le Saux","Stuart Ripley","Jason Wilcox","David Batty","Mike Newell","Paul Warhurst","Graham Fenton","Tony Gale","Mark Atkins","Lee Makel","Paul Harford","Bobby Mimms"],myth:"dominant"},
-  newcastle:{name:"NEWCASTLE ENTERTAINERS",desc:"Keegan's fearless entertainers",emoji:"🎪",cat:"club",iconic:3,players:["Peter Beardsley","Les Ferdinand","Rob Lee","Steve Watson","Steve Howey","Warren Barton","Robbie Elliott","Darren Peacock","David Batty","Lee Clark","Paul Kitson","Darren Huckerby","Ruel Fox","Steve Harper","John Beresford","Scott Sellars","Paul Brayson","Chris Holland"],myth:"dominant"},
-  foxes:{name:"FOXES 2016",desc:"Leicester's miracle-season champions",emoji:"🦊",cat:"club",iconic:5,players:["Jamie Vardy","Danny Drinkwater","Marc Albrighton","Danny Simpson","Ben Chilwell","Nathan Dyer"],myth:"complete"},
-  liverpool:{name:"LIVERPOOL DYNASTY",desc:"The boot-room dynasty that ruled Europe",emoji:"👑",cat:"club",iconic:2,players:["Phil Neal","Phil Thompson","Ray Clemence","Emlyn Hughes","Ray Kennedy","Terry McDermott","David Johnson","Tommy Smith","Ian Callaghan","Larry Lloyd","Robbie Fowler","Steve McManaman","Jamie Redknapp","David James","Neil Ruddock","Stan Collymore","Paul Ince","Steven Gerrard","Jamie Carragher","Stephen Warnock","Scott Carson","John Scales"],myth:"none"},
+  forest:{name:"FOREST EUROPEAN KINGS",desc:"Clough's back-to-back European champions",emoji:"🌳",cat:"club",iconic:4,players:["Peter Shilton","Viv Anderson","Larry Lloyd","Trevor Francis","Tony Woodcock","Garry Birtles","Ian Bowyer","Frank Clark","David Needham","Gary Mills"],myth:"dominant"},
+  blackburn:{name:"BLACKBURN 95",desc:"Blackburn's title-winning outsiders",emoji:"🌹",cat:"club",iconic:3,players:["Alan Shearer","Chris Sutton","Tim Flowers","Tim Sherwood","Graeme Le Saux","Stuart Ripley","Jason Wilcox","David Batty","Mike Newell","Paul Warhurst","Tony Gale","Bobby Mimms"],myth:"dominant"},
+  newcastle:{name:"NEWCASTLE ENTERTAINERS",desc:"Keegan's fearless entertainers",emoji:"🎪",cat:"club",iconic:3,players:["Peter Beardsley","Les Ferdinand","Rob Lee","Steve Watson","Steve Howey","Warren Barton","Robbie Elliott","Darren Peacock","David Batty","Lee Clark","Paul Kitson","Darren Huckerby","Ruel Fox","John Beresford","Scott Sellars","Chris Holland"],myth:"dominant"},
+  foxes:{name:"FOXES 2016",desc:"Leicester's miracle-season champions",emoji:"🦊",cat:"club",iconic:5,players:["Jamie Vardy","Danny Drinkwater","Marc Albrighton","Danny Simpson","Nathan Dyer"],myth:"complete"},
+  liverpool:{name:"LIVERPOOL DYNASTY",desc:"The boot-room dynasty that ruled Europe",emoji:"👑",cat:"club",iconic:2,players:["Phil Neal","Phil Thompson","Ray Clemence","Emlyn Hughes","Ray Kennedy","Terry McDermott","David Johnson","Tommy Smith","Ian Callaghan","Larry Lloyd","Robbie Fowler","Steve McManaman","Jamie Redknapp","David James","Neil Ruddock","Steven Gerrard","Jamie Carragher","Stephen Warnock","Scott Carson","John Scales"],myth:"none"},
   eagles:{name:"EAGLES RISING",desc:"Crystal Palace's most exciting young crop in years",emoji:"🦅",cat:"club",iconic:4,players:["Dean Henderson","Marc Guehi","Tyrick Mitchell","Joel Ward","Adam Wharton","Eberechi Eze","Nathaniel Clyne","Will Hughes","Eddie Nketiah","Ben Chilwell"],myth:"none"},
-  citydynasty:{name:"CITY DYNASTY",desc:"Guardiola's relentless blue machine",emoji:"🏙️",cat:"club",iconic:3,players:["Phil Foden","John Stones","Kyle Walker","Jack Grealish","Kalvin Phillips","Raheem Sterling","Fabian Delph","James Milner","Joe Hart","Rico Lewis","James Trafford","Nico O'Reilly"],myth:"dominant"},
+  citydynasty:{name:"CITY'S TITLE ERA",desc:"From 93:20 to Guardiola's machine",emoji:"🏙️",cat:"club",iconic:3,players:["Phil Foden","John Stones","Kyle Walker","Jack Grealish","Kalvin Phillips","Raheem Sterling","Fabian Delph","James Milner","Joe Hart","Rico Lewis","James Trafford","Nico O'Reilly","Joleon Lescott","Gareth Barry","Micah Richards"],myth:"dominant"},
 
   // ── 2026-12-01: 7 nowych narracji klubowych (pub) — prog club=4, myth none ──
-  arsenal71:{name:"THE DOUBLE STANDARD",desc:"Arsenal's first Double — league and cup in one season",emoji:"✌️",cat:"club",iconic:3,players:["Charlie George","Ray Kennedy","Frank McLintock","Bob McNab","Peter Simpson","Peter Storey","Bob Wilson"],myth:"none"},
+  arsenal71:{name:"THE DOUBLE STANDARD",desc:"Arsenal's first Double — league and cup in one season",emoji:"✌️",cat:"club",iconic:3,players:["Charlie George","Ray Kennedy","Bob McNab","Peter Simpson","Peter Storey"],myth:"none"},
   westham80:{name:"THE LAST OUTSIDERS",desc:"The Second Division side who won the FA Cup",emoji:"⚒️",cat:"club",iconic:3,players:["Phil Parkes","Frank Lampard Sr","Alvin Martin","Alan Devonshire","Paul Allen","Stuart Pearson","David Cross","Trevor Brooking"],myth:"none"},
   ipswich81:{name:"THE ROBSON REVOLUTION",desc:"Bobby Robson's Ipswich, UEFA Cup winners",emoji:"🚜",cat:"club",iconic:3,players:["Mick Mills","Steve McCall","Russell Osman","Terry Butcher","Paul Mariner","Eric Gates","Kevin Beattie"],myth:"none"},
-  villa82:{name:"THE EUROPEAN BREAKTHROUGH",desc:"Aston Villa's European Cup winners",emoji:"🧤",cat:"club",iconic:4,players:["Jimmy Rimmer","Colin Gibson","Tony Morley","Gordon Cowans","Paul Birch","Peter Withe","Gary Shaw"],myth:"none"},
+  villa82:{name:"THE EUROPEAN BREAKTHROUGH",desc:"Aston Villa's European Cup winners",emoji:"🧤",cat:"club",iconic:4,players:["Jimmy Rimmer","Colin Gibson","Tony Morley","Gordon Cowans","Peter Withe","Gary Shaw"],myth:"none"},
   wenger:{name:"THE WENGER DOUBLE YEARS",desc:"Wenger's Arsenal, Double winners in 1998 and 2002",emoji:"🧱",cat:"club",iconic:3,players:["David Seaman","Lee Dixon","Nigel Winterburn","Tony Adams","Steve Bould","Martin Keown","David Platt","Ray Parlour","Ian Wright","Sol Campbell","Ashley Cole"],myth:"none"},
   munich:{name:"THE MUNICH NIGHT",desc:"Chelsea's Champions League winners in Munich",emoji:"🍺",cat:"club",iconic:4,players:["Ashley Cole","Frank Lampard","John Terry","Gary Cahill","Daniel Sturridge","Ryan Bertrand"],myth:"none"},
   longwait:{name:"THE LONG WAIT",desc:"Liverpool's first league title in thirty years",emoji:"🕰️",cat:"club",iconic:3,players:["Trent Alexander-Arnold","Joe Gomez","Jordan Henderson","James Milner","Alex Oxlade-Chamberlain","Adam Lallana","Curtis Jones"],myth:"none"},
   leedsrevie:{name:"LEEDS REVIE",desc:"Revie's ruthless, brilliant, bad-tempered Leeds",emoji:"⚔️",cat:"club",iconic:4,players:["Paul Reaney","Terry Cooper","Jack Charlton","Norman Hunter","Allan Clarke","Mick Jones","Paul Madeley","Trevor Cherry"],myth:"none"},
-  crazygang:{name:"CRAZY GANG ENERGY",desc:"Wimbledon's fearless misfits",emoji:"⚡",cat:"egg",iconic:5,players:["Dave Beasant","Dennis Wise","John Fashanu","Alan Cork","Wally Downes","Eric Young","Andy Thorn","Brian Gayle","Carlton Fairweather"],myth:"none"},
+  crazygang:{name:"CRAZY GANG ENERGY",desc:"Wimbledon's fearless misfits",emoji:"⚡",cat:"egg",iconic:5,players:["Dave Beasant","Dennis Wise","John Fashanu","Alan Cork","Wally Downes","Andy Thorn","Brian Gayle","Carlton Fairweather"],myth:"none"},
+  enforcers:{name:"THE ENFORCERS",desc:"Hard men who made strikers think twice",emoji:"🟥",cat:"egg",iconic:3,players:["Norman Hunter","Ron Harris","Tommy Smith","Nobby Stiles","Stuart Pearce","Julian Dicks","Alan Smith","Lee Cattermole"],myth:"none"},
+  lions:{name:"LIONS ABROAD",desc:"Englishmen who conquered foreign leagues",emoji:"✈️",cat:"theme",iconic:4,players:["Chris Woods","Kieran Trippier","Fikayo Tomori","Terry Butcher","Owen Hargreaves","David Platt","Paul Gascoigne","Jude Bellingham","Chris Waddle","Kevin Keegan","Harry Kane"],myth:"none"},
+  family:{name:"FAMILY BUSINESS",desc:"Football runs in the family",emoji:"👨‍👦",cat:"egg",iconic:3,players:["Bobby Charlton","Jack Charlton","Gary Neville","Phil Neville","Rio Ferdinand","Anton Ferdinand","Clive Allen","Bradley Allen","Jude Bellingham","Jobe Bellingham","Ian Wright","Shaun Wright-Phillips","Bradley Wright-Phillips","Frank Lampard Sr","Frank Lampard","Mark Chamberlain","Alex Oxlade-Chamberlain","Brian Clough","Nigel Clough"],myth:"none"},
+  nextgen:{name:"THE NEXT GENERATION",desc:"England's teenage sensations",emoji:"🌱",cat:"egg",iconic:2,players:["Max Dowman","Ethan Nwaneri","Rio Ngumoha","Chris Rigg","Ryan McAidoo","Mikey Moore","Kaden Braithwaite"],myth:"none"},
+  coventry87:{name:"THE SKY BLUES' DAY",desc:"Coventry's shock 1987 FA Cup winners",emoji:"🩵",cat:"club",iconic:2,players:["Cyrille Regis","Dave Bennett","Steve Ogrizovic","Nick Pickering","Brian Kilcline","Trevor Peake"],myth:"none"},
 
   bornleaders:{name:"BORN LEADERS",desc:"The leaders who wore the armband for club and country.",emoji:"🎖️",cat:"theme",iconic:3,players:["Peter Shilton","Joe Hart","Bobby Moore","Tony Adams","John Terry","Rio Ferdinand","Stuart Pearce","Terry Butcher","Harry Maguire","Bryan Robson","Steven Gerrard","David Beckham","Paul Ince","David Platt","Harry Kane","Alan Shearer","Wayne Rooney","Gary Lineker","Kevin Keegan"],myth:"none"},
 
   nearlymen:{name:"THE NEARLY MEN",desc:"World-class talent that never lifted a league title — anywhere.",emoji:"🥈",cat:"theme",iconic:3,players:["Nigel Martyn","David James","Robert Green","Jamie Carragher","Ledley King","Stuart Pearce","Phil Jagielka","Steven Gerrard","Matthew Le Tissier","Jamie Redknapp","Darren Anderton","Kieron Dyer","Jermaine Jenas","Rob Lee","Les Ferdinand","Emile Heskey","Peter Crouch","Stan Collymore","Darren Bent","Theo Walcott"],myth:"none"},
   shootout:{name:"THE SHOOTOUT CURSE",desc:"The men who stepped up from twelve yards — and the ones who missed.",emoji:"🎯",cat:"theme",iconic:4,players:["Stuart Pearce","Chris Waddle","Gareth Southgate","David Batty","Paul Ince","Darius Vassell","Steven Gerrard","Frank Lampard","Jamie Carragher","Ashley Young","Marcus Rashford","Jadon Sancho","Bukayo Saka","Ashley Cole","Owen Hargreaves","David Beckham","Harry Kane"],myth:"none"},
   gaffers:{name:"THE GAFFERS",desc:"Players who went on to take the dugout.",emoji:"🎩",cat:"theme",iconic:2,players:["Gareth Southgate","Kevin Keegan","Steve Bruce","Paul Ince","Tony Adams","Stuart Pearce","Alan Shearer","Frank Lampard","Steven Gerrard","Wayne Rooney","John Terry","Gary Neville","Glenn Hoddle","Bryan Robson","Tim Sherwood","Nigel Clough"],myth:"none"},
-  centurions:{name:"THE 100 CLUB",desc:"A century of caps for England — the rarest club of all.",emoji:"💯",cat:"theme",iconic:3,players:["Peter Shilton","Wayne Rooney","David Beckham","Steven Gerrard","Bobby Moore","Ashley Cole","Bobby Charlton","Frank Lampard","Billy Wright","Harry Kane","Kyle Walker"],myth:"none"},
+  centurions:{name:"THE 100 CLUB",desc:"A century of caps for England — the rarest club of all.",emoji:"💯",cat:"theme",iconic:3,players:["Peter Shilton","Wayne Rooney","David Beckham","Steven Gerrard","Bobby Moore","Ashley Cole","Bobby Charlton","Frank Lampard","Billy Wright","Harry Kane"],myth:"none"},
   goalscorers:{name:"GOALSCORERS",desc:"The deadliest finishers English football has produced.",emoji:"⚽",cat:"theme",iconic:2,players:["Harry Kane","Alan Shearer","Jimmy Greaves","Wayne Rooney","Roger Hunt","Frank Lampard","Bobby Charlton","Martin Peters","Raich Carter","John Barnes","Steve Bruce","Stuart Pearce","Jack Charlton","Phil Neal","John Terry"],myth:"none"},
 };
 const TREBLE99_EXTRAS = ["Teddy Sheringham","Andy Cole","Wes Brown"];
+/* 2026-12-04 FAMILY BUSINESS — rodziny (bracia / ojciec i synowie). Zawodnik liczy sie TYLKO gdy w XI jest tez ktos z jego rodziny. */
+const FAMILY_GROUPS = [
+  ["Bobby Charlton","Jack Charlton"], ["Gary Neville","Phil Neville"], ["Rio Ferdinand","Anton Ferdinand"],
+  ["Clive Allen","Bradley Allen"], ["Jude Bellingham","Jobe Bellingham"],
+  ["Ian Wright","Shaun Wright-Phillips","Bradley Wright-Phillips"], ["Frank Lampard Sr","Frank Lampard"],
+  ["Mark Chamberlain","Alex Oxlade-Chamberlain"], ["Brian Clough","Nigel Clough"]
+];
+function narrMembersIn(k, names){
+  const N = NARRATIVES[k]; if(!N) return [];
+  const has = n => names.indexOf(n) >= 0;
+  if(k !== "family") return N.players.filter(has);
+  const out = [];
+  FAMILY_GROUPS.forEach(g => { const inXI = g.filter(has); if(inXI.length >= 2) inXI.forEach(n => out.push(n)); });
+  return out;
+}
+/* 2026-12-04 Klub narracji na karcie: w historii klubowej zawodnik pokazuje klub TEJ historii (np. Sturridge w Munich = CHELSEA). */
+const NARR_CLUB = { class92:"man utd", forest:"nottingham forest", blackburn:"blackburn", newcastle:"newcastle", foxes:"leicester",
+  liverpool:"liverpool", eagles:"crystal palace", citydynasty:"man city", arsenal71:"arsenal", westham80:"west ham", ipswich81:"ipswich",
+  villa82:"aston villa", wenger:"arsenal", munich:"chelsea", longwait:"liverpool", leedsrevie:"leeds", crazygang:"wimbledon", coventry87:"coventry" };
+try{ window.FL_NARR_CLUB = NARR_CLUB; }catch(e){}
+function poolClubLabel(p){
+  // w PULI: jesli zawodnik nalezy do historii klubowej, ktorej w puli jest co najmniej tylu, ile wynosi prog -> klub tej historii
+  try{
+    const names = POOL.map(x => x.n); let best = null, bestN = 0;
+    for(const k in NARR_CLUB){
+      const N = NARRATIVES[k]; if(!N || N.players.indexOf(p.n) < 0) continue;
+      const cnt = N.players.filter(n => names.indexOf(n) >= 0).length;
+      if(cnt >= CFG.THRESHOLDS[N.cat] && cnt > bestN){ best = k; bestN = cnt; }
+    }
+    if(best) return NARR_CLUB[best].toUpperCase();
+  }catch(e){}
+  return clubLabel(p);
+}
 
 /* ── DB helpers ───────────────────────────────────────────────────── */
 const byName = {}; DB.forEach(p => byName[p.n] = p);
@@ -159,7 +197,11 @@ function buildPool(){
     const N = NARRATIVES[k];
     const th = CFG.THRESHOLDS[N.cat];
     const want = th + 1 + rnd(2);
-    const cands = shuffle(N.players.filter(n => byName[n] && !used.has(n)).map(n => byName[n]));
+    let cands = shuffle(N.players.filter(n => byName[n] && !used.has(n)).map(n => byName[n]));
+    if(k === "family"){   // calymi rodzinami: kolejne rodziny jedna po drugiej, zeby w puli byly pary
+      cands = [];
+      shuffle(FAMILY_GROUPS.slice()).forEach(g => { const fam = g.filter(n => byName[n] && !used.has(n)); if(fam.length >= 2) fam.forEach(n => cands.push(byName[n])); });
+    }
     let placed = 0;
     for (const p of cands){ if(placed>=th) break; if(!used.has(p.n)){ add(p); placed++; } }
     for (const p of cands){ if(placed>=want) break; if(!used.has(p.n) && fits(p)){ add(p); placed++; } }
@@ -703,7 +745,7 @@ function render(animate, justJumped){
       d.dataset.n = p.n;
       d.innerHTML = '<span class="dot '+(ERA_DOT[p.e]||"")+'"></span>'+
                     '<span class="nm">'+(isStar ? '★ ' : '')+escXad(p.n)+'</span>'+
-                    '<span class="meta">'+escXad(clubLabel(p))+'</span>'+
+                    '<span class="meta">'+escXad(poolClubLabel(p))+'</span>'+
                     '<span class="pos">'+posLabel(p)+'</span>';
       if(!inXI(p.n)) d.onclick = () => { if(d.classList.contains("spinning") || Date.now() < SPIN_IGNORE_CLICK_UNTIL) return; placePlayer(p); };
       poolEl.appendChild(d);
@@ -766,7 +808,7 @@ function escXad(s){
 /* ── NARRATIVE DETECTION ──────────────────────────────────────────── */
 function detect(xiNames){
   const counts = {};
-  for(const k in NARRATIVES) counts[k] = NARRATIVES[k].players.filter(n => xiNames.includes(n)).length;
+  for(const k in NARRATIVES) counts[k] = narrMembersIn(k, xiNames).length;   // family = tylko pelne rodziny
   const catPrio = {theme:4, egg:3, club:2, england:1};
   const qualified = Object.keys(NARRATIVES).filter(k => counts[k] >= CFG.THRESHOLDS[NARRATIVES[k].cat]);
   if(!qualified.length) return {main:null, flavor:null, counts};
@@ -944,7 +986,7 @@ const NARR_TAGLINES = {
   foxes:["5000-1. The greatest story football ever told.","The miracle that broke every odd.","Leicester. League champions. Believe it."],
   liverpool:["The boot-room kings who ruled Europe.","A machine that just kept winning.","This is Anfield — and everyone knew it."],
   eagles:["Palace's brightest crop in a generation.","Young, fearless, on the rise.","Selhurst's new golden boys."],
-  citydynasty:["Pep's relentless blue machine.","Sky-blue dominance, year after year.","Turned winning into routine."],
+  citydynasty:["From Agüero's 93:20 to Pep's machine.","A decade of sky-blue silverware.","Noisy neighbours turned champions."],
   crazygang:["Wimbledon's misfits who shocked the giants.","No fear. No respect. Just the Crazy Gang.","The roughest, toughest, unlikeliest winners."],
   bornleaders:["11 captains. 11 personalities. One dressing room.","Every single one wore the armband.","Too many leaders. Not enough orders."],
   nearlymen:["Great enough to remember. Unlucky enough to miss the title.","World-class. Trophyless. Unforgettable.","So good. So close. So cruel."],
@@ -953,7 +995,7 @@ const NARR_TAGLINES = {
   leedsrevie:["Ruthless, brilliant, and loathed by everyone.","Revie's men took no prisoners.","Dirty Leeds — and utterly magnificent."],
   shootout:["Twelve yards. A nation holding its breath.","Some scored. Some never lived it down.","The walk every Englishman remembers."],
   gaffers:["They played. Then they took the dugout.","Captains, leaders, and future managers.","The ones who came back with a clipboard."],
-  centurions:["A hundred caps. Almost nobody gets there.","Ten decades, eleven legends, one club.","Century-makers in the white shirt."],
+  centurions:["A hundred caps. Almost nobody gets there.","A century of caps. Ten legends. One club.","Century-makers in the white shirt."],
   goalscorers:["If there was a goal in it, they found it.","Eleven players. One job. Score.","Born to put the ball in the net."],
   arsenal71:["League and Cup. Arsenal's first Double.","Charlie George, flat on his back at Wembley.","Won the title at White Hart Lane. Then the Cup."],
   westham80:["Second Division. FA Cup winners.","Brooking's header beat Arsenal at Wembley.","The last club from outside the top flight to lift the Cup."],
@@ -962,6 +1004,11 @@ const NARR_TAGLINES = {
   wenger:["The famous back four meets a French revolution.","Two Doubles. One unforgettable dressing room.","Old Arsenal steel, Wenger's new ideas."],
   munich:["Munich 2012. Chelsea's night of nights.","Out of nowhere, champions of Europe.","Penalties in Munich. Chelsea finally did it."],
   longwait:["Thirty years waiting. Then the title.","The wait is over at Anfield.","Champions of England. Finally."],
+  enforcers:["Bites Yer Legs, Chopper and friends.","Win the ball. Win the war.","Referees dreaded this team sheet."],
+  lions:["From Hamburg to Madrid.","Ballon d'Or, Scudetto, La Liga — all English.","They packed their boots and took on Europe."],
+  family:["Same surname, same dream.","Christmas dinner gets heated.","It's in the genes."],
+  nextgen:["Teenagers. Fearless. Ready.","Tomorrow's legends, today.","The future is already here."],
+  coventry87:["Wembley's great underdog day.","Nobody gave them a chance.","Sky blue, cup gold."],
   mixed:["No era, no theme — just your gut.","Your own blend. No rulebook.","A team only you would pick."],
 };
 const ARCH_TAGLINES = {
@@ -1115,7 +1162,7 @@ const STORY_INFO = {
   foxes:{e:"🦊",n:"FOXES 2016",tier:"common"},
   liverpool:{e:"👑",n:"LIVERPOOL DYNASTY",tier:"rare"},
   eagles:{e:"🦅",n:"EAGLES RISING",tier:"common"},
-  citydynasty:{e:"🏙️",n:"CITY DYNASTY",tier:"common"},
+  citydynasty:{e:"🏙️",n:"CITY'S TITLE ERA",tier:"common"},
   crazygang:{e:"⚡",n:"CRAZY GANG ENERGY",tier:"legendary"},
   arch_club:{e:"🛡️",n:"CLUB TRIBUTE",tier:"rare"},
   arch_era:{e:"⏳",n:"SAME ERA XI",tier:"common"},
@@ -1136,6 +1183,11 @@ const STORY_INFO = {
   wenger:{e:"🧱",n:"THE WENGER DOUBLE YEARS",tier:"common"},
   munich:{e:"🍺",n:"THE MUNICH NIGHT",tier:"common"},
   longwait:{e:"🕰️",n:"THE LONG WAIT",tier:"common"},
+  enforcers:{e:"🟥",n:"THE ENFORCERS",tier:"rare"},
+  lions:{e:"✈️",n:"LIONS ABROAD",tier:"rare"},
+  family:{e:"👨‍👦",n:"FAMILY BUSINESS",tier:"common"},
+  nextgen:{e:"🌱",n:"THE NEXT GENERATION",tier:"common"},
+  coventry87:{e:"🩵",n:"THE SKY BLUES' DAY",tier:"legendary"},
 };
 try{
   window.FL_STORY_INFO = STORY_INFO;
@@ -1627,7 +1679,7 @@ function lockXI(){
   // ── ALSO NOTICED: rdzeń główny (narracja LUB club-tribute) musi mieć 4–5 graczy ──
   let coreSet = new Set(), mainClub = null;
   if(det.main){
-    NARRATIVES[det.main].players.forEach(n => { if(xiNames.includes(n)) coreSet.add(n); });
+    narrMembersIn(det.main, xiNames).forEach(n => coreSet.add(n));
   }else if(archetype && archetype.kind==="club"){
     mainClub = archetype.key;
     xiPlayers.forEach(p => { if(p.c.includes(mainClub)) coreSet.add(p.n); });
@@ -1958,7 +2010,7 @@ window.xadStoryFor = function(xiPlayers){
   }
   if(det && det.main){
     const N = NARRATIVES[det.main];
-    const coreSet = new Set(); N.players.forEach(n => { if(names.includes(n)) coreSet.add(n); });
+    const coreSet = new Set(); narrMembersIn(det.main, names).forEach(n => coreSet.add(n));
     return {key:det.main, name:N.name, emoji:N.emoji, desc: narrTagline(det.main) || N.desc || "", rest: restClause(coreSet, null), core:[...coreSet], coreKind:"narr"};
   }
   const a = detectArchetype(xiPlayers);
