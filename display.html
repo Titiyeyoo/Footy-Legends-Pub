@@ -107,10 +107,10 @@
   }
   /* ═══ PRZERYWNIK ROZDZIAŁU (chapterBumper) — murawa + piłka, dodane 2026-10-23 ═══
      Pełnoekranowa warstwa przejścia (z-index 900, nad topbar/CRT). Zero bibliotek, zero wywołań zewnętrznych. */
-  #chbump{ position:fixed; inset:0; z-index:900; pointer-events:none; overflow:hidden; }
-  #chbump .chb-cover{ position:absolute; inset:-2px; overflow:hidden; transform:translateX(-106%);
+  #chbump{ position:fixed; top:0; right:0; bottom:0; left:0; inset:0; z-index:900; pointer-events:none; overflow:hidden; }
+  #chbump .chb-cover{ position:absolute; top:-2px; right:-2px; bottom:-2px; left:-2px; inset:-2px; overflow:hidden; transform:translateX(-106%);
     background:repeating-linear-gradient(108deg,#1c7231 0 26px,#22853a 26px 52px); }
-  #chbump .chb-cover svg{ position:absolute; inset:0; width:100%; height:100%; display:block; }
+  #chbump .chb-cover svg{ position:absolute; top:0; right:0; bottom:0; left:0; inset:0; width:100%; height:100%; display:block; }
   #chbump .chb-ball{ position:absolute; top:50%; left:-8%; transform:translate(-50%,-50%);
     font-size:clamp(28px,6vw,64px); opacity:0; filter:drop-shadow(-18px 0 14px rgba(255,255,255,.45)); }
   #chbump .chb-title{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:4; opacity:0;
@@ -380,7 +380,7 @@
   .tv-sixyard { transform-origin:center bottom; transition:transform .4s ease .34s; }
   .tv-pitch.xad-pre .tv-penalty { transform:translateX(-50%) scaleX(0); }
   .tv-pitch.xad-pre .tv-sixyard { transform:translateX(-50%) scaleX(0); }
-  .xad-flood { position:absolute; inset:0; z-index:7; pointer-events:none; overflow:hidden; }
+  .xad-flood { position:absolute; top:0; right:0; bottom:0; left:0; inset:0; z-index:7; pointer-events:none; overflow:hidden; }
   .xad-flood>i { position:absolute; top:-30%; left:-45%; width:55%; height:160%; transform:skewX(-13deg);
     background:linear-gradient(90deg,transparent,rgba(233,196,106,.16),transparent); animation:xadFlood 1.5s ease-in-out .05s 1; }
   @keyframes xadFlood { 0%{left:-45%;opacity:0} 20%{opacity:1} 80%{opacity:1} 100%{left:120%;opacity:0} }
@@ -404,7 +404,7 @@
   .xad-poslabel.on { opacity:1; transform:translate(-50%,-50%) scale(1); transition:opacity .2s, transform .3s cubic-bezier(.2,1.5,.4,1); }
 
   /* ═══ WEJSCIE W GRE (start rundy 1 z lobby), dodane 2026-10-27 — logo + napis, raz na wieczor ═══ */
-  #xad-intro { position:fixed; inset:0; z-index:950; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3.2vh;
+  #xad-intro { position:fixed; top:0; right:0; bottom:0; left:0; inset:0; z-index:950; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3.2vh;
     background:radial-gradient(120% 100% at 50% 42%,#0c1b11,rgba(4,8,5,0) 70%),#04070a; opacity:0; pointer-events:none; }
   #xad-intro.show { opacity:1; transition:opacity .4s ease; }
   #xad-intro.out  { opacity:0; transition:opacity .55s ease; }
@@ -417,7 +417,7 @@
   #xad-intro .xi-sub { font-family:var(--px); color:var(--dim,#8a8576); font-size:clamp(8px,1.4vw,13px); letter-spacing:.2em; margin-top:2.2vh; }
 
   /* ODLICZANIE 3·2·1 na lobby (drużyny widać pod spodem), przed wejściem KICK OFF — dodane 2026-10-30 */
-  #xad-countdown { position:fixed; inset:0; z-index:948; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2vh;
+  #xad-countdown { position:fixed; top:0; right:0; bottom:0; left:0; inset:0; z-index:948; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2vh;
     background:rgba(4,8,5,.5); opacity:0; pointer-events:none; }
   #xad-countdown.show { opacity:1; transition:opacity .35s ease; }
   #xad-countdown.out  { opacity:0; transition:opacity .35s ease; }
@@ -507,9 +507,9 @@
   .sum-foot .brand { color:var(--dim); font-size:clamp(10px,1.6vh,14px); letter-spacing:3px; margin-top:.7vh; }
   .sum-foot .brand b { color:var(--gold); font-weight:normal; }
   /* ── ROUND WINNER beat (krotki tytul przed karta zwyciezcy rundy) ── */
-  #rwinner { display:none; position:fixed; inset:0; z-index:60; background:var(--bg); overflow:hidden; }
-  #rwinner .rw-flash { position:absolute; inset:0; background:radial-gradient(circle at 50% 45%, rgba(233,196,106,.18), transparent 60%); opacity:0; }
-  #rwinner .rw-beat { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:2.2vh; padding:0 4vw; }
+  #rwinner { display:none; position:fixed; top:0; right:0; bottom:0; left:0; inset:0; z-index:60; background:var(--bg); overflow:hidden; }
+  #rwinner .rw-flash { position:absolute; top:0; right:0; bottom:0; left:0; inset:0; background:radial-gradient(circle at 50% 45%, rgba(233,196,106,.18), transparent 60%); opacity:0; }
+  #rwinner .rw-beat { position:absolute; top:0; right:0; bottom:0; left:0; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:2.2vh; padding:0 4vw; }
   #rwinner .rw-kick { color:var(--gold); font-size:clamp(13px,2.4vh,22px); letter-spacing:8px; opacity:0; }
   #rwinner .rw-name { color:var(--gold); font-size:clamp(28px,8vh,76px); font-weight:bold; letter-spacing:3px; text-transform:uppercase; line-height:1.04; opacity:0; text-shadow:0 0 30px rgba(233,196,106,.55); max-width:90vw; overflow-wrap:break-word; }
   #rwinner .rw-sweep { position:absolute; left:0; right:0; top:50%; height:2px; background:linear-gradient(90deg,transparent,var(--gold),transparent); opacity:0; transform:scaleX(0); }
@@ -606,7 +606,7 @@
   #topbar .tb-ctx{ color:#cdd6cc; font-size:9px; letter-spacing:2px; display:flex; align-items:center; gap:8px; }
   #topbar .tb-pip{ width:7px; height:7px; border-radius:50%; background:var(--green); box-shadow:0 0 8px var(--green); animation:tbPip 1.6s ease-in-out infinite; }
   @keyframes tbPip{ 50%{ opacity:.35; } }
-  #crt{ position:fixed; inset:0; z-index:55; pointer-events:none;
+  #crt{ position:fixed; top:0; right:0; bottom:0; left:0; inset:0; z-index:55; pointer-events:none;
     background:repeating-linear-gradient(180deg,transparent 0 2px,rgba(0,0,0,.18) 2px 4px);
     box-shadow:inset 0 0 130px rgba(0,0,0,.6); }
   /* faktura NIE na boisku ani na prawej kolumnie (narracja + lawka) — male nazwiska czytelne.
@@ -624,6 +624,10 @@
   /* QR spychany pod pasek; ikona dzwieku w LEWY DOLNY rog (nad ticker), zeby NIE nachodzila na QR */
   #joincorner{ top: calc(16px + var(--bar-t)) !important; }
   #audiolock{ top:auto !important; bottom: calc(var(--bar-b) + 12px) !important; left:16px !important; right:auto !important; }
+  /* 2026-12-06 TV LG: stare przegladarki bez aspect-ratio -> kolo srodkowe przez padding (wysokosc boiska liczy JS ponizej) */
+  @supports not (aspect-ratio: 1 / 1){
+    .tv-pitch::after { height:0 !important; padding-top:32%; }
+  }
 </style>
 </head>
 <body>
@@ -757,6 +761,19 @@
     const SUPABASE_URL = "https://wrvbpxeuadalnflfygtk.supabase.co";
     const SUPABASE_KEY = "sb_publishable_DGcYVJ4eJWbrqmNSgyRQtA_49yrqbnp";
     const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    // 2026-12-06 TV LG: brak aspect-ratio -> boisko mialo wysokosc 0 (niewidoczne). Liczymy wysokosc z szerokosci (3:4, poziome 4:3).
+    (function(){
+      let ok = false; try { ok = !!(window.CSS && CSS.supports && CSS.supports("aspect-ratio", "1 / 1")); } catch(e){}
+      if (ok) return;
+      setInterval(function(){
+        const ps = document.querySelectorAll(".tv-pitch");
+        for (let i = 0; i < ps.length; i++){
+          const p = ps[i], w = p.getBoundingClientRect().width; if (!w) continue;
+          const h = Math.round(p.classList.contains("land") ? w * 3 / 4 : w * 4 / 3);
+          if (p.style.height !== h + "px") p.style.height = h + "px";
+        }
+      }, 300);
+    })();
 
     // ── KROK 5 (2026-12-03): DZIENNIK BLEDOW — krotki wpis do bazy (bez nazw druzyn), max 20 na wczytanie strony ──
     const xadLogErr = (function(){
@@ -766,8 +783,15 @@
         try { db.rpc("log_error", { p_source:"display", p_room:String((typeof code !== 'undefined' ? code : '') || ""), p_message:String(msg || "").slice(0, 500) }).then(function(){}, function(){}); } catch(e){}
       };
     })();
+    // 2026-12-06: miejsce bledu (2-3 linijki stacka, ~250 znakow); "Script error." = przegladarka TV ukryla szczegoly
+    function shortStack(err){
+      try { const st = err && err.stack ? String(err.stack).split("\n").slice(1, 4).map(function(x){ return x.trim().replace(/https?:\/\/[^\/]+\//g, ""); }).join(" < ") : "";
+            return st ? " | at " + st.slice(0, 250) : ""; } catch(e){ return ""; }
+    }
     window.addEventListener("error", function(e){
-      xadLogErr((e && e.message ? e.message : "error") + " @ " + String((e && e.filename) || "").split("/").pop() + ":" + ((e && e.lineno) || ""));
+      const m = (e && e.message ? e.message : "error");
+      if (/^Script error\.?$/i.test(m)){ xadLogErr("TV browser (no details): Script error"); return; }
+      xadLogErr(m + " @ " + String((e && e.filename) || "").split("/").pop() + ":" + ((e && e.lineno) || "") + shortStack(e && e.error));
     });
     window.addEventListener("unhandledrejection", function(e){
       const r = e && e.reason; xadLogErr("promise: " + ((r && r.message) || String(r)));
@@ -1010,9 +1034,14 @@
         { transform:"translate(calc(-50% + "+(dx/2)+"px), calc(-50% + "+(dy/2 - lift)+"px))", offset:.5 },
         { transform:"translate(calc(-50% + "+dx+"px), calc(-50% + "+dy+"px))" }
       ], { duration:dur, easing:"cubic-bezier(.34,.1,.45,1)" });
-      return a.finished.then(function(){
-        ball.style.left = x1 + "px"; ball.style.top = y1 + "px"; ball.style.transform = "translate(-50%,-50%)";
-      }).catch(function(){});
+      // 2026-12-06 (TV LG): stare przegladarki nie maja animation.finished -> czekamy przez onfinish + zegar zapasowy
+      return new Promise(function(resolve){
+        let done = false;
+        function fin(){ if (done) return; done = true;
+          ball.style.left = x1 + "px"; ball.style.top = y1 + "px"; ball.style.transform = "translate(-50%,-50%)"; resolve(); }
+        try { if (a && a.finished && a.finished.then) a.finished.then(fin, fin); else if (a) a.onfinish = fin; } catch(e){}
+        setTimeout(fin, dur + 80);
+      });
     }
     async function storyBall(pitch){
       if (!pitch) return;
@@ -1468,7 +1497,7 @@
 
     // ===== diagnostyka =====
     let rvLocked = false, rvTrace = [];
-    function rvError(t){ const e2 = el("rv-status"); if (e2){ e2.style.color = "#e2554a"; e2.textContent = t; } rvLocked = true; try { xadLogErr(t); } catch(_e){} }
+    function rvError(t, err){ const e2 = el("rv-status"); if (e2){ e2.style.color = "#e2554a"; e2.textContent = t; } rvLocked = true; try { xadLogErr(t + shortStack(err)); } catch(_e){} }
     // slad diagnostyczny TYLKO do konsoli — na TV nie moze migac zolty tekst
     function rvStep(t){ rvTrace.push(t); try{ console.log("[rv]", t); }catch(e){} }
     function rvClear(){ setTimeout(function(){ if (!rvLocked){ const e2 = el("rv-status"); if (e2) e2.textContent = ""; } }, 1400); }
@@ -1620,11 +1649,11 @@
         if (rest){ await sleep(200); rest.style.transition = "opacity .5s"; rest.style.opacity = "1"; }
         // 5) pilka skacze po rdzeniu
         await sleep(400);
-        await storyBall(card.querySelector(".tv-pitch"));
+        try { await storyBall(card.querySelector(".tv-pitch")); } catch(eBall){ console.error("storyBall:", eBall); try { xadLogErr("storyBall: " + (eBall && eBall.message) + shortStack(eBall)); } catch(_e){} }   // animacja = dodatek, karta zostaje
         // 6) lawka wsuwa sie od dolu
         const bench = card.querySelector(".bench");
         if (bench){ await sleep(300); bench.classList.add("in"); }
-      } catch(err){ rvError("CARD ERROR: " + (err.message||err)); console.error(err); }
+      } catch(err){ rvError("CARD ERROR: " + (err.message||err), err); console.error(err); }
       busy = false;
     }
 
