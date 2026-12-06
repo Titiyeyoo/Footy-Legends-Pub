@@ -21,22 +21,22 @@
   #lobby { display:none; width:100%; height:100vh; overflow:hidden; box-sizing:border-box; }
   body.lobby-fit { padding:0; height:100vh; min-height:0; overflow:hidden; }
   body.lobby-fit #lobby { display:flex; }
-  .lb-left { flex:0 0 clamp(300px,34vw,520px); display:flex; flex-direction:column;
+  .lb-left { flex:0 0 27.083vw; flex:0 0 clamp(300px,34vw,520px); display:flex; flex-direction:column;
              align-items:center; justify-content:center; gap:1.2vh;
              padding:2vh 1.6vw; box-sizing:border-box; border-right:1px solid rgba(233,196,106,.18); }
-  #lobby-logo { width:min(32vh,320px); height:auto; }   /* HERO: logo jako bohater lobby (było 170px), 2026-10-23 */
-  .lb-name { display:none; color:var(--gold); font-size:clamp(14px,2.4vh,22px); letter-spacing:3px; }
-  .lb-tag1 { color:var(--gold); font-size:clamp(12px,2.2vh,21px); letter-spacing:4px; }
-  .lb-tag2 { color:var(--dim); font-size:clamp(9px,1.5vh,14px); letter-spacing:3px; margin-top:-.4vh; }
-  .lb-join { color:var(--dim); font-size:clamp(8px,1.2vh,11px); letter-spacing:4px; margin-top:1.6vh; }
-  .lb-url { color:var(--gold); font-size:clamp(9px,1.35vh,13px); letter-spacing:1px;
+  #lobby-logo { width:29.63vh; width:min(32vh,320px); height:auto; }   /* HERO: logo jako bohater lobby (było 170px), 2026-10-23 */
+  .lb-name { display:none; color:var(--gold); font-size:2.037vh; font-size:clamp(14px,2.4vh,22px); letter-spacing:3px; }
+  .lb-tag1 { color:var(--gold); font-size:1.944vh; font-size:clamp(12px,2.2vh,21px); letter-spacing:4px; }
+  .lb-tag2 { color:var(--dim); font-size:1.296vh; font-size:clamp(9px,1.5vh,14px); letter-spacing:3px; margin-top:-.4vh; }
+  .lb-join { color:var(--dim); font-size:1.019vh; font-size:clamp(8px,1.2vh,11px); letter-spacing:4px; margin-top:1.6vh; }
+  .lb-url { color:var(--gold); font-size:1.204vh; font-size:clamp(9px,1.35vh,13px); letter-spacing:1px;
             white-space:nowrap; margin-top:-.4vh; }
-  .lb-code { color:var(--gold); font-size:clamp(40px,11vh,104px); letter-spacing:.1em; line-height:1; margin-top:.4vh; }
+  .lb-code { color:var(--gold); font-size:9.63vh; font-size:clamp(40px,11vh,104px); letter-spacing:.1em; line-height:1; margin-top:.4vh; }
   .lb-qrbox { text-align:center; }
-  .lb-orscan { color:var(--dim); font-size:clamp(8px,1.2vh,12px); letter-spacing:3px; margin-top:.6vh; }
+  .lb-orscan { color:var(--dim); font-size:1.111vh; font-size:clamp(8px,1.2vh,12px); letter-spacing:3px; margin-top:.6vh; }
   .lb-right { flex:1 1 auto; min-width:0; display:flex; flex-direction:column;
               align-items:center; justify-content:center; padding:2.5vh 2vw; box-sizing:border-box; overflow:hidden; }
-  .lb-count { color:var(--green); font-size:clamp(11px,1.9vh,18px); letter-spacing:4px; margin-bottom:2vh; flex:0 0 auto; }
+  .lb-count { color:var(--green); font-size:1.667vh; font-size:clamp(11px,1.9vh,18px); letter-spacing:4px; margin-bottom:2vh; flex:0 0 auto; }
   .lb-grid { display:grid; gap:1.3vh 1vw; align-content:center; justify-content:center; width:100%; min-height:0; }
   .lb-grid.c2 { grid-template-columns:repeat(2,minmax(0,340px)); }
   .lb-grid.c3 { grid-template-columns:repeat(3,minmax(0,320px)); }
@@ -47,10 +47,10 @@
                    display:flex; align-items:center; justify-content:center; }
   .lb-grid .team .lb-tn { display:inline-block; }
   .lb-grid .team .lb-num { color:#4e7a4e; font-size:.72em; margin-right:.2em; }
-  .lb-grid.c2 .team { font-size:clamp(15px,2.6vh,26px); min-height:clamp(56px,9vh,88px); padding:1.6vh 12px; }
-  .lb-grid.c3 .team { font-size:clamp(13px,2vh,20px);  min-height:clamp(48px,7vh,72px); padding:1.4vh 10px; }
-  .lb-grid.c4 .team { font-size:clamp(11px,1.6vh,15px); min-height:clamp(40px,6vh,60px); padding:1.1vh 8px; }
-  .lb-waiting { color:#4e7a4e; font-size:clamp(12px,2vh,19px); letter-spacing:3px; text-align:center;
+  .lb-grid.c2 .team { font-size:2.407vh; font-size:clamp(15px,2.6vh,26px); min-height:8.148vh; min-height:clamp(56px,9vh,88px); padding:1.6vh 12px; }
+  .lb-grid.c3 .team { font-size:1.852vh; font-size:clamp(13px,2vh,20px);  min-height:6.667vh; min-height:clamp(48px,7vh,72px); padding:1.4vh 10px; }
+  .lb-grid.c4 .team { font-size:1.389vh; font-size:clamp(11px,1.6vh,15px); min-height:5.556vh; min-height:clamp(40px,6vh,60px); padding:1.1vh 8px; }
+  .lb-waiting { color:#4e7a4e; font-size:1.759vh; font-size:clamp(12px,2vh,19px); letter-spacing:3px; text-align:center;
                 line-height:2; animation:xadPulse 2.4s ease-in-out infinite; }
   @keyframes xadPulse { 0%,100%{ opacity:.45 } 50%{ opacity:1 } }
   /* ── LOBBY ŻYWE (attract): reflektor + dryfująca piłka + pulsujące logo. Dodane 2026-10-23. Czysto nakładki (z-index:0), QR i dołączanie nietknięte. ── */
@@ -59,7 +59,7 @@
   .lb-flood{ position:absolute; top:-20%; left:-40%; width:55%; height:150%; z-index:0; pointer-events:none; transform:skewX(-14deg);
     background:linear-gradient(90deg,transparent,rgba(233,196,106,.08),transparent); animation:lbSweep 9s ease-in-out infinite; }
   @keyframes lbSweep{ 0%{ left:-40%; } 50%{ left:90%; } 100%{ left:-40%; } }
-  .lb-ball{ position:absolute; bottom:5%; left:-8%; z-index:0; font-size:clamp(16px,3vh,30px); opacity:.32; pointer-events:none;
+  .lb-ball{ position:absolute; bottom:5%; left:-8%; z-index:0; font-size:2.778vh; font-size:clamp(16px,3vh,30px); opacity:.32; pointer-events:none;
     filter:drop-shadow(0 0 8px rgba(255,255,255,.3)); animation:lbDrift 15s linear infinite; }
   @keyframes lbDrift{ from{ left:-8%; transform:rotate(0); } to{ left:108%; transform:rotate(1080deg); } }
   #lobby-logo{ animation:lbGlow 3s ease-in-out infinite; }
@@ -72,28 +72,28 @@
             opacity:0; transform:translateY(18px);
             transition:opacity .55s ease, transform .55s ease; }
   .pd-col.in { opacity:1; transform:none; }
-  .pd-radar { width:100%; max-width:min(22vw,340px); }
+  .pd-radar { width:100%; max-width:17.708vw; max-width:min(22vw,340px); }
   /* STALE wysokosci blokow tekstowych — dzieki temu wyniki i slupki sa na JEDNEJ wysokosci
      w kazdej kolumnie, nawet gdy nazwa lamie sie na 2 linie albo podtytul typu jest dlugi */
-  .pd-name  { font-size:clamp(13px,1.4vw,24px); color:var(--text); letter-spacing:1px; margin-top:.6vh;
+  .pd-name  { font-size:1.25vw; font-size:clamp(13px,1.4vw,24px); color:var(--text); letter-spacing:1px; margin-top:.6vh;
               text-align:center; line-height:1.2; width:100%; overflow-wrap:anywhere; word-break:break-word;
               min-height:2.4em; display:flex; flex-direction:column; justify-content:center; }
-  .pd-type  { font-size:clamp(8px,.8vw,14px); color:var(--gold); letter-spacing:2px; margin-top:.5vh;
+  .pd-type  { font-size:0.729vw; font-size:clamp(8px,.8vw,14px); color:var(--gold); letter-spacing:2px; margin-top:.5vh;
               text-align:center; min-height:1.3em; }
-  .pd-sub   { font-size:clamp(7px,.65vw,11px); color:var(--dim); letter-spacing:1px; margin-top:.35vh; text-align:center;
+  .pd-sub   { font-size:0.573vw; font-size:clamp(7px,.65vw,11px); color:var(--dim); letter-spacing:1px; margin-top:.35vh; text-align:center;
               max-width:22ch; line-height:1.5; min-height:3em; }
-  .pd-score { font-size:clamp(15px,1.9vw,34px); color:var(--gold); letter-spacing:2px; margin-top:.8vh; }
+  .pd-score { font-size:1.771vw; font-size:clamp(15px,1.9vw,34px); color:var(--gold); letter-spacing:2px; margin-top:.8vh; }
   /* slupek — wysokosc wg miejsca, zwyciezca najwyzszy */
   .pd-bar { width:100%; margin-top:1vh; border:2px solid #2a4; border-radius:6px 6px 0 0;
             background:linear-gradient(180deg,#1a2a1a,#0d160d);
             display:flex; align-items:center; justify-content:center;
-            font-size:clamp(16px,2vw,38px); color:var(--dim); letter-spacing:2px; }
+            font-size:1.979vw; font-size:clamp(16px,2vw,38px); color:var(--dim); letter-spacing:2px; }
   .pd-col.p1 .pd-bar { height:11vh; border-color:var(--gold); color:var(--gold);
             background:linear-gradient(180deg,#2a2410,#14110a); box-shadow:0 0 26px rgba(233,196,106,.3); }
   .pd-col.p2 .pd-bar { height:7.5vh; }
   .pd-col.p3 .pd-bar { height:5.5vh; }
-  .pd-col.p1 .pd-name  { color:var(--gold); font-size:clamp(15px,1.7vw,28px); text-shadow:0 0 18px rgba(233,196,106,.4); }
-  .pd-col.p1 .pd-score { font-size:clamp(18px,2.4vw,42px); }
+  .pd-col.p1 .pd-name  { color:var(--gold); font-size:1.458vw; font-size:clamp(15px,1.7vw,28px); text-shadow:0 0 18px rgba(233,196,106,.4); }
+  .pd-col.p1 .pd-score { font-size:2.188vw; font-size:clamp(18px,2.4vw,42px); }
   /* ── KONFETTI NA FINALE — przeniesione 1:1 z solo (DOM+CSS, zero biblioteki).
      Roznica jedyna: z-index 40 (nie 9999) + .pd-wrap podniesione do 50 wyzej,
      zeby konfetti sypalo sie ZA sylwetkami podium i nie zaslanialo radarow. */
@@ -112,9 +112,9 @@
     background:repeating-linear-gradient(108deg,#1c7231 0 26px,#22853a 26px 52px); }
   #chbump .chb-cover svg{ position:absolute; top:0; right:0; bottom:0; left:0; inset:0; width:100%; height:100%; display:block; }
   #chbump .chb-ball{ position:absolute; top:50%; left:-8%; transform:translate(-50%,-50%);
-    font-size:clamp(28px,6vw,64px); opacity:0; filter:drop-shadow(-18px 0 14px rgba(255,255,255,.45)); }
+    font-size:3.333vw; font-size:clamp(28px,6vw,64px); opacity:0; filter:drop-shadow(-18px 0 14px rgba(255,255,255,.45)); }
   #chbump .chb-title{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:4; opacity:0;
-    font-family:'Press Start 2P',monospace; color:#e9c46a; font-size:clamp(14px,2.8vw,30px); letter-spacing:.04em;
+    font-family:'Press Start 2P',monospace; color:#e9c46a; font-size:1.562vw; font-size:clamp(14px,2.8vw,30px); letter-spacing:.04em;
     text-align:center; line-height:1.3; white-space:nowrap; background:rgba(7,12,7,.92); padding:16px 26px;
     border:2px solid rgba(233,196,106,.6); border-radius:7px; box-shadow:0 8px 24px rgba(0,0,0,.5); text-shadow:0 0 14px rgba(233,196,106,.45); }
   #chbump.in .chb-cover{ transform:translateX(0); transition:transform .55s cubic-bezier(.5,0,.3,1); }
@@ -134,31 +134,31 @@
   #fin-ticker .ft-item .r{ color:#e9c46a; } #fin-ticker .ft-item .n{ color:#eafff0; } #fin-ticker .ft-item .s{ color:#e9c46a; }
   /* ── PRZEJSCIE "COMPILING THE STORIES" (po locku, przed tabela) ── */
   #loading { display:none; flex-direction:column; align-items:center; justify-content:center;
-             width:100%; margin:auto 0; padding-inline:4vw; }
-  .ld-title { font-size:clamp(16px,2.2vw,42px); color:var(--gold); letter-spacing:4px;
+             width:100%; margin:auto 0; padding-left:4vw; padding-right:4vw; padding-inline:4vw; }
+  .ld-title { font-size:2.188vw; font-size:clamp(16px,2.2vw,42px); color:var(--gold); letter-spacing:4px;
               text-shadow:0 0 18px rgba(233,196,106,.35); text-align:center; }
-  .ld-bar { margin-top:4vh; width:min(52vw,760px); height:clamp(14px,1.5vw,28px);
+  .ld-bar { margin-top:4vh; width:39.583vw; width:min(52vw,760px); height:1.458vw; height:clamp(14px,1.5vw,28px);
             background:#0b120b; border:2px solid #2a4; border-radius:3px; padding:3px; }
   .ld-fill { width:0; height:100%; border-radius:1px;
              background:repeating-linear-gradient(90deg,var(--gold) 0 10px, #b8973f 10px 20px);
              box-shadow:0 0 14px rgba(233,196,106,.5);
              transition:width 4.1s cubic-bezier(.35,.1,.25,1); }
-  .ld-sub { margin-top:2.6vh; font-size:clamp(9px,.85vw,16px); color:var(--dim); letter-spacing:3px; }
+  .ld-sub { margin-top:2.6vh; font-size:0.833vw; font-size:clamp(9px,.85vw,16px); color:var(--dim); letter-spacing:3px; }
 
   /* margines bezpieczenstwa dla ekranow TV (Samsung obcina krawedzie) */
-  #drafting, #board, #tableview, #reveal { padding-inline:4vw; }
+  #drafting, #board, #tableview, #reveal { padding-left:4vw; padding-right:4vw; padding-inline:4vw; }
   /* lobby + ekrany rundy: wysrodkowane w pionie gdy tresci malo (1 druzyna),
      przewijaja sie od gory gdy duzo (10 druzyn) — koniec z pustka u dolu */
   #lobby, #drafting, #board, #tableview, #reveal { margin:auto 0; }
   h1 { color:var(--gold); letter-spacing:4px; font-size:20px; margin:0 0 26px; }
   .row { display:flex; gap:48px; align-items:center; flex-wrap:wrap; justify-content:center; }
   .code { font-size:64px; letter-spacing:12px; color:var(--gold); }
-  #qr { background:#fff; padding:min(1.6vh,16px); border-radius:10px; line-height:0; display:inline-block; }
-  #qr img { display:block; width:min(26vh,220px); height:auto; }
+  #qr { background:#fff; padding:1.481vh; padding:min(1.6vh,16px); border-radius:10px; line-height:0; display:inline-block; }
+  #qr img { display:block; width:20.37vh; width:min(26vh,220px); height:auto; }
   .teams { margin-top:40px; width:100%; max-width:900px; }
   .count { color:var(--green); letter-spacing:3px; font-size:12px; text-align:center; margin-bottom:16px; }
   .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:1vh; }
-  .team { background:#132013; border:1px solid #2a4; border-radius:10px; padding:1.2vh 12px; font-size:clamp(11px,1.7vh,15px); text-align:center; letter-spacing:2px; }
+  .team { background:#132013; border:1px solid #2a4; border-radius:10px; padding:1.2vh 12px; font-size:1.389vh; font-size:clamp(11px,1.7vh,15px); text-align:center; letter-spacing:2px; }
   .scan { color:var(--dim); font-size:10px; letter-spacing:2px; text-align:center; margin-top:12px; }
   /* napis nad QR/kodem w lobby: odstep POD napisem (margin-top spychal go na sam QR) */
   .row .scan { margin-top:0; margin-bottom:16px; }
@@ -170,7 +170,7 @@
   .drt-row { display:flex; align-items:center; gap:16px; }
   .drt-track { flex:1 1 auto; height:22px; background:#0c160b; border:1px solid #2a4; border-radius:6px; overflow:hidden; }
   .drt-fill { height:100%; width:100%; background:var(--gold,#e9c46a); transition:width .5s linear; }
-  .drt-num { flex:0 0 auto; min-width:2.6em; text-align:right; font-family:var(--px,inherit); color:var(--gold,#e9c46a); font-size:clamp(22px,3.2vw,44px); letter-spacing:1px; }
+  .drt-num { flex:0 0 auto; min-width:2.6em; text-align:right; font-family:var(--px,inherit); color:var(--gold,#e9c46a); font-size:2.292vw; font-size:clamp(22px,3.2vw,44px); letter-spacing:1px; }
   .drt-label { text-align:center; font-family:var(--px,inherit); color:var(--dim,#8a8576); font-size:9px; letter-spacing:3px; margin-top:8px; }
   .dr-timer.low .drt-fill { background:#ff5a5a; }
   .dr-timer.low .drt-num  { color:#ff5a5a; }
@@ -231,14 +231,14 @@
   /* BOISKO — bohater. WAZNE: szerokosc podana WPROST (min z vw i vh), wysokosc z proporcji.
      Wczesniej height:100% + width:auto powodowalo zapadanie sie boiska do kreski. */
   .col-pitch { flex:0 0 auto; display:flex; align-items:center; justify-content:center; }
-  .col-pitch .tv-pitch { width:min(46vw,64vh); height:auto; max-height:100%; aspect-ratio:3/4; margin-inline:auto; }
+  .col-pitch .tv-pitch { width:64vh; width:min(46vw,64vh); height:auto; max-height:100%; aspect-ratio:3/4; margin-left:auto; margin-right:auto; margin-inline:auto; }
   /* prawa kolumna: blok narracji wysrodkowany w pionie, lawka spychana na dol */
   /* ── PRAWA KOLUMNA = PLAKAT FILMOWY ──────────────────────────────
      Blok narracji jest WYSRODKOWANY w przestrzeni nad lawka (auto-marginesy),
      tytul duzy, pod nim powietrze, opis w KROTKICH liniach, era nizej i slabsza. */
-  .col-story { flex:1 1 auto; min-width:0; min-height:0; max-width:none; padding:6px 0 0 clamp(14px,2.4vw,42px);
+  .col-story { flex:1 1 auto; min-width:0; min-height:0; max-width:none; padding:6px 0 0 2.188vw; padding:6px 0 0 clamp(14px,2.4vw,42px);
     display:flex; flex-direction:column; overflow:hidden; position:relative; z-index:2; }
-  .story-name { margin-top:auto; font-size:clamp(24px,3.4vw,68px); color:var(--gold);
+  .story-name { margin-top:auto; font-size:3.4vw; font-size:clamp(24px,3.4vw,68px); color:var(--gold);
     line-height:1.25; letter-spacing:3px; opacity:0; transform:scale(.82);
     /* ikonka osobno, tekst zawija sie we WLASNEJ kolumnie — inaczej "XI" ladowalo pod gwiazdka */
     display:flex; align-items:flex-start; gap:.45em; }
@@ -260,12 +260,12 @@
   }
   /* opis: krotkie linie (26 znakow) = plakat, nie akapit. min-height na 2 linie,
      zeby teletext nie przesuwal ukladu w trakcie wypisywania. */
-  .story-desc { font-size:clamp(13px,1.3vw,26px); color:var(--flavor); letter-spacing:1px;
+  .story-desc { font-size:1.3vw; font-size:clamp(13px,1.3vw,26px); color:var(--flavor); letter-spacing:1px;
     margin-top:3.2vh; line-height:1.8; max-width:26ch; min-height:3.6em; }
   .story-desc .caret { color:var(--gold); animation:caretBlink .7s steps(1) infinite; }
   @keyframes caretBlink { 50% { opacity:0; } }
   /* era / flavour — dopisek: nizej, mniejszy, slabszy */
-  .story-rest { font-size:clamp(11px,1.05vw,20px); color:var(--flavor); letter-spacing:1px;
+  .story-rest { font-size:1.042vw; font-size:clamp(11px,1.05vw,20px); color:var(--flavor); letter-spacing:1px;
     font-style:italic; opacity:.55; margin-top:2.6vh; line-height:1.8; max-width:26ch; }
 
   /* ── LAWKA REZERWOWYCH (prawa kolumna, na dole — wypelnia dolna cwiartke) ── */
@@ -408,21 +408,21 @@
     background:radial-gradient(120% 100% at 50% 42%,#0c1b11,rgba(4,8,5,0) 70%),#04070a; opacity:0; pointer-events:none; }
   #xad-intro.show { opacity:1; transition:opacity .4s ease; }
   #xad-intro.out  { opacity:0; transition:opacity .55s ease; }
-  #xad-intro .xi-logo { width:min(42vh,420px); height:auto; opacity:0; transform:scale(.8); filter:drop-shadow(0 0 0 rgba(233,196,106,0)); }
+  #xad-intro .xi-logo { width:38.889vh; width:min(42vh,420px); height:auto; opacity:0; transform:scale(.8); filter:drop-shadow(0 0 0 rgba(233,196,106,0)); }
   #xad-intro.logo-in .xi-logo { opacity:1; transform:scale(1); filter:drop-shadow(0 0 26px rgba(233,196,106,.5));
     transition:opacity .6s ease, transform .7s cubic-bezier(.2,1.2,.3,1), filter .7s ease; }
   #xad-intro .xi-tagwrap { text-align:center; opacity:0; transform:translateY(10px); }
   #xad-intro.tag-in .xi-tagwrap { opacity:1; transform:none; transition:opacity .5s ease, transform .5s ease; }
-  #xad-intro .xi-big { font-family:var(--px); color:var(--gold); font-size:clamp(14px,3vw,30px); letter-spacing:.12em; text-shadow:0 0 18px rgba(233,196,106,.5); }
-  #xad-intro .xi-sub { font-family:var(--px); color:var(--dim,#8a8576); font-size:clamp(8px,1.4vw,13px); letter-spacing:.2em; margin-top:2.2vh; }
+  #xad-intro .xi-big { font-family:var(--px); color:var(--gold); font-size:1.562vw; font-size:clamp(14px,3vw,30px); letter-spacing:.12em; text-shadow:0 0 18px rgba(233,196,106,.5); }
+  #xad-intro .xi-sub { font-family:var(--px); color:var(--dim,#8a8576); font-size:0.677vw; font-size:clamp(8px,1.4vw,13px); letter-spacing:.2em; margin-top:2.2vh; }
 
   /* ODLICZANIE 3·2·1 na lobby (drużyny widać pod spodem), przed wejściem KICK OFF — dodane 2026-10-30 */
   #xad-countdown { position:fixed; top:0; right:0; bottom:0; left:0; inset:0; z-index:948; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2vh;
     background:rgba(4,8,5,.5); opacity:0; pointer-events:none; }
   #xad-countdown.show { opacity:1; transition:opacity .35s ease; }
   #xad-countdown.out  { opacity:0; transition:opacity .35s ease; }
-  #xad-countdown .cd-label { font-family:var(--px); color:var(--gold); font-size:clamp(10px,1.8vw,18px); letter-spacing:.22em; text-shadow:0 0 14px rgba(233,196,106,.5); }
-  #xad-countdown .cd-num { font-family:var(--px); color:#fff; font-size:clamp(60px,16vw,180px); line-height:1; text-shadow:0 0 30px rgba(233,196,106,.7),0 0 10px rgba(255,255,255,.6); }
+  #xad-countdown .cd-label { font-family:var(--px); color:var(--gold); font-size:0.938vw; font-size:clamp(10px,1.8vw,18px); letter-spacing:.22em; text-shadow:0 0 14px rgba(233,196,106,.5); }
+  #xad-countdown .cd-num { font-family:var(--px); color:#fff; font-size:9.375vw; font-size:clamp(60px,16vw,180px); line-height:1; text-shadow:0 0 30px rgba(233,196,106,.7),0 0 10px rgba(255,255,255,.6); }
   #xad-countdown .cd-num.pop { animation:cdPop .9s cubic-bezier(.2,1.3,.3,1); }
   @keyframes cdPop { 0%{transform:scale(.4);opacity:0} 25%{transform:scale(1.15);opacity:1} 60%{transform:scale(1)} 100%{transform:scale(.9);opacity:.3} }
   .story-ball { position:absolute; width:26px; height:26px; z-index:30; pointer-events:none;
@@ -436,7 +436,7 @@
   .tv-th .t1 { color:var(--gold); font-size:18px; letter-spacing:5px; }
   .tv-th .t2 { color:var(--dim); font-size:9px; letter-spacing:3px; margin-top:12px; }
   table.titles { border-collapse:collapse; }
-  .tt-cols { display:flex; justify-content:center; align-items:flex-start; gap:clamp(24px,4vw,64px); }
+  .tt-cols { display:flex; justify-content:center; align-items:flex-start; gap:3.333vw; gap:clamp(24px,4vw,64px); }
   table.titles th { color:var(--dim); font-size:9px; letter-spacing:2px; padding:10px 12px; text-align:left; border-bottom:1px solid #223; }
   table.titles th.th-num { text-align:center; white-space:nowrap; }
   table.titles td { padding:14px 12px; border-bottom:1px solid #162116; vertical-align:middle; }
@@ -484,34 +484,34 @@
   #standings.dense .lb-row.winner .lb-score { font-size:15px; }
   /* ── NIGHT SUMMARY (ekran po podium; host: SHOW SUMMARY -> reveal_step>=1) ── */
   #summary { flex-direction:column; padding:2.4vh 3vw 1.8vh; height:100vh; }
-  .sum-kick { text-align:center; color:var(--dim); font-size:clamp(9px,1.5vh,12px); letter-spacing:5px; }
-  .sum-head { text-align:center; color:var(--gold); font-size:clamp(20px,3.4vh,34px); letter-spacing:6px; margin:.6vh 0 1.8vh; }
+  .sum-kick { text-align:center; color:var(--dim); font-size:1.111vh; font-size:clamp(9px,1.5vh,12px); letter-spacing:5px; }
+  .sum-head { text-align:center; color:var(--gold); font-size:3.148vh; font-size:clamp(20px,3.4vh,34px); letter-spacing:6px; margin:.6vh 0 1.8vh; }
   .sum-body { flex:1 1 auto; min-height:0; display:flex; gap:3vw; align-items:center; }
   .sum-hero { flex:0 0 34%; display:flex; flex-direction:column; align-items:center; text-align:center; }
-  .sum-hero svg { width:min(27vh,280px); height:auto; }
-  .sum-ck { color:var(--gold); font-size:clamp(10px,1.6vh,13px); letter-spacing:3px; margin-top:2.4vh; }
-  .sum-cn { color:var(--gold); font-size:clamp(20px,3.6vh,36px); font-weight:bold; letter-spacing:2px; text-transform:uppercase; line-height:1.05; margin:.6vh 0; text-shadow:0 0 20px rgba(233,196,106,.4); }
-  .sum-ct { color:#fff; font-size:clamp(12px,2vh,18px); letter-spacing:2px; }
-  .sum-cs { color:var(--dim); font-size:clamp(9px,1.4vh,12px); letter-spacing:1px; margin-top:.4vh; }
+  .sum-hero svg { width:25.926vh; width:min(27vh,280px); height:auto; }
+  .sum-ck { color:var(--gold); font-size:1.204vh; font-size:clamp(10px,1.6vh,13px); letter-spacing:3px; margin-top:2.4vh; }
+  .sum-cn { color:var(--gold); font-size:3.333vh; font-size:clamp(20px,3.6vh,36px); font-weight:bold; letter-spacing:2px; text-transform:uppercase; line-height:1.05; margin:.6vh 0; text-shadow:0 0 20px rgba(233,196,106,.4); }
+  .sum-ct { color:#fff; font-size:1.667vh; font-size:clamp(12px,2vh,18px); letter-spacing:2px; }
+  .sum-cs { color:var(--dim); font-size:1.111vh; font-size:clamp(9px,1.4vh,12px); letter-spacing:1px; margin-top:.4vh; }
   .sum-grid { flex:1 1 auto; display:grid; grid-template-columns:1fr 1fr; gap:1.4vh 1.4vw; align-content:center; }
   .sum-tile { background:#0f1710; border:1px solid #1e3a1e; border-radius:12px; padding:1.8vh 1.6vw; }
-  .sum-tile .ic { font-size:clamp(15px,2.4vh,22px); }
-  .sum-tile .lab { color:var(--dim); font-size:clamp(9px,1.4vh,12px); letter-spacing:2px; margin:.5vh 0; }
-  .sum-tile .val { color:var(--gold); font-size:clamp(16px,2.6vh,24px); font-weight:bold; letter-spacing:1px; text-transform:uppercase; line-height:1.15; }
-  .sum-tile .sub { color:#cfc9ba; font-size:clamp(10px,1.5vh,13px); letter-spacing:1px; margin-top:.4vh; }
+  .sum-tile .ic { font-size:2.037vh; font-size:clamp(15px,2.4vh,22px); }
+  .sum-tile .lab { color:var(--dim); font-size:1.111vh; font-size:clamp(9px,1.4vh,12px); letter-spacing:2px; margin:.5vh 0; }
+  .sum-tile .val { color:var(--gold); font-size:2.222vh; font-size:clamp(16px,2.6vh,24px); font-weight:bold; letter-spacing:1px; text-transform:uppercase; line-height:1.15; }
+  .sum-tile .sub { color:#cfc9ba; font-size:1.204vh; font-size:clamp(10px,1.5vh,13px); letter-spacing:1px; margin-top:.4vh; }
   .sum-tile.legends { grid-column:1/-1; border-color:rgba(233,196,106,.5); background:linear-gradient(180deg,#141d13,#0f1710); text-align:center; }
-  .sum-tile.legends .big { color:var(--gold); font-size:clamp(24px,5vh,52px); font-weight:bold; letter-spacing:3px; }
-  .sum-tile.legends .hook { color:var(--green); font-size:clamp(11px,1.7vh,15px); letter-spacing:2px; margin-top:.5vh; }
+  .sum-tile.legends .big { color:var(--gold); font-size:4.815vh; font-size:clamp(24px,5vh,52px); font-weight:bold; letter-spacing:3px; }
+  .sum-tile.legends .hook { color:var(--green); font-size:1.389vh; font-size:clamp(11px,1.7vh,15px); letter-spacing:2px; margin-top:.5vh; }
   .sum-foot { flex:0 0 auto; text-align:center; margin-top:1.4vh; }
-  .sum-foot .cta { color:var(--gold); font-size:clamp(11px,1.9vh,16px); letter-spacing:4px; }
-  .sum-foot .brand { color:var(--dim); font-size:clamp(10px,1.6vh,14px); letter-spacing:3px; margin-top:.7vh; }
+  .sum-foot .cta { color:var(--gold); font-size:1.481vh; font-size:clamp(11px,1.9vh,16px); letter-spacing:4px; }
+  .sum-foot .brand { color:var(--dim); font-size:1.296vh; font-size:clamp(10px,1.6vh,14px); letter-spacing:3px; margin-top:.7vh; }
   .sum-foot .brand b { color:var(--gold); font-weight:normal; }
   /* ── ROUND WINNER beat (krotki tytul przed karta zwyciezcy rundy) ── */
   #rwinner { display:none; position:fixed; top:0; right:0; bottom:0; left:0; inset:0; z-index:60; background:var(--bg); overflow:hidden; }
   #rwinner .rw-flash { position:absolute; top:0; right:0; bottom:0; left:0; inset:0; background:radial-gradient(circle at 50% 45%, rgba(233,196,106,.18), transparent 60%); opacity:0; }
   #rwinner .rw-beat { position:absolute; top:0; right:0; bottom:0; left:0; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:2.2vh; padding:0 4vw; }
-  #rwinner .rw-kick { color:var(--gold); font-size:clamp(13px,2.4vh,22px); letter-spacing:8px; opacity:0; }
-  #rwinner .rw-name { color:var(--gold); font-size:clamp(28px,8vh,76px); font-weight:bold; letter-spacing:3px; text-transform:uppercase; line-height:1.04; opacity:0; text-shadow:0 0 30px rgba(233,196,106,.55); max-width:90vw; overflow-wrap:break-word; }
+  #rwinner .rw-kick { color:var(--gold); font-size:2.037vh; font-size:clamp(13px,2.4vh,22px); letter-spacing:8px; opacity:0; }
+  #rwinner .rw-name { color:var(--gold); font-size:7.037vh; font-size:clamp(28px,8vh,76px); font-weight:bold; letter-spacing:3px; text-transform:uppercase; line-height:1.04; opacity:0; text-shadow:0 0 30px rgba(233,196,106,.55); max-width:90vw; overflow-wrap:break-word; }
   #rwinner .rw-sweep { position:absolute; left:0; right:0; top:50%; height:2px; background:linear-gradient(90deg,transparent,var(--gold),transparent); opacity:0; transform:scaleX(0); }
   #rwinner.play .rw-flash { animation:rwFlash 2.4s ease-out both; }
   #rwinner.play .rw-kick  { animation:rwKick .5s ease-out .05s both; }
@@ -559,13 +559,13 @@
 
   /* --- LOBBY (kod dalej bohater, druzyny ciasniej) --- */
   body.compact .lb-left { flex:0 0 40%; padding:2vh 2%; gap:.6vh; }
-  body.compact #lobby-logo { width:min(14vh,120px); }
+  body.compact #lobby-logo { width:11.111vh; width:min(14vh,120px); }
   body.compact .lb-tag1 { font-size:2vh; }
   body.compact .lb-tag2 { font-size:1.4vh; }
   body.compact .lb-join { font-size:1.2vh; margin-top:1vh; }
   body.compact .lb-url  { font-size:1.35vh; }
   body.compact .lb-code { font-size:8.5vh; }
-  body.compact #qr img  { width:min(15vh,120px); }
+  body.compact #qr img  { width:11.111vh; width:min(15vh,120px); }
   body.compact .lb-orscan { font-size:1.2vh; }
   body.compact .lb-count { font-size:2vh; margin-bottom:1.4vh; }
   body.compact .lb-grid.c2, body.compact .lb-grid.c3, body.compact .lb-grid.c4 { grid-template-columns:repeat(3,minmax(0,1fr)); gap:1vh .8vw; }
@@ -628,7 +628,44 @@
   @supports not (aspect-ratio: 1 / 1){
     .tv-pitch::after { height:0 !important; padding-top:32%; }
   }
+  /* ZAPAS dla starych TV (flex gap od Chrome 84): klasa no-fgap ustawiana skryptem ponizej.
+     Nowe przegladarki tej klasy nie dostaja, wiec nic sie u nich nie zmienia. */
+  .no-fgap .lb-left > * + *        { margin-top:1.2vh; }
+  .no-fgap body.compact .lb-left > * + * { margin-top:.6vh; }
+  .no-fgap .pd-wrap > * + *        { margin-left:2.5vw; }
+  .no-fgap #fin-ticker .ft-item > * + * { margin-left:7px; }
+  .no-fgap .row > *                { margin:0 24px; }
+  .no-fgap .drt-row > * + *        { margin-left:16px; }
+  .no-fgap .dr-team > * + *        { margin-top:5px; }
+  .no-fgap .bd-row > * + *         { margin-left:20px; }
+  .no-fgap .card-top > * + *       { margin-left:20px; }
+  .no-fgap .card-body > * + *      { margin-left:4vw; }
+  .no-fgap body.compact .card-body > * + * { margin-left:2vw; }
+  .no-fgap .story-name > * + *     { margin-left:.45em; }
+  .no-fgap .bench-line > *         { margin:.4vh 5px; }
+  .no-fgap #xad-intro > * + *      { margin-top:3.2vh; }
+  .no-fgap #xad-countdown > * + *  { margin-top:2vh; }
+  .no-fgap .tt-cols > * + *        { margin-left:40px; }
+  .no-fgap .lb-row > * + *         { margin-left:18px; }
+  .no-fgap .sum-body > * + *       { margin-left:3vw; }
+  .no-fgap #rwinner .rw-beat > * + * { margin-top:2.2vh; }
+  .no-fgap #topbar .tb-ctx > * + * { margin-left:8px; }
+  .no-fgap #bt-wrap > div > * + *  { margin-left:14px; }
+  .no-fgap #break-top3 > div > * + * { margin-left:14px; }
 </style>
+<script>
+/* wykrywanie: czy przegladarka zna odstepy (gap) w ukladzie flex */
+(function(){ try {
+  var f = document.createElement("div");
+  f.style.display = "flex"; f.style.flexDirection = "column"; f.style.rowGap = "1px";
+  f.style.position = "absolute"; f.style.visibility = "hidden";
+  f.appendChild(document.createElement("div")); f.appendChild(document.createElement("div"));
+  document.documentElement.appendChild(f);
+  var ok = (f.scrollHeight === 1);
+  f.parentNode.removeChild(f);
+  if (!ok) document.documentElement.className += " no-fgap";
+} catch(e){} })();
+</script>
 </head>
 <body>
   <!-- BROADCAST OPRAWA (dodane 2026-10-17): pasek + ticker + faktura CRT. Nakladki, pointer-events:none, zero wplywu na logike. -->
@@ -753,7 +790,20 @@
   <!-- 2026-12-03: informacja "BREAK AFTER THIS ROUND" siedzi w gornym pasku (#tb-break) i w drafcie (#dr-break) — nie zaslania kart -->
 
   <script src="qr.js"></script>   <!-- generator QR LOKALNIE (MIT, Kazuhiko Arase) -->
-  <script src="supabase.js"></script>   <!-- Supabase LOKALNIE (MIT) — bez obcego CDN -->
+  <script>
+  /* 2026-12-06 STARE TV (silnik Chrome 68-79, np. LG 2020): lataki + wybor wersji Supabase.
+     Nowe przegladarki laduja supabase.js jak dotad; stare dostaja ta sama biblioteke
+     przepisana na starsza skladnie (supabase-tv.js). */
+  (function(){
+    try { if (typeof globalThis === "undefined") window.globalThis = window; } catch(e){}
+    if (!Object.fromEntries) Object.fromEntries = function(it){
+      var o = {}; Array.from(it).forEach(function(p){ o[p[0]] = p[1]; }); return o; };
+    var modern = true;
+    try { new Function("var a={};return a?.b??1"); } catch(e){ modern = false; }
+    window.XAD_OLD_ENGINE = !modern;
+    document.write('<script src="' + (modern ? 'supabase.js' : 'supabase-tv.js') + '"><\/script>');
+  })();
+  </script>   <!-- Supabase LOKALNIE (MIT) — bez obcego CDN -->
   <!-- Silnik narracji: window.flStoryBonus (W2). Bez tego BASE TABLE ma story=0 i STORY FOUND nigdy nie wjeżdża. -->
   <script src="xad.js"></script>
   <script>
