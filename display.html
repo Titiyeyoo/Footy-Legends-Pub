@@ -804,6 +804,9 @@
     document.write('<script src="' + (modern ? 'supabase.js' : 'supabase-tv.js') + '"><\/script>');
   })();
   </script>   <!-- Supabase LOKALNIE (MIT) — bez obcego CDN -->
+  <!-- 2026-12-06: db.js PRZED xad.js — bez bazy xad.js wywracal sie w linii 166 ("DB is not defined")
+       i window.flStoryBonus nigdy nie powstawal (zapas dla BASE TABLE). Telefon laduje ten sam zestaw. -->
+  <script src="db.js"></script>
   <!-- Silnik narracji: window.flStoryBonus (W2). Bez tego BASE TABLE ma story=0 i STORY FOUND nigdy nie wjeżdża. -->
   <script src="xad.js"></script>
   <script>
