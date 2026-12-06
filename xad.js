@@ -1865,7 +1865,12 @@ function xadHop(ball,x0,y0,x1,y1,dur){
     {transform:"translate(calc(-50% + "+(dx/2)+"px), calc(-50% + "+(dy/2 - lift)+"px))", offset:.5},
     {transform:"translate(calc(-50% + "+dx+"px), calc(-50% + "+dy+"px))"}
   ], {duration:dur, easing:"cubic-bezier(.34,.1,.45,1)"});
-  return a.finished.then(function(){ ball.style.left=x1+"px"; ball.style.top=y1+"px"; ball.style.transform="translate(-50%,-50%)"; }).catch(function(){});
+  // 2026-12-06: stare przegladarki bez animation.finished
+  return new Promise(function(resolve){ let done=false;
+    function fin(){ if(done) return; done=true; ball.style.left=x1+"px"; ball.style.top=y1+"px"; ball.style.transform="translate(-50%,-50%)"; resolve(); }
+    try { if(a && a.finished && a.finished.then) a.finished.then(fin, fin); else if(a) a.onfinish=fin; } catch(e){}
+    setTimeout(fin, dur+80);
+  });
 }
 async function xadStoryReveal(auto){
   var rvEl = document.getElementById("xad-reveal");
