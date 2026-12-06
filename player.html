@@ -668,9 +668,9 @@ function isDeepCutTV(n){ return !STARS.has(n) && !NARR_NAMES.has(n); }
     if (document.getElementById("rw-over")) return;
     const ov = document.createElement("div");
     ov.id = "rw-over";
-    ov.style.cssText = "position:fixed;inset:0;z-index:10000;background:rgba(4,10,5,.88);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .4s;cursor:pointer";
+    ov.style.cssText = "position:fixed;top:0;right:0;bottom:0;left:0;z-index:10000;background:rgba(4,10,5,.88);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .4s;cursor:pointer";
     const cv = document.createElement("canvas");
-    cv.style.cssText = "position:absolute;inset:0;width:100%;height:100%;pointer-events:none";
+    cv.style.cssText = "position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;pointer-events:none";
     const box = document.createElement("div");
     box.style.cssText = "position:relative;text-align:center;padding:0 22px;transform:scale(.6);transition:transform .55s cubic-bezier(.2,1.5,.3,1)";
     box.innerHTML = '<div style="font-size:72px;line-height:1;margin-bottom:18px">&#127942;</div>'
@@ -779,6 +779,15 @@ function isDeepCutTV(n){ return !STARS.has(n) && !NARR_NAMES.has(n); }
           btn.style.display = "none";
           if (done) done.style.display = "";
         } else {
+          // 2026-12-06: spoznione klikniecie — runda juz ruszyla (wiekszosc byla gotowa). To nie blad: chowamy przycisk po cichu.
+          if (!uErr){
+            try {
+              const { data: rm } = await sb.from("rooms").select("current_round,status").eq("code", CODE).maybeSingle();
+              if (rm && (rm.current_round > curRoundNum || rm.status !== "table")){
+                readyDone = true; btn.style.display = "none"; if (done) done.style.display = ""; return;
+              }
+            } catch(_e){}
+          }
           btn.disabled = false; btn.textContent = "READY";
           if (msg){ msg.style.display = ""; msg.textContent = uErr ? ("Save blocked: " + uErr.message) : "Couldn't save — try again"; }
           console.error("READY nie zapisany.", uErr || "update objal 0 wierszy (RLS albo brak wiersza druzyny)", "TEAM_ID=", TEAM_ID, "round=", curRoundNum);
