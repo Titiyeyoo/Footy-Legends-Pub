@@ -149,16 +149,8 @@ const NARR_CLUB = { class92:"man utd", forest:"nottingham forest", blackburn:"bl
   villa82:"aston villa", wenger:"arsenal", munich:"chelsea", longwait:"liverpool", leedsrevie:"leeds", crazygang:"wimbledon", coventry87:"coventry" };
 try{ window.FL_NARR_CLUB = NARR_CLUB; }catch(e){}
 function poolClubLabel(p){
-  // w PULI: jesli zawodnik nalezy do historii klubowej, ktorej w puli jest co najmniej tylu, ile wynosi prog -> klub tej historii
-  try{
-    const names = POOL.map(x => x.n); let best = null, bestN = 0;
-    for(const k in NARR_CLUB){
-      const N = NARRATIVES[k]; if(!N || N.players.indexOf(p.n) < 0) continue;
-      const cnt = N.players.filter(n => names.indexOf(n) >= 0).length;
-      if(cnt >= CFG.THRESHOLDS[N.cat] && cnt > bestN){ best = k; bestN = cnt; }
-    }
-    if(best) return NARR_CLUB[best].toUpperCase();
-  }catch(e){}
+  // 2026-12-11 (Pawel): w puli ZAWSZE aktualny klub zawodnika. O narracji gracz dowiaduje sie przy odkrywaniu.
+  // (wczesniej: klub narracji, gdy narracja byla w puli - wylaczone na prosbe Pawla)
   return clubLabel(p);
 }
 
@@ -166,7 +158,7 @@ function poolClubLabel(p){
 const byName = {}; DB.forEach(p => byName[p.n] = p);
 const rnd = n => Math.floor(Math.random()*n);
 const shuffle = arr => { for(let i=arr.length-1;i>0;i--){const j=rnd(i+1);[arr[i],arr[j]]=[arr[j],arr[i]];} return arr; };
-const clubLabel = p => (p.c && p.c[0] ? p.c[0] : "").toUpperCase();
+const clubLabel = p => (p.cur || (p.c && p.c[0]) || "").toUpperCase();   // 2026-12-11: cur = aktualny klub
 const posLabel  = p => p.pos || p.p;   // FIX: karta pokazuje pos (AM/CB/ST) — memory anchor
 const inAnyNarrative = name => Object.values(NARRATIVES).some(N => N.players.includes(name));
 const isDeepCut = name => !STARS.has(name) && !inAnyNarrative(name);
