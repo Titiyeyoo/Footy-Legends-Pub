@@ -1010,7 +1010,7 @@
       "Alan Shearer","Wayne Rooney","Steven Gerrard","Frank Lampard","David Beckham","Harry Kane",
       "Jude Bellingham","Bukayo Saka","Phil Foden","Declan Rice"]);
     function lastName(full){ const p = String(full||"").trim().split(/\s+/); return p.length>1 ? p[p.length-1] : full; }
-    function clubLabel(p){ return (p.c && p.c[0] ? p.c[0] : "").toUpperCase(); }   // 1:1 z solo
+    function clubLabel(p){ return (p.cur || (p.c && p.c[0]) || "").toUpperCase(); }   // 1:1 z solo; 2026-12-11 cur = aktualny klub
 
     function xiParts(xi){
       if (Array.isArray(xi)) return { formation:"4-4-2", slots:xi };
