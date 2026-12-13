@@ -843,7 +843,9 @@
     }
     window.addEventListener("error", function(e){
       const m = (e && e.message ? e.message : "error");
-      if (/^Script error\.?$/i.test(m)){ xadLogErr("TV browser (no details): Script error"); return; }
+      // 2026-12-13: "Script error." bez szczegolow = skrypt SPOZA naszej strony (np. dodatki telewizora LG).
+      // Nasze pliki zawsze daja szczegoly, wiec tego nie zapisujemy: zero maili i zero czerwonego komunikatu u hosta.
+      if (/^Script error\.?$/i.test(m)) return;
       xadLogErr(m + " @ " + String((e && e.filename) || "").split("/").pop() + ":" + ((e && e.lineno) || "") + shortStack(e && e.error));
     });
     window.addEventListener("unhandledrejection", function(e){
