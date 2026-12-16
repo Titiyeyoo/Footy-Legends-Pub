@@ -652,6 +652,20 @@
   .no-fgap #topbar .tb-ctx > * + * { margin-left:8px; }
   .no-fgap #bt-wrap > div > * + *  { margin-left:14px; }
   .no-fgap #break-top3 > div > * + * { margin-left:14px; }
+
+  /* ===== 2026-12-16 MIDSCREEN (tablet ~960x600): wszystko pod body.midscreen. TV/laptop tego nie dostaja. ===== */
+  body.midscreen #joincorner { padding:6px 6px 5px !important; }
+  body.midscreen #joinqr img { width:60px !important; height:60px !important; }
+  body.midscreen #joincorner > div:last-child { font-size:8px !important; letter-spacing:1px !important; margin-top:4px !important; }
+  body.midscreen .story-name { margin-right:84px; }                     /* tytul nigdy pod QR w rogu */
+  body.midscreen .col-pitch .tv-pitch { width:58vh; width:min(44vw,58vh); }  /* nizsze boisko: bramkarz nie ucina sie na dole */
+  body.midscreen .bench-label { margin-bottom:.6vh; }
+  body.midscreen .bench-line { gap:.5vh 4px; margin-bottom:.5vh; }   /* ciasniej -> linia miesci sie w jednym rzedzie */
+  body.midscreen .sub { width:60px; }
+  body.midscreen .sub .scircle { width:22px; height:22px; font-size:7px; }
+  body.midscreen .sub .scircle .eradot { width:6px; height:6px; }
+  body.midscreen .sub .sname { font-size:6px; margin-top:3px; }
+  body.midscreen.no-fgap .bench-line > * { margin:.25vh 2px; }
 </style>
 <script>
 /* wykrywanie: czy przegladarka zna odstepy (gap) w ukladzie flex */
@@ -868,7 +882,15 @@
         return !!(coarse && landscape && shortSide <= 560);
       } catch(e){ return false; }
     }
-    function applyCompact(){ document.body.classList.toggle("compact", detectCompact()); }
+    // 2026-12-16 MIDSCREEN: tablet / maly ekran (krotszy bok < 720 pkt), ale nie telefon (compact).
+    // TV (1080+) i laptopy (768+) tej klasy NIGDY nie dostaja -> ich wyglad bez zmian.
+    function detectMid(){
+      try { return !detectCompact() && Math.min(window.innerWidth, window.innerHeight) < 720; } catch(e){ return false; }
+    }
+    function applyCompact(){
+      document.body.classList.toggle("compact", detectCompact());
+      document.body.classList.toggle("midscreen", detectMid());
+    }
     window.addEventListener("resize", applyCompact);
     window.addEventListener("orientationchange", function(){ setTimeout(applyCompact, 160); });
     applyCompact();
@@ -2324,18 +2346,34 @@
 
     // FINAŁ: poziomy ticker reszty tabeli (miejsca 4..n) — jedzie w pętli, bez dźwięku. Dodane 2026-10-23.
     function buildFinaleTicker(ranked){
+      // 2026-12-16 (Pawel): WSZYSCY od 1. miejsca do ostatniego; 1. miejsce wjezdza pierwsze z prawej;
+      // stala predkosc (niezaleznie od liczby druzyn), ok. 2x szybciej niz wczesniej. Pokazywany jak dotad tylko przy 4+ druzynach.
       var old = document.getElementById("fin-ticker"); if (old) old.remove();
-      var n = ranked.length; if (n <= 3) return;   // tylko gdy ktos jest poza podium
+      var n = ranked.length; if (n <= 3) return;
       var items = "";
-      for (var r = 4; r <= n; r++){
+      for (var r = 1; r <= n; r++){
         var t = ranked[r-1];
         items += '<span class="ft-item"><span class="r">'+(t.place || r)+'</span><span class="n">'+safe(t.name)+'</span><span class="s">'+t.score+'</span></span>';
       }
       var bar = document.createElement("div"); bar.id = "fin-ticker";
       var track = document.createElement("div"); track.className = "ft-track";
-      track.innerHTML = items + items;   // podwojone -> plynna petla
+      track.innerHTML = items;
       bar.appendChild(track); document.body.appendChild(bar);
-      requestAnimationFrame(function(){ bar.classList.add("on"); });
+      var PX_PER_SEC = 130;
+      function lap(){
+        try {
+          var W = bar.clientWidth || window.innerWidth, L = track.scrollWidth;
+          var dist = W + L, dur = Math.max(4, dist / PX_PER_SEC);
+          track.style.animation = "none";
+          track.style.transition = "none";
+          track.style.transform = "translateX(" + W + "px)";      // start: tuz za prawa krawedzia
+          void track.offsetWidth;
+          track.style.transition = "transform " + dur + "s linear";
+          track.style.transform = "translateX(" + (-L) + "px)";   // koniec: ostatnie miejsce znika z lewej
+          bar._t = setTimeout(function(){ if (document.getElementById("fin-ticker") === bar) lap(); }, dur * 1000 + 1200);   // krotka przerwa i znowu od 1.
+        } catch(e){}
+      }
+      requestAnimationFrame(function(){ bar.classList.add("on"); lap(); });
     }
 
     async function finalePodium(ranked, skladyD, ileRund, instant){
@@ -2359,7 +2397,7 @@
           rows[i].classList.add("shown");
           await sleep(1800);
         }
-        await sleep(2400);            // chwila na komentarze sali
+        await sleep(7000);            // chwila na komentarze sali (2026-12-16 Pawel: 7 s zanim wjedzie podium; bylo 2.4 s)
         wrap.innerHTML = "";          // ogon znika, robi miejsce podium
         await sleep(700);
       }
