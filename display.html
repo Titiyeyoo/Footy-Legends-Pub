@@ -2590,5 +2590,25 @@
       busy = false;
     }
   </script>
+<script>
+  // 2026-12-16 PELNY EKRAN: pierwsze dotkniecie/klik ekranu TV wlacza pelny ekran (bez paska adresu i paska Androida).
+  // Gdy ktos z niego wyjdzie, kolejne dotkniecie wlaczy go znowu. Przegladarki bez tej funkcji po prostu to pomijaja.
+  (function(){
+    var d = document, el = d.documentElement;
+    function isFull(){ return !!(d.fullscreenElement || d.webkitFullscreenElement); }
+    function goFull(e){
+      try {
+        var t = e && e.target;
+        if (t && t.closest && t.closest("input, textarea, select, button, a")) return;   // nie przeszkadzaj w wpisywaniu kodu
+        if (isFull()) return;
+        var req = el.requestFullscreen || el.webkitRequestFullscreen;
+        if (!req) return;
+        var r = req.call(el, { navigationUI: "hide" });
+        if (r && r.catch) r.catch(function(){});
+      } catch(err){}
+    }
+    d.addEventListener("click", goFull, true);
+  })();
+</script>
 </body>
 </html>
